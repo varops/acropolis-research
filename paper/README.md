@@ -48,7 +48,7 @@ We measured the substrate with one committed harness on LongMemEval-S, LoCoMo an
 local Gemma-4-31B model. We report the retrieval, answering and governance columns for both, the
 negative results along the way, what is measured by construction rather than by adversarial test, and what still needs a live organization to settle.
 
-Version 1.2 changes one seat. With Inkling 2 Mini, an open-weight model with 3.4B active parameters, and the local Gemma model both answering, Inkling settling the two drafts against the evidence and Gemma's refusals standing, one fully local configuration retains about 93 to 95 percent of all-frontier performance on all three benchmarks, where v1.1 needed a different local configuration per benchmark and still fell to 84 percent on the longest one. On contradiction resolution, the question type closest to this paper's thesis, the fully local configuration now scores level with a frontier answer. Renting a frontier model for the questions where the two local models disagree adds about one point on two benchmarks and nothing on the third. ◇
+Version 1.2 changes one seat. With Inkling 2 Mini, an open-weight model with 3.4B active parameters, and the local Gemma model both answering, Inkling settling the two drafts against the evidence and Gemma's refusals standing, one fully local configuration retains about 93 to 95 percent of all-frontier performance on all three benchmarks, where v1.1 needed a different local configuration per benchmark and still fell to 84 percent on the longest one. On contradiction resolution, the question type closest to this paper's thesis, the fully local configuration now scores level with a frontier answer. Renting a frontier model only for the questions where the two local models disagree about refusing, 7 to 19 percent of them, raises that to about 96 to 97 percent, level with renting every answer on two of the three benchmarks. ◇
 
 ## 1. Access is not understanding
 
@@ -270,13 +270,13 @@ A bare refusal check has a cost: it also discards Inkling's right answers whenev
 |---|---|---|---|---|---|
 | v1.1 own everything, best local configuration per benchmark | 87.4 (95.6) | 76.3 (93.3) | 47.2 (84.0) | 57.3 (84.9) | none |
 | v1.2 own everything, one configuration ◇ | 87.2 (95.4) | 76.1 (93.0) | 53.5 (95.2) | 65.2 (96.6) | none |
-| v1.2 rent when the local models disagree ◇ | 88.2 (96.5) | 77.5 (94.7) | 53.0 (94.3) | 64.2 (95.1) | 33, 84 and 54 |
+| v1.2 rent when the local models disagree ◇ | 88.2 (96.5) | 79.1 (96.7) | 54.0 (96.1) | 66.1 (97.9) | 33, 84 and 54 |
 | v1.1 own the knowledge, rent the thinking | 90.0 (98.5) | 79.3 (96.9) | 53.8 (95.7) | 66.4 (98.4) | every question |
 | Reference: published brains, frontier in every seat | 91.4 | 81.8 | 56.2 | 67.5 | every question |
 
-Unanswerable traps refused, v1.2 own everything: 29 of 30, 76 of 88, 26 of 40. Rent on disagreement: 29, 71, 24. The own-everything row is re-judged by the replay port of the same judge and protocol; the rent-on-disagreement row is judged by the harness.
+Unanswerable traps refused, v1.2 own everything: 29 of 30, 76 of 88, 26 of 40. Rent on disagreement: 29, 72, 24. Both v1.2 rows are re-judged by the replay port of the same judge and protocol; the v1.1 rows are as published.
 
-"Own everything, one configuration" is Gemma's and Inkling's single calls followed by Inkling's settling pass, with Gemma's refusals standing, the same on every benchmark: no loop and no per-benchmark choice. It costs a second Inkling pass on about nine questions in ten. "Rent when the local models disagree" sends a question to the frontier loop when Gemma and Inkling disagree about refusing it, or when Inkling returns no answer; the frontier model sees that question's evidence envelope, as in the v1.1 rental rows, and nothing else.
+"Own everything, one configuration" is Gemma's and Inkling's single calls followed by Inkling's settling pass, with Gemma's refusals standing, the same on every benchmark: no loop and no per-benchmark choice. It costs a second Inkling pass on about nine questions in ten. "Rent when the local models disagree" keeps that configuration and sends a question to the frontier loop instead when Gemma's and Inkling's drafts disagree about refusing it, or when Inkling returns no answer; the frontier model sees that question's evidence envelope, as in the v1.1 rental rows, and nothing else.
 
 Three readings, each as strong as the evidence allows.
 
@@ -294,7 +294,7 @@ Three readings, each as strong as the evidence allows.
 
 The evidence in these rows is the same local retrieval; only the reader changes. Version 1.1 attributed the weakness to ranking. It was reading.
 
-**Renting is now a margin, not a rescue.** Renting on disagreement sends 7 to 19 percent of questions out and lands within about two points of renting every answer, and within about one point of owning everything: +1.0 on LongMemEval, +1.4 on LoCoMo, −0.5 on BEAM, across the two judges. What remains between that row and the reference is mostly retrieval: on LoCoMo the frontier reranker puts the right evidence in the top five on 91 percent of questions and the local one on 81 percent. We keep retrieval local anyway. It runs on every request an agent makes, not only on questions, and better local ranking has twice failed to convert into answers: a logit reranker measured in September 2026 (Hit@5 87 against 79 on LoCoMo, the same answers) and Inkling as the reranker (Hit@5 90 against 83 on a 100-question LongMemEval sample, no better live scores).
+**Renting is now a margin, not a rescue.** Renting on disagreement sends 7 to 19 percent of questions out and lands level with renting every answer on LoCoMo and BEAM and 1.8 points under it on LongMemEval. Over owning everything it buys +1.0 on LongMemEval, +3.0 on LoCoMo (+18/−5, p=0.011) and +0.5 on BEAM. Letting the frontier model settle the two drafts in one call, instead of running its loop, buys slightly less: +0.4, +2.3 (p=0.021) and +0.3. What remains between that row and the reference is mostly retrieval: on LoCoMo the frontier reranker puts the right evidence in the top five on 91 percent of questions and the local one on 81 percent. We keep retrieval local anyway. It runs on every request an agent makes, not only on questions, and better local ranking has twice failed to convert into answers: a logit reranker measured in September 2026 (Hit@5 87 against 79 on LoCoMo, the same answers) and Inkling as the reranker (Hit@5 90 against 83 on a 100-question LongMemEval sample, no better live scores).
 
 Two negative results. Inkling in the loop, as the model that plans follow-up searches, adds nothing over its single call and loses on contradictions; so does the frontier model (75.6 single, 67.5 loop). The cause is in the loop: follow-up searches return claim digests without the source excerpts, so a loop that goes looking for the other side of a contradiction gets a summary, not the evidence. The v1.0 and v1.1 loop rows ran on the same code. And handing the final answer of Gemma's loop to Inkling changed nothing on any benchmark.
 
@@ -869,7 +869,7 @@ company owns. A deployment that wants nothing rented at all
 starts at 84 to 96 percent and can escalate its own refusals, 2 to 9 percent of
 questions, to close most of the rest.
 
-Version 1.2 adds a fourth placement and a new floor. Owning everything is now one configuration at 93 to 95 percent of the reference on every benchmark. Renting the frontier answer for the questions where the two local models disagree buys about a point; renting every answer buys about two more. Retrieval stays local in every placement. ◇
+Version 1.2 adds a fourth placement and a new floor. Owning everything is now one configuration at 93 to 95 percent of the reference on every benchmark. Renting the frontier answer for the 7 to 19 percent of questions where the two local models disagree buys one to three points and matches renting every answer on LoCoMo and BEAM; renting every answer adds about two points more on LongMemEval only. Retrieval stays local in every placement. ◇
 
 The model is a replaceable seat, and we have the receipt three times over: swapping the
 extraction model from a frontier vendor to a 31B open-weight model moved the
