@@ -6,12 +6,14 @@
 
 Ran Aroussi
 VarOps LLC
-October 2026 · Version 1.1 (v1.0: September 2026)
+DRAFT · Version 1.3 (v1.0: September 2026; v1.1: October 2026)
 DOI: [10.5281/zenodo.22775191](https://doi.org/10.5281/zenodo.22775191) (all versions; v1.0: [10.5281/zenodo.22775192](https://doi.org/10.5281/zenodo.22775192))
 
 Research report
 
-> This is the machine-readable version of *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.1. The canonical published versions are the PDFs in `releases/`: v1.0 (DOI: 10.5281/zenodo.22775192) and v1.1. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11); nothing in v1.0 changes. The Markdown may continue to evolve; each release is frozen.
+> This is the machine-readable version of *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.1. The canonical published versions are the PDFs in `releases/`: v1.0 (DOI: 10.5281/zenodo.22775192) and v1.1. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11); nothing in v1.0 changes. Version 1.3 adds one change of seat, an open-weight answer model, and what it moves (Section 2, "The answer seat, revisited"); it corrects one v1.1 sentence on contradiction resolution and leaves every other v1.0 and v1.1 number as published. The Markdown may continue to evolve; each release is frozen.
+
+> **DRAFT.** Cells marked ◇ are simulated: two complete live runs combined under a fixed rule, with no per-question picking. A same-week live campaign replaces every ◇ cell before release.
 
 Figures: `figures/acropolis-figures.html`. Numbers come from
 the run reports under `../reproduction/reports/`; how they were produced is Appendix A
@@ -45,6 +47,8 @@ We measured the substrate with one committed harness on LongMemEval-S, LoCoMo an
 100K, twice: once with a frontier model in every seat, and once with every seat on a
 local Gemma-4-31B model. We report the retrieval, answering and governance columns for both, the
 negative results along the way, what is measured by construction rather than by adversarial test, and what still needs a live organization to settle.
+
+Version 1.3 changes one seat. With Inkling 2 Mini, an open-weight model with 3.4B active parameters, writing the answers and the local Gemma model checking its refusals, one fully local configuration retains about 91 to 94 percent of all-frontier performance on all three benchmarks, where v1.1 needed a different local configuration per benchmark and still fell to 84 percent on the longest one. On contradiction resolution, the question type closest to this paper's thesis, the fully local configuration now scores within noise of a frontier answer. Renting a frontier model only for the questions where the two local models disagree about refusing, 7 to 19 percent of them, raises the floor to about 94 to 97 percent. ◇
 
 ## 1. Access is not understanding
 
@@ -236,7 +240,63 @@ frontier; they are the benchmark's hardest types for everyone. And contradiction
 resolution, the question type closest to this paper's thesis, is under half for every
 row: the answers name the disagreement and quote both sides, as the contract instructs,
 but the two evidence messages reach the envelope together on too few questions. That is
-the reranker again.
+the reranker again. *(Corrected in v1.3: on the same evidence a stronger answer model resolves most of these questions, so the limit was the reading seat, not the ranking. See "The answer seat, revisited".)*
+
+### The answer seat, revisited (added in v1.3)
+
+Version 1.1 named the reading seat as the one gap the local campaign left. Version 1.3 changes one seat: the answer seat moves from Gemma-4-31B to Inkling 2 Mini, an open-weight mixture-of-experts model (Apache-2.0, 26.4B parameters, 3.4B active per token) served on the same H200 beside Gemma. The understanding seat and the retrieval seat do not change: Gemma builds the brains, rewrites the question and ranks the evidence.
+
+**On the same evidence, the local answer seat now reads like the frontier one.** We replayed the stored evidence envelopes of the fully local runs and changed only the model that writes the answer.
+
+**Table 5. Answer seat only, same stored evidence, our protocol.** Source: `figures/table-5-answer-seat.md` (to be added); per-question records to be added under `reproduction/reports/answer-seat-2026-11/`.
+
+| | Gemma-4-31B | Inkling 2 Mini | frontier answer |
+|---|---|---|---|
+| LongMemEval-S | 84.6 | 89.4 | 87.2 |
+| LoCoMo | 74.0 | 73.8 | 75.9 |
+| BEAM 100K, strict | 42.0 | 51.3 | 52.3 |
+| BEAM 100K contradiction resolution, rubric | 29.5 | 80.0 | 77.6 |
+| unanswerable traps refused, LongMemEval / LoCoMo / BEAM | 26 / 70 / 23 | 26 / 41 / 17 | 28 / 70 / 31 |
+
+Paired against Gemma, Inkling gains on LongMemEval (+40/−16, p=0.002) and BEAM (+60/−23, p=0.0001) and ties on LoCoMo. Against the frontier answer it ties on BEAM strict (paired, null) and reads 2.2 points higher on LongMemEval.
+
+**The new seat fabricates where the old one refused.** Inkling answers far more of the answerable questions and declines far fewer of the traps: 41 of LoCoMo's 88, against 70 for both other seats. LoCoMo's equal score is a trade, not a tie. Most of those traps ask about one person using a fact the conversation states about another. A contract clause aimed at that case (refuse when the material states the fact about someone else) raised LoCoMo's refused traps from 39 to 54 (+18/−3, p=0.0015) and moved nothing else; it does not touch BEAM's traps, which ask about things never mentioned. What restored the guard column was structural, not textual: run Gemma's single call beside Inkling and let Gemma's refusal stand. Two local models now have to agree before the system answers a question one of them would refuse. With that check the clause adds nothing further, and we do not ship it.
+
+**Table 6. Placement, v1.1 and v1.3, against the same all-frontier reference.** Percent of the reference in brackets. ◇ simulated (see the note at the top).
+
+| configuration | LongMemEval-S | LoCoMo | BEAM 100K, strict | BEAM 100K, own protocol | questions sent out |
+|---|---|---|---|---|---|
+| v1.1 own everything, best local configuration per benchmark | 87.4 (95.6) | 76.3 (93.3) | 47.2 (84.0) | 57.3 (84.9) | none |
+| v1.3 own everything, one configuration ◇ | 85.8 (93.9) | 74.5 (91.1) | 52.2 (92.9) | 62.1 (92.0) | none |
+| v1.3 rent when the local models disagree ◇ | 88.2 (96.5) | 77.5 (94.7) | 53.0 (94.3) | 64.2 (95.1) | 33, 84 and 54 |
+| v1.1 own the knowledge, rent the thinking | 90.0 (98.5) | 79.3 (96.9) | 53.8 (95.7) | 66.4 (98.4) | every question |
+| Reference: published brains, frontier in every seat | 91.4 | 81.8 | 56.2 | 67.5 | every question |
+
+Unanswerable traps refused, v1.3 own everything: 29 of 30, 76 of 88, 27 of 40. Rent on disagreement: 29, 71, 24.
+
+"Own everything, one configuration" is Inkling's single call with Gemma's refusal check, the same on every benchmark: no loop and no per-benchmark choice. "Rent when the local models disagree" sends a question to the frontier loop when Gemma and Inkling disagree about refusing it, or when Inkling returns no answer; the frontier model sees that question's evidence envelope, as in the v1.1 rental rows, and nothing else.
+
+Three readings, each as strong as the evidence allows.
+
+**The floor is now even.** One local configuration sits at 91 to 94 percent of the reference on all three benchmarks. In v1.1 the floor depended on the benchmark and on choosing the better of two configurations for each: 84 to 96 percent. The whole gain is on BEAM, the long-synthesis benchmark, where the answer seat was the bottleneck; LongMemEval and LoCoMo move by one to two points, inside run-to-run variation (below).
+
+**Contradictions are no longer a local weakness.** On BEAM 100K's 40 contradiction-resolution questions:
+
+| configuration, live runs | rubric | fully correct |
+|---|---|---|
+| v1.1 own everything, single call | 53.8 | 14 of 40 |
+| v1.1 own everything, loop | 51.2 | 16 of 40 |
+| v1.3 own everything ◇ | 72.5 | 22 of 40 |
+| frontier single call, same local brains | 75.6 | 25 of 40 |
+| frontier loop, same local brains | 67.5 | 21 of 40 |
+
+The evidence in these rows is the same local retrieval; only the reader changes. Version 1.1 attributed the weakness to ranking. It was reading.
+
+**Renting is now a margin, not a rescue.** Renting on disagreement sends 7 to 19 percent of questions out and lands within about two points of renting every answer. What remains between that row and the reference is mostly retrieval: on LoCoMo the frontier reranker puts the right evidence in the top five on 91 percent of questions and the local one on 81 percent. We keep retrieval local anyway. It runs on every request an agent makes, not only on questions, and better local ranking has twice failed to convert into answers: a logit reranker measured in September 2026 (Hit@5 87 against 79 on LoCoMo, the same answers) and Inkling as the reranker (Hit@5 90 against 83 on a 100-question LongMemEval sample, no better live scores).
+
+Two negative results. Inkling in the loop, as the model that plans follow-up searches, adds nothing over its single call and loses on contradictions; so does the frontier model (75.6 single, 67.5 loop). The cause is in the loop: follow-up searches return claim digests without the source excerpts, so a loop that goes looking for the other side of a contradiction gets a summary, not the evidence. The v1.0 and v1.1 loop rows ran on the same code. And handing the final answer of Gemma's loop to Inkling changed nothing on any benchmark.
+
+Run-to-run variation, measured rather than assumed: re-running v1.1's fully local loop in November moved it by +2.4, +1.6 and −3.2 points on the three benchmarks with nothing changed. Differences under about three points between runs made in different weeks are not findings in this section; the release campaign measures every v1.3 row against a frontier control run in the same week on the same build.
 
 The model is a replaceable seat. The organizational understanding is the asset. The
 rest of the paper is about the record that makes that true.
@@ -782,6 +842,8 @@ changes no score and is published for re-classification. Comparisons to other sy
 are cross-protocol and labeled so wherever they appear. None of the three datasets is
 enterprise-shaped.
 
+Version 1.3's rows were measured on the same three benchmarks and the same H200, with one more open-weight model in the answer seat. Its ◇ rows combine two live runs made weeks apart and are replaced by a same-week campaign before release. The new answer model writes about ten times more tokens per answer than Gemma, and on the largest BEAM envelopes 35 live answers came back empty without an error; the cause is being confirmed and the release campaign records every such row.
+
 Two negative results are reported rather than buried. A local cross-encoder reranker
 did not close the local retrieval gap; it widened it. And prompt contracts written
 against observed failure modes did not move scores: three variants on BEAM in August
@@ -805,6 +867,8 @@ company owns. A deployment that wants nothing rented at all
 starts at 84 to 96 percent and can escalate its own refusals, 2 to 9 percent of
 questions, to close most of the rest.
 
+Version 1.3 adds a fourth placement and a new floor. Owning everything is now one configuration at 91 to 94 percent of the reference on every benchmark, and a deployment that wants the last few points can rent the frontier answer for the 7 to 19 percent of questions where its two local models disagree, rather than for every answer. Retrieval stays local in every placement. ◇
+
 The model is a replaceable seat, and we have the receipt three times over: swapping the
 extraction model from a frontier vendor to a 31B open-weight model moved the
 frontier-seat scores by one to two points on every benchmark, measured on identical
@@ -826,5 +890,5 @@ cannot be independently re-run, the paper says so next to the figure.
 ---
 
 Cite as: Aroussi, R. (2026). *Own the Knowledge, Rent the Thinking. Separating institutional
-understanding from frontier intelligence.* Acropolis Technical Report 01, VarOps LLC, version 1.1.
+understanding from frontier intelligence.* Acropolis Technical Report 01, VarOps LLC, version 1.3.
 Methodology: Appendix A, reference v1.3.
