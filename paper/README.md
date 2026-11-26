@@ -919,4 +919,4 @@ cannot be independently re-run, the paper says so next to the figure.
 
 Cite as: Aroussi, R. (2026). *Own the Knowledge, Rent the Thinking. Separating institutional
 understanding from frontier intelligence.* Acropolis Technical Report 01, VarOps LLC, version 1.2.
-Methodology: Appendix A, reference v1.3.
+Methodology: Appendix A, reference v1.4.
