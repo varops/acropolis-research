@@ -5,7 +5,7 @@
 > This is the machine-readable version of Appendix A to *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.0. The canonical published version is the PDF in `releases/` (DOI: 10.5281/zenodo.22775192). The Markdown may continue to evolve; the release is frozen.
 
 ```
-Reference v1.3 · 2026-10-18 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11)
+Reference v1.4 · 2026-11-26 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11; v1.4 adds the answer-seat campaign in A.11)
 Varys harness, main at draft:       93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc  (merge of probe/never-refuse-contract, #65)
 Parthenon, main at draft:           554ae5b18273b6a1a92b8eb7099559c60ef534f4  (merge of feat/directory-generation-revocation, #50)
 Eunomia, main at draft:             549fbf122db8b19e8bde1092795a85456383ae73  (merge of test/permission-propagation-measured, #5)
@@ -567,6 +567,30 @@ appears only in Part I's Figure 7 and here.
   - Knowledge-update questions are asked as of the end of the conversation, not as of the update turn the dataset cites.
   - The evidence budget is ours rather than the leading run's 8,000 evidence tokens: the median prompt is about 7,500 tokens and the mean about 23,000, because synthesis questions carry the largest envelopes.
 - **Cost.** $95.52 in model calls across 21 runs.
+
+**The answer seat, revisited (added in v1.2, 2026-11-26).** Section 2's v1.2 rows come from one live campaign on 22 to 26 November 2026. The harness, the composition scripts and every per-question record are in `reproduction/answer-seat-2026-11/` and `reproduction/reports/answer-seat-2026-11/`.
+
+- **Build and brains.**
+  - Harness `varys` tag `whitepaper-2026-11`, commit `fa4d35c`: the September harness plus per-model sampling defaults and a log line for each failed compose. Both bench machines ran the same binary; the second machine's reports record its checkout, `6be26f0`, because the commit is read from the working tree, not the binary.
+  - Gemma's loop drafts (`agentic_gemL`) ran on 22 November on the September binary (`6be26f0`).
+  - Brains, retrieval budgets and the compose contract (`assembly_v2`) are September's local placement (A.4, A.7). Nothing was re-ingested.
+- **Models.**
+  - Inkling 2 Mini: `thinkingmachines/Inkling-2-Mini` at revision `ed40e7d`, vLLM `0.34.0rc1.dev1127+g1bdc43740` (the first main-branch build with Hopper kernels for the architecture), 131,072-token context, reasoning on at medium effort, the model's own speculative decoder. No temperature is sent, so the server applies the model's sampling defaults. Greedy decoding left 35 BEAM answers empty in an earlier run; the default left none.
+  - Gemma-4-31B: as in September (fp8 KV cache, thinking on, temperature 0), on the same H200 at 55 percent of memory beside Inkling at 36.
+  - The control's answer seat and the rented settling call: `gemini-3.7-flash`, harness settings.
+- **Settling.**
+  - When both drafts refuse, the refusal stands with no call. Otherwise the settling model reads that question's stored evidence envelope and both drafts, unlabelled and in an order fixed by a hash of the question id, under the `assembly_v2` contract plus one review rule: check each draft against the material, write the final answer under every rule above, use the drafts only as leads.
+  - Where Gemma's draft refused, Gemma's refusal stands over the settled answer.
+  - The envelope is rebuilt from the live report: the claims and observation excerpts delivered to that question's composer, in delivered order. That is the input the harness hands the answer seat inline, except that the report caps claim text at 240 characters (1 claim in 12,239 sampled reached the cap). The two-step rows are therefore the same computation; they were not timed as one request.
+- **Renting on disagreement.**
+  - A question is sent out when the two drafts disagree about refusing, or Inkling's draft is empty.
+  - The settle arm replaces the local settling call with one `gemini-3.7-flash` call over the same input. The loop arm substitutes the same-week control's loop answer on those questions.
+- **Judging.**
+  - Every v1.2 row, the control included, is judged by `paper_replay.py --stored`: a port of the harness judge with the A.10 prompts, `gemini-3.7-flash` at temperature 0, the BEAM rubric and event-ordering scoring, and the official abstention rule.
+  - On the control's answers the port reads 87.8, 78.4 and 54.8 against the harness judge's 87.8, 77.7 and 54.0. Rows are compared only under the port.
+- **Timing.** Eight questions per benchmark, one user, concurrency 1, on the campaign's build and hardware. A two-draft configuration counts the slower draft plus the settling call. `latency.py` prints Table 8 from the published timing records.
+- **Checks.** `verify.py` confirms each scored run's records against its summary and recomputes every v1.2 number in Section 2 from the records, with no model calls.
+- **Cost.** $9.32 in judge calls across the v1.2 scored runs, plus about $0.01 per rented settling call; the local seats cost GPU time only.
 
 ## A.12 Release gate for reproducibility
 

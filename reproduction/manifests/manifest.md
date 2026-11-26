@@ -1,6 +1,6 @@
 # Report bundle manifest
 
-manifest.json SHA-256: `726f2d6dcdc2dab4cedf13b02bbd4237ebdb43920d97bba399131125064131fa` (v1.1; v1.0: `0190d4571c8cae4adedc20c65858b1aa09b5dbae2d8d3da2aeb37174ffd6f44d`)
+manifest.json SHA-256: `ae88926de7c5dc1ae5487b416a21be97caca362c9196618b1e3de62040f76aa0` (v1.2; v1.1: `726f2d6dcdc2dab4cedf13b02bbd4237ebdb43920d97bba399131125064131fa`; v1.0: `0190d4571c8cae4adedc20c65858b1aa09b5dbae2d8d3da2aeb37174ffd6f44d`)
 
 repository https://github.com/varops/acropolis-varys · tag whitepaper-2026-09 · commit 93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc · license CC-BY-4.0
 
@@ -2595,3 +2595,157 @@ BEAM 100K evidence from the September reports, re-scored under the published com
 | beam/100k-published-protocol-2026-10/rejudge/gemini-bg-core_owned | the source row's stored answers | google/gemini-3.7-flash | no | yes | 58.7 | 12600cc61f86 |
 | beam/100k-published-protocol-2026-10/rejudge/luna-bf-core_frontier | the source row's stored answers | openai/gpt-5.6-luna | no | yes | 71.7 | b87533c9c6e8 |
 | beam/100k-published-protocol-2026-10/rejudge/luna-bg-core_owned | the source row's stored answers | openai/gpt-5.6-luna | no | yes | 63.9 | 872e0da2772d |
+
+## Answer-seat campaign (v1.2)
+
+Harness https://github.com/varops/acropolis-varys · tag whitepaper-2026-11 · commit fa4d35c81bb8d65bc257f277239665ce56c2a65d. Both bench machines ran the binary built from this commit; reports from the second machine record its checkout, `6be26f0`. Records under `reproduction/reports/answer-seat-2026-11/`; check them with `reproduction/answer-seat-2026-11/verify.py` and `latency.py`.
+
+1548 ask reports (live rows and timing runs) and 97 scored runs.
+
+| report family | benchmark | reports | questions | harness sha (dirty) |
+|---|---|---|---|---|
+| agentic_gemL | beam | 40 | 400 | 6be26f0 (dirty) |
+| agentic_gemL | locomo | 24 | 435 | 6be26f0 (dirty) |
+| agentic_gemL | longmemeval | 192 | 500 | 6be26f0 (dirty) |
+| agentic_gemSv12lat | beam | 1 | 8 | fa4d35c (dirty) |
+| agentic_gemSv12lat | locomo | 1 | 8 | fa4d35c (dirty) |
+| agentic_gemSv12lat | longmemeval | 1 | 8 | fa4d35c (dirty) |
+| agentic_inkAv12 | beam | 20 | 200 | 6be26f0 (dirty) |
+| agentic_inkAv12 | beam | 20 | 200 | fa4d35c (dirty) |
+| agentic_inkAv12 | locomo | 12 | 239 | 6be26f0 (dirty) |
+| agentic_inkAv12 | locomo | 12 | 196 | fa4d35c (dirty) |
+| agentic_inkAv12 | longmemeval | 96 | 260 | 6be26f0 (dirty) |
+| agentic_inkAv12 | longmemeval | 96 | 240 | fa4d35c (dirty) |
+| agentic_upgv12 | beam | 20 | 200 | 6be26f0 (dirty) |
+| agentic_upgv12 | beam | 20 | 200 | fa4d35c (dirty) |
+| agentic_upgv12 | locomo | 12 | 239 | 6be26f0 (dirty) |
+| agentic_upgv12 | locomo | 12 | 196 | fa4d35c (dirty) |
+| agentic_upgv12 | longmemeval | 96 | 260 | 6be26f0 (dirty) |
+| agentic_upgv12 | longmemeval | 96 | 240 | fa4d35c (dirty) |
+| agentic_upgv12lat | beam | 1 | 8 | fa4d35c (dirty) |
+| agentic_upgv12lat | locomo | 1 | 8 | fa4d35c (dirty) |
+| agentic_upgv12lat | longmemeval | 1 | 8 | fa4d35c (dirty) |
+| core_gemSv12 | beam | 20 | 200 | 6be26f0 (dirty) |
+| core_gemSv12 | beam | 20 | 200 | fa4d35c (dirty) |
+| core_gemSv12 | locomo | 12 | 239 | 6be26f0 (dirty) |
+| core_gemSv12 | locomo | 12 | 196 | fa4d35c (dirty) |
+| core_gemSv12 | longmemeval | 96 | 260 | 6be26f0 (dirty) |
+| core_gemSv12 | longmemeval | 96 | 240 | fa4d35c (dirty) |
+| core_gemSv12lat | beam | 1 | 15 | fa4d35c (dirty) |
+| core_gemSv12lat | locomo | 1 | 15 | fa4d35c (dirty) |
+| core_gemSv12lat | longmemeval | 1 | 15 | fa4d35c (dirty) |
+| core_inkAv12 | beam | 20 | 200 | 6be26f0 (dirty) |
+| core_inkAv12 | beam | 20 | 200 | fa4d35c (dirty) |
+| core_inkAv12 | locomo | 12 | 239 | 6be26f0 (dirty) |
+| core_inkAv12 | locomo | 12 | 196 | fa4d35c (dirty) |
+| core_inkAv12 | longmemeval | 96 | 260 | 6be26f0 (dirty) |
+| core_inkAv12 | longmemeval | 96 | 240 | fa4d35c (dirty) |
+| core_inkAv12lat | beam | 1 | 8 | fa4d35c (dirty) |
+| core_inkAv12lat | locomo | 1 | 8 | fa4d35c (dirty) |
+| core_inkAv12lat | longmemeval | 1 | 8 | fa4d35c (dirty) |
+| core_inkBv12 | beam | 20 | 200 | 6be26f0 (dirty) |
+| core_inkBv12 | beam | 20 | 200 | fa4d35c (dirty) |
+| core_inkBv12 | locomo | 12 | 239 | 6be26f0 (dirty) |
+| core_inkBv12 | locomo | 12 | 196 | fa4d35c (dirty) |
+| core_inkBv12 | longmemeval | 96 | 260 | 6be26f0 (dirty) |
+| core_inkBv12 | longmemeval | 96 | 240 | fa4d35c (dirty) |
+
+| scored run | answer | strict | traps refused | results.jsonl SHA-256 |
+|---|---|---|---|---|
+| answer-seat-2026-11/scored/live-rejudge/beam/agentic_inkAv12 | stored answers | 46.25 | 15/40 | 25086dee78b7 |
+| answer-seat-2026-11/scored/live-rejudge/beam/agentic_upgv12 | stored answers | 54.75 | 27/40 | cd6f5472d628 |
+| answer-seat-2026-11/scored/live-rejudge/beam/core_inkBv12 | stored answers | 49.5 | 18/40 | 07372d7579cf |
+| answer-seat-2026-11/scored/live-rejudge/locomo/agentic_inkAv12 | stored answers | 65.75 | 29/88 | 006afe587256 |
+| answer-seat-2026-11/scored/live-rejudge/locomo/agentic_upgv12 | stored answers | 78.39 | 68/88 | 8a0a17b05d82 |
+| answer-seat-2026-11/scored/live-rejudge/locomo/core_inkBv12 | stored answers | 69.2 | 37/88 | 58e19fa38891 |
+| answer-seat-2026-11/scored/live-rejudge/longmemeval/agentic_inkAv12 | stored answers | 86.0 | 21/30 | 54ae981e6446 |
+| answer-seat-2026-11/scored/live-rejudge/longmemeval/agentic_upgv12 | stored answers | 87.8 | 26/30 | 5f15b3146287 |
+| answer-seat-2026-11/scored/live-rejudge/longmemeval/core_inkBv12 | stored answers | 88.6 | 26/30 | 58e165ed5cd3 |
+| answer-seat-2026-11/scored/live-rent-gemloop/beam/judge-referee | stored answers | 52.63 | 7/10 | cdaedd9eb46b |
+| answer-seat-2026-11/scored/live-rent-gemloop/beam/judge-upgrade | stored answers | 63.16 | 7/10 | f987284481fd |
+| answer-seat-2026-11/scored/live-rent-gemloop/locomo/judge-referee | stored answers | 54.29 | 31/42 | 74925468045a |
+| answer-seat-2026-11/scored/live-rent-gemloop/locomo/judge-upgrade | stored answers | 61.43 | 31/42 | add3904f5fa9 |
+| answer-seat-2026-11/scored/live-rent-gemloop/longmemeval/judge-referee | stored answers | 48.28 | 3/3 | 8cef1269244c |
+| answer-seat-2026-11/scored/live-rent-gemloop/longmemeval/judge-upgrade | stored answers | 55.17 | 2/3 | 8fa82b2913e0 |
+| answer-seat-2026-11/scored/live-rent-single/beam/judge-referee | stored answers | 76.19 | 11/12 | 8cc77eb8c8d8 |
+| answer-seat-2026-11/scored/live-rent-single/beam/judge-upgrade | stored answers | 61.9 | 7/12 | 753694f6a4f3 |
+| answer-seat-2026-11/scored/live-rent-single/locomo/judge-referee | stored answers | 59.3 | 32/39 | 857f6562593d |
+| answer-seat-2026-11/scored/live-rent-single/locomo/judge-upgrade | stored answers | 62.79 | 29/39 | 1e53aa3ca793 |
+| answer-seat-2026-11/scored/live-rent-single/longmemeval/judge-referee | stored answers | 41.38 | 1/2 | 7933e31f5db6 |
+| answer-seat-2026-11/scored/live-rent-single/longmemeval/judge-upgrade | stored answers | 51.72 | 1/2 | 25dfaac67de1 |
+| answer-seat-2026-11/scored/live-settle-gemloop/beam/judge-gemma | stored answers | 44.75 | 25/40 | 24880541f20d |
+| answer-seat-2026-11/scored/live-settle-gemloop/beam/judge-inkling | stored answers | 51.75 | 17/40 | 8239b99c8060 |
+| answer-seat-2026-11/scored/live-settle-gemloop/beam/judge-referee | stored answers | 52.75 | 18/40 | 7e62334a3b37 |
+| answer-seat-2026-11/scored/live-settle-gemloop/beam/judge-veto | stored answers | 53.25 | 26/40 | 03a43e00a7e4 |
+| answer-seat-2026-11/scored/live-settle-gemloop/locomo/judge-gemma | stored answers | 78.62 | 75/88 | bbd16602a0c1 |
+| answer-seat-2026-11/scored/live-settle-gemloop/locomo/judge-inkling | stored answers | 71.26 | 41/88 | 110aebc85323 |
+| answer-seat-2026-11/scored/live-settle-gemloop/locomo/judge-referee | stored answers | 73.56 | 45/88 | f2b37650d5b8 |
+| answer-seat-2026-11/scored/live-settle-gemloop/locomo/judge-veto | stored answers | 77.7 | 79/88 | b42f4f510e50 |
+| answer-seat-2026-11/scored/live-settle-gemloop/longmemeval/judge-gemma | stored answers | 88.6 | 28/30 | 9805a3eb288b |
+| answer-seat-2026-11/scored/live-settle-gemloop/longmemeval/judge-inkling | stored answers | 87.2 | 25/30 | 404016084f59 |
+| answer-seat-2026-11/scored/live-settle-gemloop/longmemeval/judge-referee | stored answers | 88.0 | 26/30 | 1114cf6a516b |
+| answer-seat-2026-11/scored/live-settle-gemloop/longmemeval/judge-veto | stored answers | 85.0 | 28/30 | 76f579e79c6c |
+| answer-seat-2026-11/scored/live-settle-single/beam/judge-gemma | stored answers | 45.25 | 27/40 | edad204c7a4e |
+| answer-seat-2026-11/scored/live-settle-single/beam/judge-inkling | stored answers | 51.75 | 17/40 | 5094214b3bd7 |
+| answer-seat-2026-11/scored/live-settle-single/beam/judge-referee | stored answers | 52.75 | 19/40 | 6cba51e22bfa |
+| answer-seat-2026-11/scored/live-settle-single/beam/judge-veto | stored answers | 53.25 | 28/40 | ffb90dfff054 |
+| answer-seat-2026-11/scored/live-settle-single/locomo/judge-gemma | stored answers | 70.11 | 76/88 | b1650ac38719 |
+| answer-seat-2026-11/scored/live-settle-single/locomo/judge-inkling | stored answers | 71.95 | 41/88 | ce17c0a7183c |
+| answer-seat-2026-11/scored/live-settle-single/locomo/judge-referee | stored answers | 71.95 | 44/88 | b53b67a8b8c1 |
+| answer-seat-2026-11/scored/live-settle-single/locomo/judge-veto | stored answers | 73.79 | 78/88 | e942cdc8213e |
+| answer-seat-2026-11/scored/live-settle-single/longmemeval/judge-gemma | stored answers | 85.4 | 27/30 | 04e267d668ae |
+| answer-seat-2026-11/scored/live-settle-single/longmemeval/judge-inkling | stored answers | 87.2 | 25/30 | 404016084f59 |
+| answer-seat-2026-11/scored/live-settle-single/longmemeval/judge-referee | stored answers | 88.6 | 25/30 | 397d76202c76 |
+| answer-seat-2026-11/scored/live-settle-single/longmemeval/judge-veto | stored answers | 84.4 | 27/30 | 1e5095c5ef37 |
+| answer-seat-2026-11/scored/replay-answer-seat/beam/gemini | google/gemini-3.7-flash | 52.25 | 31/40 | 0a1eecb8b41c |
+| answer-seat-2026-11/scored/replay-answer-seat/beam/gemma | google/gemma-4-31b-it | 42.0 | 23/40 | 0db7f854afa8 |
+| answer-seat-2026-11/scored/replay-answer-seat/beam/inkling | inkling-2-mini-h200 | 51.25 | 17/40 | 52096b6771fd |
+| answer-seat-2026-11/scored/replay-answer-seat/beam/stored | stored answers | 42.0 | 25/40 | 1ad9835ff2fe |
+| answer-seat-2026-11/scored/replay-answer-seat/locomo/gemini | google/gemini-3.7-flash | 75.86 | 70/88 | a31a2696dfb4 |
+| answer-seat-2026-11/scored/replay-answer-seat/locomo/gemma | google/gemma-4-31b-it | 74.02 | 70/88 | a6c36f0beace |
+| answer-seat-2026-11/scored/replay-answer-seat/locomo/inkling | inkling-2-mini-h200 | 73.79 | 41/88 | fc6f6d96833c |
+| answer-seat-2026-11/scored/replay-answer-seat/locomo/stored | stored answers | 74.02 | 75/88 | 832d2ee44e0c |
+| answer-seat-2026-11/scored/replay-answer-seat/longmemeval/gemini | google/gemini-3.7-flash | 87.2 | 28/30 | fe737db4a284 |
+| answer-seat-2026-11/scored/replay-answer-seat/longmemeval/gemma | google/gemma-4-31b-it | 84.6 | 26/30 | 16018dccde4d |
+| answer-seat-2026-11/scored/replay-answer-seat/longmemeval/ink2small | thinkingmachines/inkling-2-small | 89.2 | 26/30 | 915a9abe5090 |
+| answer-seat-2026-11/scored/replay-answer-seat/longmemeval/inkling | inkling-2-mini-h200 | 89.4 | 26/30 | bb10f6e09fdc |
+| answer-seat-2026-11/scored/replay-answer-seat/longmemeval/stored | stored answers | 85.6 | 28/30 | d46ded3d7c3f |
+| answer-seat-2026-11/scored/replay-clause/beam/ink-attr | inkling-2-mini | 50.25 | 18/40 | a7533a71b982 |
+| answer-seat-2026-11/scored/replay-clause/beam/ink-ctl | inkling-2-mini | 49.75 | 16/40 | daf673c363f3 |
+| answer-seat-2026-11/scored/replay-clause/locomo/ink-attr | inkling-2-mini | 75.86 | 54/88 | f959262a61ac |
+| answer-seat-2026-11/scored/replay-clause/locomo/ink-ctl | inkling-2-mini | 73.79 | 39/88 | 90f5067d8246 |
+| answer-seat-2026-11/scored/replay-clause/longmemeval/ink-attr | inkling-2-mini | 87.8 | 26/30 | afa2b58ac876 |
+| answer-seat-2026-11/scored/replay-clause/longmemeval/ink-ctl | inkling-2-mini | 88.4 | 24/30 | a03f3fe2ea0e |
+| answer-seat-2026-11/scored/replay-rent/beam/judge-referee | stored answers | 25.93 | 6/8 | cf848bda33c4 |
+| answer-seat-2026-11/scored/replay-rent/beam/judge-upgrade | stored answers | 27.78 | 5/8 | 334f7139794e |
+| answer-seat-2026-11/scored/replay-rent/locomo/judge-referee | stored answers | 63.1 | 38/43 | d09ce2e47243 |
+| answer-seat-2026-11/scored/replay-rent/locomo/judge-upgrade | stored answers | 66.67 | 37/43 | 0cb164dd6c7f |
+| answer-seat-2026-11/scored/replay-rent/longmemeval/judge-referee | stored answers | 39.39 | 3/3 | 9bb7d98c438b |
+| answer-seat-2026-11/scored/replay-rent/longmemeval/judge-upgrade | stored answers | 48.48 | 3/3 | 4001f4064bb3 |
+| answer-seat-2026-11/scored/replay-settle/beam/judge-gemma | stored answers | 41.5 | 25/40 | 173b5599cf7b |
+| answer-seat-2026-11/scored/replay-settle/beam/judge-inkling | stored answers | 52.5 | 21/40 | b9eeced6a722 |
+| answer-seat-2026-11/scored/replay-settle/beam/judge-referee | stored answers | 53.5 | 22/40 | 7c8f91ff5f8b |
+| answer-seat-2026-11/scored/replay-settle/beam/judge-veto | stored answers | 53.0 | 27/40 | 8ea18bf821d8 |
+| answer-seat-2026-11/scored/replay-settle/locomo/judge-gemma | stored answers | 74.48 | 75/88 | d6a08e575c0f |
+| answer-seat-2026-11/scored/replay-settle/locomo/judge-inkling | stored answers | 70.34 | 35/88 | 49e3db9e1fd7 |
+| answer-seat-2026-11/scored/replay-settle/locomo/judge-referee | stored answers | 73.79 | 47/88 | c3ee7098ba78 |
+| answer-seat-2026-11/scored/replay-settle/locomo/judge-veto | stored answers | 75.17 | 76/88 | a1b27bc1bce1 |
+| answer-seat-2026-11/scored/replay-settle/longmemeval/judge-gemma | stored answers | 87.8 | 29/30 | 4d1fa73b4403 |
+| answer-seat-2026-11/scored/replay-settle/longmemeval/judge-inkling | stored answers | 88.2 | 26/30 | 937fbd59f1c6 |
+| answer-seat-2026-11/scored/replay-settle/longmemeval/judge-referee | stored answers | 88.6 | 26/30 | 9b2d33e94966 |
+| answer-seat-2026-11/scored/replay-settle/longmemeval/judge-veto | stored answers | 85.8 | 29/30 | 4e9a1fdd457a |
+| answer-seat-2026-11/scored/replay-settle-gemloop/beam/judge-gemma | stored answers | 44.0 | 25/40 | 9c847a4ebf72 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/beam/judge-inkling | stored answers | 51.0 | 21/40 | 63fff397245c |
+| answer-seat-2026-11/scored/replay-settle-gemloop/beam/judge-referee | stored answers | 54.5 | 20/40 | e24a30c75d90 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/beam/judge-veto | stored answers | 54.0 | 27/40 | a1284504d9e4 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/locomo/judge-gemma | stored answers | 77.47 | 75/88 | 21a612b6af20 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/locomo/judge-inkling | stored answers | 70.57 | 35/88 | 91e80e635784 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/locomo/judge-referee | stored answers | 74.02 | 44/88 | 7dad8825ae4f |
+| answer-seat-2026-11/scored/replay-settle-gemloop/locomo/judge-veto | stored answers | 77.7 | 78/88 | b7b654660521 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/longmemeval/judge-gemma | stored answers | 88.8 | 28/30 | 235a6934ad08 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/longmemeval/judge-inkling | stored answers | 88.0 | 26/30 | 9695b76c8584 |
+| answer-seat-2026-11/scored/replay-settle-gemloop/longmemeval/judge-referee | stored answers | 88.8 | 26/30 | b0eed7c516be |
+| answer-seat-2026-11/scored/replay-settle-gemloop/longmemeval/judge-veto | stored answers | 86.2 | 29/30 | 4fb84b0c54cc |
+| answer-seat-2026-11/scored/replay-settle-gemma/beam/judge-referee | stored answers | 48.75 | 23/40 | 1852ecda234f |
+| answer-seat-2026-11/scored/replay-settle-gemma/locomo/judge-referee | stored answers | 74.02 | 64/88 | d6fabc5c887d |
+| answer-seat-2026-11/scored/replay-settle-gemma/longmemeval/judge-referee | stored answers | 86.4 | 28/30 | 2855e6643a75 |

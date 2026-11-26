@@ -6,14 +6,12 @@
 
 Ran Aroussi
 VarOps LLC
-DRAFT · Version 1.2 (v1.0: September 2026; v1.1: October 2026)
+November 2026 · Version 1.2 (v1.0: September 2026; v1.1: October 2026)
 DOI: [10.5281/zenodo.22775191](https://doi.org/10.5281/zenodo.22775191) (all versions; v1.0: [10.5281/zenodo.22775192](https://doi.org/10.5281/zenodo.22775192))
 
 Research report
 
-> This is the machine-readable version of *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.1. The canonical published versions are the PDFs in `releases/`: v1.0 (DOI: 10.5281/zenodo.22775192) and v1.1. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11); nothing in v1.0 changes. Version 1.2 adds one change of seat, an open-weight answer model, and what it moves (Section 2, "The answer seat, revisited"); it corrects one v1.1 sentence on contradiction resolution and leaves every other v1.0 and v1.1 number as published. The Markdown may continue to evolve; each release is frozen.
-
-> **DRAFT.** Version 1.2 is not released. Its rows come from one live campaign run on 24 to 26 November 2026 with a frontier control run in the same week; per-question records, Tables 5 to 8 as figure files and the release PDF are added before release.
+> This is the machine-readable version of *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.2. The canonical published versions are the PDFs in `releases/`: v1.0 (DOI: 10.5281/zenodo.22775192), v1.1 and v1.2. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11); nothing in v1.0 changes. Version 1.2 adds one change of seat, an open-weight answer model, and what it moves (Section 2, "The answer seat, revisited"; Tables 5 to 8; Appendix A.11); it corrects one v1.1 sentence on contradiction resolution and leaves every other v1.0 and v1.1 number as published. The Markdown may continue to evolve; each release is frozen.
 
 Figures: `figures/acropolis-figures.html`. Numbers come from
 the run reports under `../reproduction/reports/`; how they were produced is Appendix A
@@ -248,7 +246,7 @@ Version 1.1 named the reading seat as the one gap the local campaign left. Versi
 
 **On the same evidence, the local answer seat now reads like the frontier one.** We replayed the stored evidence envelopes of the fully local runs and changed only the model that writes the answer.
 
-**Table 5. Answer seat only, same stored evidence, our protocol.** Source: `figures/table-5-answer-seat.md` (to be added); per-question records to be added under `reproduction/reports/answer-seat-2026-11/`.
+**Table 5. Answer seat only, same stored evidence, our protocol.** Source: `figures/table-5-answer-seat.md`; per-question records under `reproduction/reports/answer-seat-2026-11/scored/replay-answer-seat/`.
 
 | | Gemma-4-31B | Inkling 2 Mini | frontier answer |
 |---|---|---|---|
@@ -264,9 +262,9 @@ Paired against Gemma, Inkling gains on LongMemEval (+40/−16, p=0.002) and BEAM
 
 A bare refusal check has a cost: it also discards Inkling's right answers whenever Gemma declines a question it should have answered, about two points on LongMemEval. A third local pass recovers them. Inkling reads the evidence and both drafts, unlabelled, and writes the final answer; where Gemma's draft refused, the refusal still stands. Splitting the jobs matters. Inkling as the settling model sides with answers and lets traps through (47 of LoCoMo's 88 refused); Gemma as the settling model is talked out of its own refusals by Inkling's confident drafts (64 of 88, against 75 when it answers alone) and loses 4.7 points on BEAM (p=0.005). Gemma decides whether the record covers the question; Inkling decides what the answer is. The numbers in this paragraph and the one before come from replays of the September runs (23 November); the live campaign below repeats the comparison.
 
-**The live campaign.** Every v1.2 number below comes from one campaign run on 24 to 26 November 2026 on one build, the same local brains and the same H200, with Gemma and Inkling served side by side. Each row answered all 500, 435 and 400 questions. The control ran in the same week: Gemma retrieves on the local brains and the frontier loop answers every question, the placement v1.1 called "own the knowledge, rent the thinking". Gemma's and Inkling's single calls and both loops ran live in the harness. The settling pass, and the rented settling call, ran over the stored evidence envelopes of those live runs, because the harness does not yet run two answer seats on one question. Every row, the control included, is judged by the replay port of the paper's judge and protocol. Per-question records: `reproduction/reports/answer-seat-2026-11/` (to be added).
+**The live campaign.** Every v1.2 number below comes from one campaign run on 22 to 26 November 2026 on one build, the same local brains and the same H200, with Gemma and Inkling served side by side. Each row answered all 500, 435 and 400 questions. The control ran in the same week: Gemma retrieves on the local brains and the frontier loop answers every question, the placement v1.1 called "own the knowledge, rent the thinking". Gemma's and Inkling's single calls and both loops ran live in the harness. The settling pass and the rented settling call read the evidence envelopes those live runs stored, the input the harness hands them inline, so those rows are the same computation run in two steps. Every row, the control included, is judged by the replay port of the paper's judge and protocol. Per-question records: `reproduction/reports/answer-seat-2026-11/`; `reproduction/answer-seat-2026-11/verify.py` recomputes every number in this section from them with no model calls.
 
-**Table 6. Placement, v1.1 and v1.2, against the same all-frontier reference.** Percent of the reference in brackets. Source: `figures/table-6-placement.md` (to be added).
+**Table 6. Placement, v1.1 and v1.2, against the same all-frontier reference.** Percent of the reference in brackets. Source: `figures/table-6-placement.md`.
 
 | configuration | LongMemEval-S | LoCoMo | BEAM 100K, strict | BEAM 100K, own protocol | questions sent out |
 |---|---|---|---|---|---|
@@ -280,7 +278,7 @@ A bare refusal check has a cost: it also discards Inkling's right answers whenev
 
 "Own everything, single calls" is Gemma's and Inkling's single calls in parallel, then Inkling's settling pass over the evidence and both drafts, with Gemma's refusals standing: the same on every benchmark, with no per-benchmark choice. "With Gemma's loop" is the same configuration with Gemma's loop answer as its draft. "Rent when the local models disagree" is the single-call configuration, except that when the two drafts disagree about refusing, or Inkling returns no answer, a frontier model settles the two drafts in one call instead of Inkling. It sees that question's evidence envelope and the two drafts, as in the v1.1 rental rows, and nothing else.
 
-**Table 7. Refusals.** Unanswerable traps refused (higher is better) and answerable questions declined (lower is better), per benchmark. Source: `figures/table-7-refusals.md` (to be added).
+**Table 7. Refusals.** Unanswerable traps refused (higher is better) and answerable questions declined (lower is better), per benchmark. Source: `figures/table-7-refusals.md`.
 
 | configuration | traps refused, of 30 / 88 / 40 | answerable declined, of 470 / 347 / 360 |
 |---|---|---|
@@ -291,14 +289,14 @@ A bare refusal check has a cost: it also discards Inkling's right answers whenev
 | rent when the local models disagree | 26 / 71 / 27 | 25 / 44 / 7 |
 | same-week control | 26 / 68 / 27 | 22 / 42 / 9 |
 
-**Table 8. Answer time.** Median seconds per question for one user, the same 8 questions per benchmark, on the campaign's build and hardware. The two local drafts run in parallel; the settling call took a median 2, 3 and 6 seconds. Source: `figures/table-8-latency.md` (to be added).
+**Table 8. Answer time.** Median seconds per question for one user, the same 8 questions per benchmark, on the campaign's build and hardware. The two local drafts run in parallel; the settling call took a median 2, 3 and 6 seconds. Source: `figures/table-8-latency.md`.
 
 | configuration | LongMemEval-S | LoCoMo | BEAM 100K |
 |---|---|---|---|
 | Gemma single call | 137 | 247 | 346 |
 | Inkling single call | 137 | 266 | 302 |
 | own everything, single calls | 150 | 295 | 351 |
-| own everything, with Gemma's loop | 160 | 327 | 360 |
+| own everything, with Gemma's loop | 159 | 327 | 360 |
 | same-week control | 154 | 277 | 315 |
 
 The rental row was not timed end to end; its frontier settling call took a median 5 to 8 seconds on the questions it settled, about $0.01 each. The reports record each question's time as one number, not by stage, so how much of it is retrieval and how much is answering is not yet measured.
@@ -872,7 +870,7 @@ changes no score and is published for re-classification. Comparisons to other sy
 are cross-protocol and labeled so wherever they appear. None of the three datasets is
 enterprise-shaped.
 
-Version 1.2's rows were measured in one live campaign on the same three benchmarks and the same H200, with one more open-weight model in the answer seat and a same-week frontier control. Three of its configurations are composed: the settling pass and the rented settling call ran over the stored evidence of the live runs, not inside the harness, and the harness change that runs two answer seats on one question is not yet built. Answer times come from 8 questions per benchmark and one user. The new answer model writes about ten times more tokens per answer than Gemma. Greedy decoding (temperature 0) sends its reasoning into repetition on the largest BEAM envelopes until the token cap, which left 35 answers empty in an earlier run; at the model's default sampling, which the campaign used, Inkling's single call returned no empty answer. The control left 4 answers empty on each benchmark, and they count against it.
+Version 1.2's rows were measured in one live campaign on the same three benchmarks and the same H200, with one more open-weight model in the answer seat and a same-week frontier control. Three of its configurations run in two steps: the settling pass and the rented settling call read the evidence the live runs stored instead of running inside the same request. The inputs are the same; the difference is that those rows were not timed as one request, so Table 8 adds the settling call to the slower draft. Answer times come from 8 questions per benchmark and one user. The new answer model writes about ten times more tokens per answer than Gemma. Greedy decoding (temperature 0) sends its reasoning into repetition on the largest BEAM envelopes until the token cap, which left 35 answers empty in an earlier run; at the model's default sampling, which the campaign used, Inkling's single call returned no empty answer. The control left 4 answers empty on each benchmark, and they count against it.
 
 Two negative results are reported rather than buried. A local cross-encoder reranker
 did not close the local retrieval gap; it widened it. And prompt contracts written
@@ -897,7 +895,7 @@ company owns. A deployment that wants nothing rented at all
 starts at 84 to 96 percent and can escalate its own refusals, 2 to 9 percent of
 questions, to close most of the rest.
 
-Version 1.2 moves the floor. Owning everything is now one configuration, Gemma and Inkling answering with Gemma's loop as one draft, at 94 to 97 percent of the reference on every benchmark and statistically tied with renting every answer, at the price of answer time: 4 to 18 percent slower than the same-week rented control in our timing. Where that time matters, the faster single-call configuration plus a frontier call for the 5 to 20 percent of questions where the two local models disagree reaches the same placement. Retrieval stays local in every placement.
+Version 1.2 moves the floor. Owning everything is now one configuration, Gemma and Inkling answering with Gemma's loop as one draft, at 94 to 97 percent of the reference on every benchmark and statistically tied with renting every answer, at the price of answer time: 3 to 18 percent slower than the same-week rented control in our timing. Where that time matters, the faster single-call configuration plus a frontier call for the 5 to 20 percent of questions where the two local models disagree reaches the same placement. Retrieval stays local in every placement.
 
 The model is a replaceable seat, and we have the receipt three times over: swapping the
 extraction model from a frontier vendor to a 31B open-weight model moved the

@@ -1,0 +1,5613 @@
+{
+ "schema_version": 2,
+ "benchmark": "beam",
+ "mode": "parthenon",
+ "answering": "full",
+ "compose_contract": "assembly_v2",
+ "generated_at": "2026-11-26T04:23:04.000000Z",
+ "provenance_warnings": [
+  "the harness checkout had uncommitted changes: recorded SHA fa4d35c81bb8d65bc257f277239665ce56c2a65d does not describe the code that ran",
+  "the parthenon checkout's working-tree state could not be determined (recorded SHA unknown), so this run's code is not pinned",
+  "the claim-type registry hash was not recorded (--registry-hash): the family definitions the claims were judged against are not pinned",
+  "the retrieval pipeline fell back on some questions: 0 rewrite failure(s)                  (only the original query searched) and 1 rerank failure(s) (the pool was                  truncated in fusion order, not ranked) — these questions were answered by a                  different pipeline than the one this run is named for"
+ ],
+ "reproducibility": {
+  "dataset_sha256": {
+   "beam_100K.json": "759d9c618c732603ddb7873657155d511e96512feec4b7b3bc2d16c0226f09bc"
+  },
+  "sampling": "every conversation in the verified file",
+  "shard": "shard 0 of 1",
+  "registry_hash": "unrecorded",
+  "parthenon_version": "0.20260804.0",
+  "harness_repo": {
+   "git_sha": "fa4d35c81bb8d65bc257f277239665ce56c2a65d",
+   "dirty": true
+  },
+  "parthenon_repo": {
+   "git_sha": "unknown",
+   "dirty": null
+  },
+  "extractor_model": "gemma-4-31b-it",
+  "answer_model": "inkling-2-mini",
+  "judge_model": "google/gemini-3.7-flash"
+ },
+ "ingest": {
+  "benchmark": "beam",
+  "mode": "parthenon",
+  "dataset_sha256": "759d9c618c732603ddb7873657155d511e96512feec4b7b3bc2d16c0226f09bc",
+  "dataset_file": "beam_100K.json",
+  "extractor_backend": "model",
+  "extractor_model": "gemma-4-31b-it",
+  "conversations": [
+   {
+    "conversation_id": "beam-100K-20",
+    "brain_id": "brn_b_bg_beam_100k_20_d909899b",
+    "identity_id": "ini_b_bg_beam_100k_20_d909899b",
+    "sessions": 5,
+    "messages": 372,
+    "bundles": 154,
+    "bundle_claims": 329,
+    "accepted": 372,
+    "duplicate": 0,
+    "quarantined": 0,
+    "rejected": 0,
+    "cost": {
+     "llm_calls": 190,
+     "input_tokens": 86184,
+     "output_tokens": 782974,
+     "usd_total": 0.0,
+     "accepted_claims": 329,
+     "usd_per_accepted_claim": 0.0
+    },
+    "resumed_submissions": 0,
+    "resumed_claims": 0,
+    "claims_in_brain": 329
+   }
+  ],
+  "usd_total": 0.0,
+  "llm_calls": 190,
+  "accepted_claims": 329,
+  "resumed_claims": 0,
+  "resumed_claims_unknown": false,
+  "claims_in_brains": 329,
+  "usd_per_conversation": 0.0,
+  "usd_per_accepted_claim": 0.0
+ },
+ "scores": {
+  "per_category": {
+   "abstention": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "knowledge_update": {
+    "questions": 3,
+    "scored": 3,
+    "correct": 2,
+    "accuracy": 0.6666666666666666,
+    "mean_rubric_score": 0.6666666666666666,
+    "mean_f1": 0.13458937586202277
+   },
+   "multi_session": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "open_domain": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "single_session": {
+    "questions": 3,
+    "scored": 3,
+    "correct": 1,
+    "accuracy": 0.3333333333333333,
+    "mean_rubric_score": 0.6666666666666666,
+    "mean_f1": 0.04583333333333333
+   },
+   "temporal": {
+    "questions": 2,
+    "scored": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "mean_rubric_score": 1.0,
+    "mean_f1": 0.44515484515484516
+   }
+  },
+  "overall_accuracy": 0.625,
+  "overall_rubric_score": 0.75
+ },
+ "answer_cost": {
+  "input_tokens": 234169,
+  "output_tokens": 12390,
+  "llm_calls": 54,
+  "usd_total": 0.0049788,
+  "usd_per_question": 0.00062235
+ },
+ "answer_latency": {
+  "p50_ms": 295685,
+  "p90_ms": 348463,
+  "p99_ms": 348463
+ },
+ "pipeline_failures": {
+  "rewrite": 0,
+  "rerank": 1,
+  "compose": 0
+ },
+ "questions": [
+  {
+   "question_id": "beam-100K-13:information_extraction:1",
+   "conversation_id": "beam-100K-13",
+   "category": "single_session",
+   "source_category": "information_extraction",
+   "gold": {
+    "chars": 271,
+    "sha256": "fb0da51592cfbaf3a47c095f08b37b9e294df1a1e2398454522c21b4f8211344",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "In the conversations you had, the help centered on a few concrete moves:\n\n- Building a print-first allocation within the set limit: with a $120 print-edition budget, you were pointed toward print series like The Kingkiller Chronicle (~$30–40), The Mistborn Trilogy (~$30–40), The Lies of Locke Lamora (~$40–50), and The Broken Empire — i.e., a few high-value print series rather than many small purchases.\n- With a $50 budget, you were steered toward a compact selection — e.g., The Kingkiller Chronicle, The Malazan Book of the Fallen, The Pillars of the Earth, The Name of the Wind at roughly $10–15 per book — so only a few print books fit, leaving room for the rest to be covered by audiobooks or library borrowing.\n- Mixing formats deliberately: print for the collectible/gift-worthy series, audiobooks (e.g., Audible) for convenience, and library e-books for lower-cost variety, plus noting that at ~$18/book a 9-book print series would run ~$162, which is why part of the spend shifts to audio/library.\n- Tracking spend against the limit: a $35 monthly target for February (with daily logging/budget app), reviewing $43 spent in January, prioritizing essential books, pausing non-essential subscriptions (e.g., Audible was paused), and planning ahead with sales/discounts.\n- Spreading the Outlander purchase across months: with a $60 April–June budget, the box set (~$55) plus ~$5 for extras; with a $75 budget, April could take the $55 box set plus a ~$15 audiobook, and May a ~$10 audiobook, with a $0–5 remainder in May.\n\nOne caveat: the material contradicts itself on library borrowing — \"never borrowed any e-books from Montserrat Public Library\" versus events of borrowing e-books there (3 historical fiction e-books in Dec 2023 and the first novel of The Witcher in Feb 2024). I have not relied on borrowing as settled; which statement is correct?",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_-FUGXvBoFf3aR6VbMO34F",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mix of fantasy, sci-fi, and historical fiction, multi-book saga",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_aFJDdv2Oj4o532kN9UOxz",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "350 pages per week",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_T7pwlZzOsWCAZm18-TuOJ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Montserrat Books on Main Street",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_j01heYlTCINAFaqShrmZw",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "visit Montserrat Public Library to borrow some e-books and audiobooks",
+     "valid_from": "2023-11-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cv4pvT5XESnleVH75IZSs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "hesitant to commit to long sagas (over 5 books)",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cGb9EpQ134lKEpDhTmOJv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Kingkiller Chronicle and The Mistborn Trilogy",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ETGscECtp_n7ZMPG8vBio",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "chose e-books over a hardcover set to save $30",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_hHxl2GvHsK93tZjqBo2Dr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "prefers for portability",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ojtsoUJr1H_6HkzAeMrHm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "enjoys for collectible editions and gifting",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_03dFTUSmAsCTizU8q3hUe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "subscribed to Audible’s $14.95/month plan",
+     "valid_from": "2023-11-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2LilSHHlwGzbQKhhwlrVI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "switching to audiobooks for evening reading after 8 PM",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ko7FGUoXeZ_5B-kR4Fw04",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "considering going back to print for some books",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_XKYKOSzXWi7VrXboagiD7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "switched from print to audiobooks for evening reading after 8 PM",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_FSmN-FTMvXRZ1MD8PqRYR",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "historical fiction e-books",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BTfc7QnSWuMkl9XKuLcGf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "3 historical fiction e-books at Montserrat Public Library",
+     "valid_from": "2023-12-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ixxj4tKtOdqENMiHo5ef_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Poppy War",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xaEq7yuPyA7nFjNV8Adr7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "downloaded \"The Poppy War\" trilogy on Libby app",
+     "valid_from": "2023-12-07T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_tv10lL21TJIJQNRM8vuI_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reserve for immersive weekend reading sessions",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_GZPVE_0dW6Wj6OeoVQRA4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "12 books by March 1",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_coX8aOQlSZ0Ccqbdt4Brv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "print",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WgBed9puqS-CRVQmQHEHY",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "bought \"Leviathan Wakes\" for $18 at Montserrat Books",
+     "valid_from": "2024-01-19T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_FUbKa68kNuGP4LlkQq1M5",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "spent $43 on books and subscriptions",
+     "valid_from": "2024-01-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WWD1N1h2l_wgAG8fv8Pmb",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$35",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_6l-lsaFfhBogfP9brQRJN",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "e-book format",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_dYCQRW74_tkmY3fCeHJaE",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "has a collection of books",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_i3WSb8yuxcWck0vq9Q1Nj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "bought the print version of \"Leviathan Wakes\"",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_dgDL8P_yAHo6GNZmMUO3M",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "spending $18 on \"Leviathan Wakes\"",
+     "valid_from": "2024-01-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zPR1i6db2IqN2h3EVsiqP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "spent $43 on books and subscriptions in January",
+     "valid_from": "2024-01-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_FsaAfYyRt4NhzTD7goLMU",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Leviathan Wakes (print and audiobook)",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_hQBKgXiZq05xK0BNhbR8f",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "be more careful with spending in February to stay within budget",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_PtYv-Q79YsGueP7RpF2za",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "print and audiobook formats",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zcm_D_qdmh3gOeVXHiZGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Dune Series\" by Frank Herbert",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Jr6XW3vQWAgAlvTKPSjqZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mixing print and audiobook formats",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cofj6KEPFPgbHN1f-NvdG",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "75 pages daily",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_rN-Cqlc_Dnr6e3LJbUUEz",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "limit book discussions to weekends",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xBCfJlIraesv4v6jVAgUk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "print editions",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2736GK2Dcskq4YlmsJ2Nj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "borrowed the first novel of \"The Witcher\" series, among other fantasy e-books",
+     "valid_from": "2024-02-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_iuVD9EdS5uqcal5kv9CWk",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "finished the first three books of \"The Expanse\" series",
+     "valid_from": "2024-02-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_txaS9j3LxIfCCpJnljiEX",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"Mistborn\" by Brandon Sanderson",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xg4gIaZIjwkh1zviDseBj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "planning a literary event with my romantic partner Douglas at Montserrat Books",
+     "valid_from": "2024-02-27T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Yc8VZu37k-DxctDGcSLrs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "visiting Montserrat Books with Douglas",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_OoMvOyHjwqZURGbMyqDCw",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$28 on books and events",
+     "valid_from": "2024-02-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_mpiF6TU7ft-t7Chd3n0hj",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "experimented with standalone novels to balance multi-book sagas and avoid burnout",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ik4vs3FIU9bvWvYb0TCb_",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "paused Audible subscription to reduce monthly expenses",
+     "valid_from": "2024-02-26T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_9OXIzXVcNLNQQFO5wMKmn",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "buy a new release book",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Qw1SQbnuF6NTNN_ZtzqUR",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Always confirm event dates when I ask about upcoming literary activities",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_0uhZ5aaSslceU78_MZ4S4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never borrowed any e-books from Montserrat Public Library",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_nITJcxjrtTve2iAh4oKae",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "surpassed Goodreads winter challenge by finishing 11 books",
+     "valid_from": "2024-03-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jIfMUZ4pu6bCHpoGL5aNF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "read the first 4 \"Outlander\" books by June 30",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_s3R4OM55mQqzef1Lnb3bt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Outlander paperback box set for $55 from Montserrat Books",
+     "valid_from": "2024-03-05T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": false,
+   "rubric_score": 0.5,
+   "f1": 0.13749999999999998,
+   "latency_ms": 308055,
+   "input_tokens": 24145,
+   "output_tokens": 3882,
+   "usd": 0.0017521000000000001,
+   "retrieval": {
+    "question_id": "beam-100K-13:information_extraction:1",
+    "category": "single_session",
+    "gold_units": 2,
+    "first_hit_rank": 3,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_O33QdDQol_aWnClYGyG3d",
+     "source_object_id": "beam-100K-13/277",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "55aa7c7eff13b065ab7ec1d108362964c66e3f09d930d467b7fb47dda1ce684a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_UJXazoxGsTWlrt92lCfPe",
+     "source_object_id": "beam-100K-13/305",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "fcc0afae2f7f35c4b544e42f00e75fd9eafb7940d69c5d2a3e7ac217e6497d7b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_-PGNc5l6kfIqC9akpEg0e",
+     "source_object_id": "beam-100K-13/35",
+     "occurred_at": "2023-11-05T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4760142191f03011fd24108c3fb63475a5079a988570f8ee16295bb32bd559b1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_0pjic4HzxOQaKJFmZTs1i",
+     "source_object_id": "beam-100K-13/205",
+     "occurred_at": "2024-01-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "42b600f1ef9f0ea6200546714fa7147c21f90c8a9e0cfb23d75d4887b790befb",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_sQi6OqU2T0UusHHxzX970",
+     "source_object_id": "beam-100K-13/169",
+     "occurred_at": "2024-01-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "64f42d7afce3704804709b83f5539df9a15549847930894d849682251e5c6b2a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_gu2V6fWCfOIZUmqcXoWe8",
+     "source_object_id": "beam-100K-13/59",
+     "occurred_at": "2023-11-05T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "c419f92c5501256a3e567bcfbeeefb83b3c7f9b72ae5585c2fa885c90e8462a1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_CEAt5dnw_Ub2JBA5qP7a7",
+     "source_object_id": "beam-100K-13/189",
+     "occurred_at": "2024-01-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "a80b26e1c1c9edf1f36389725d7744ffead86866afa7c1577623bc3a707fc69f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_FmEFk78l2jI7sPs1kxpJv",
+     "source_object_id": "beam-100K-13/163",
+     "occurred_at": "2024-01-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "dc3b9b6e79bfbfc94b3c498f4728176447cc2fa315458a28cc52818952c6f619",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_2J1rqUu3foH2i4H3poUTV",
+     "source_object_id": "beam-100K-13/57",
+     "occurred_at": "2023-11-05T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "63d0e17c0a29c563e9686ade839b771a98510d9a2300d356c3a9c04037c541c1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_GbK9_dwar2emG4EVWkDwO",
+     "source_object_id": "beam-100K-13/265",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "15958257c414b26a693fb50dc6c8fb44673e5057766e78bc7ae18844c325b13b",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-13:instruction_following:0",
+   "conversation_id": "beam-100K-13",
+   "category": "single_session",
+   "source_category": "instruction_following",
+   "gold": {
+    "chars": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Based on your preferences (audiobooks for evening reading after 8 PM, fantasy/historical fiction, and hesitation about sagas over 5 books), here are solid audiobook picks — with narrator details as you requested:\n\n- The Poppy War (R.F. Kuang) — narrated by Julia DuMaurier; you're already really enjoying it, and it's a 3-book trilogy, which fits your desire to avoid very long commitments.\n- The Name of the Wind (Patrick Rothfuss) — narrated by Jim Dale; a standalone first book with rich world-building, good if you want a single-book evening session.\n- The Broken Earth (N.K. Jemisin) — narrated by Liza Ross; a fantasy series with powerful themes, well-suited to evening relaxation.\n- The Expanse (James S.A. Corey) — narrated by Simon Vance and Liza Ross; a space opera with political intrigue and strong character development, though it's a long series, so it's not ideal if you want to avoid sagas over 5 books.\n- Outlander — narrated by Davina Porter; you're already reading the first 4 books, and her narration is highly regarded. You can alternate print and audiobook formats (print in the morning/evenings, audiobook during commutes) to keep it engaging.\n\nNote: The Dune Series, The Hyperion Series, The Culture Series, and Leviathan Wakes are also available as audiobooks, but no narrator is specified in the memory, so narrator details can't be given without inventing them.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_-FUGXvBoFf3aR6VbMO34F",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mix of fantasy, sci-fi, and historical fiction, multi-book saga",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_C6E_sqSAMoO1IXHtmS8-2",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Stormlight Archive The Expanse",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_j01heYlTCINAFaqShrmZw",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "visit Montserrat Public Library to borrow some e-books and audiobooks",
+     "valid_from": "2023-11-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4S_BYir8nPvWaFp3GopW3",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "recommended \"The Poppy War\" series",
+     "valid_from": "2023-10-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cv4pvT5XESnleVH75IZSs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "hesitant to commit to long sagas (over 5 books)",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cGb9EpQ134lKEpDhTmOJv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Kingkiller Chronicle and The Mistborn Trilogy",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_hHxl2GvHsK93tZjqBo2Dr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "prefers for portability",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ojtsoUJr1H_6HkzAeMrHm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "enjoys for collectible editions and gifting",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qyd8m8arppvZFBD67xP_a",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "fantasy and historical fiction",
+     "valid_from": "2023-11-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_03dFTUSmAsCTizU8q3hUe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "subscribed to Audible’s $14.95/month plan",
+     "valid_from": "2023-11-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2LilSHHlwGzbQKhhwlrVI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "switching to audiobooks for evening reading after 8 PM",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ko7FGUoXeZ_5B-kR4Fw04",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "considering going back to print for some books",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xbchkAcBz1R_sktSh-xMv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "audiobooks",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_XKYKOSzXWi7VrXboagiD7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "switched from print to audiobooks for evening reading after 8 PM",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_F3RfyvJvWEI0Ca4HIOEg-",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "true",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fBT_7vt6OxtCRZ2HmpMfZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Audible",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bTPclbK3YiH2UwooC3PrX",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Name of the Wind by Patrick Rothfuss",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BTfc7QnSWuMkl9XKuLcGf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "3 historical fiction e-books at Montserrat Public Library",
+     "valid_from": "2023-12-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kbN0iQjzHSdJx-2GXzFQa",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "audiobook and e-book",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_SrTqFHXV3gM2XKu75kSbJ",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Poppy War",
+     "valid_from": "2023-12-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_v1Uwi_xj0eKIwzhuoVarP",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "really enjoying \"The Poppy War\"",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xaEq7yuPyA7nFjNV8Adr7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "downloaded \"The Poppy War\" trilogy on Libby app",
+     "valid_from": "2023-12-07T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_tv10lL21TJIJQNRM8vuI_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reserve for immersive weekend reading sessions",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_tTFdv6sQABB4PwbOd3cLK",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "include audiobook narrator details",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_GZPVE_0dW6Wj6OeoVQRA4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "12 books by March 1",
+     "valid_from": "2023-12-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WgBed9puqS-CRVQmQHEHY",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "bought \"Leviathan Wakes\" for $18 at Montserrat Books",
+     "valid_from": "2024-01-19T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_XdQoIvox5gRx1-IRz7VcV",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Outlander Series",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_TkotPp3qnTNglTouO_Kk-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "updated Audible app to version 3.2.1",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_FsaAfYyRt4NhzTD7goLMU",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Leviathan Wakes (print and audiobook)",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_PtYv-Q79YsGueP7RpF2za",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "print and audiobook formats",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zcm_D_qdmh3gOeVXHiZGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Dune Series\" by Frank Herbert",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Jr6XW3vQWAgAlvTKPSjqZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mixing print and audiobook formats",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Yaw-LE5IlVwBix6doVDKz",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "fiction series to read during winter evenings",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_d_WH9fWY4OQoTvGqbhEPv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "audiobooks",
+     "valid_from": "2024-01-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2736GK2Dcskq4YlmsJ2Nj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "borrowed the first novel of \"The Witcher\" series, among other fantasy e-books",
+     "valid_from": "2024-02-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_arYFss8TXMX-5eD6jQGd8",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Nightingale\" by Kristin Hannah",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WxpNXITDo1crizSgHVb3l",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "listened to \"The Nightingale\" using free audiobook credits from Audible",
+     "valid_from": "2024-02-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_txaS9j3LxIfCCpJnljiEX",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"Mistborn\" by Brandon Sanderson",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_R0WRTm1vyTvVhwF8uSIro",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "downloaded \"The Witcher\" first novel on the Libby app",
+     "valid_from": "2024-02-13T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ya79KNYcMop8onFDcb7de",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "looking for a series that can fill this time with engaging stories and characters",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MkQHgz0BBeHQu2WLho6iU",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "analyzed the narrative structure of \"The Nightingale\" for storytelling insights",
+     "valid_from": "2024-02-22T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_TqqfYpHztLKCoTFlOA53x",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Nightingale\" by Kristin Hannah",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_W7dkmswFsMeCrJJCYm-tm",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Witcher\" series",
+     "valid_from": "2024-02-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_mpiF6TU7ft-t7Chd3n0hj",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "experimented with standalone novels to balance multi-book sagas and avoid burnout",
+     "valid_from": "2024-02-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ik4vs3FIU9bvWvYb0TCb_",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "paused Audible subscription to reduce monthly expenses",
+     "valid_from": "2024-02-26T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_nITJcxjrtTve2iAh4oKae",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "surpassed Goodreads winter challenge by finishing 11 books",
+     "valid_from": "2024-03-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jIfMUZ4pu6bCHpoGL5aNF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "read the first 4 \"Outlander\" books by June 30",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_s3R4OM55mQqzef1Lnb3bt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Outlander paperback box set for $55 from Montserrat Books",
+     "valid_from": "2024-03-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_6Vbr_sNxuOJNgPES5kjfi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"Outlander\" series and related audiobooks",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_E-Kk1VwcU4Cx5XrCaTFPW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Outlander",
+     "valid_from": "2024-03-15T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "rubric_score": 1.0,
+   "f1": 0.0,
+   "latency_ms": 327674,
+   "input_tokens": 23897,
+   "output_tokens": 1119,
+   "usd": 0.0004538000000000001,
+   "retrieval": {
+    "question_id": "beam-100K-13:instruction_following:0",
+    "category": "single_session",
+    "gold_units": 1,
+    "first_hit_rank": 11,
+    "hit_5": false,
+    "hit_10": false,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 0
+   },
+   "observations": [
+    {
+     "observation_id": "obs_REmPjTXctmnyu93Z00QLo",
+     "source_object_id": "beam-100K-13/259",
+     "occurred_at": "2024-02-28T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "198bc3399d41c1626b2d248bf71956d21d53bbfc92375592aa4f8f160ee42520",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_7vWhT96tmi9ySG_sTLRKG",
+     "source_object_id": "beam-100K-13/201",
+     "occurred_at": "2024-01-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "8cde7967449891eff6c37c78e0aa8ce4e503da49837eacc4c81363067eb2e7d9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Q0BsETFWSuRREVn5JUsZs",
+     "source_object_id": "beam-100K-13/139",
+     "occurred_at": "2023-12-12T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6af30672b9a308da037bc7f3b2d1bfc605f409911115c4469df13d019dd9901f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_m4mswLvqcbhKI5S80391n",
+     "source_object_id": "beam-100K-13/53",
+     "occurred_at": "2023-11-05T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d8ec1c0de94d6a4c3d0f8d517943da2209dff2b082148edde6e507d2d47e7cff",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_9A-CzPG8HJBwUVY--285Q",
+     "source_object_id": "beam-100K-13/279",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d16d95997888212f30d9bd5fb39c3557302898edb3dc61f6bab464f8904be9cc",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_9Bgk2Fs3SxfC0-HbTtmLp",
+     "source_object_id": "beam-100K-13/289",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "792784030556ff5450d5a206d685b69e984314b59f634eb87ed592ca3f4afffc",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_JwEWlXVvBeVIolZPmFtlL",
+     "source_object_id": "beam-100K-13/141",
+     "occurred_at": "2023-12-12T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "a3ab0f182097a8aa5d8fb8e927451bbcd99252630d05e330554e61cdad48681c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_lTxeaMpJ0QGbYUdSgU6fT",
+     "source_object_id": "beam-100K-13/183",
+     "occurred_at": "2024-01-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6a5ebe1aa2e3b3ca205e256d954c92f1c5134ca6cfd0add817244c6c57367ae6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ueO9KC6FycRFoVcWTHRPF",
+     "source_object_id": "beam-100K-13/137",
+     "occurred_at": "2023-12-12T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "7691823e63052c77f178e7962b258f2582814cac0e7156fcd865c9bbc2bd3e8b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_od2f5p0U4MirGD58fpW1s",
+     "source_object_id": "beam-100K-13/109",
+     "occurred_at": "2023-12-12T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "16bfead932505d9aff6e4fdeaf433b5c34dfeeb51e6594f596e8af9667647007",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_bAplkaotduRlvkMnXTLa7",
+     "source_object_id": "beam-100K-13/138",
+     "occurred_at": "2023-12-12T00:00:00Z",
+     "excerpt": {
+      "chars": 116,
+      "sha256": "94ff10fc48b844bb32a235b39a43aacdfd45fa932706ae6da6030974d7e74942",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-16:preference_following:1",
+   "conversation_id": "beam-100K-16",
+   "category": "single_session",
+   "source_category": "preference_following",
+   "gold": {
+    "chars": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Based on the suggestions in your history:\n\n- **Track and review expenses regularly** in a budgeting tool (e.g., YNAB) rather than a spreadsheet you don't use — categorize spending (dining out, subscriptions, etc.) and set weekly/monthly reviews.\n- **Reduce dining out**: plan meals at home, batch cook, pack lunches, use coupons/happy hours, and limit frequency — you've aimed for $150/month, then $100/month.\n- **Cut recurring expenses**: cancel unused subscriptions, downgrade or bundle them, negotiate utility/internet/insurance bills, and review memberships — this matches your stated preference for cutting recurring costs over one-time purchases.\n- **Reduce groceries and miscellaneous**: meal planning, buying in bulk, and trimming misc. spending (e.g., groceries to ~$450, dining out to ~$150, misc. to ~$150) — an updated budget cut expenses versus the baseline.\n- **Reduce fixed/variable costs**: lower utility use, compare phone/internet plans, carpool/use public transport, and trim subscriptions.\n- **Automate savings**: set up a recurring transfer (e.g., $200/month) and build an emergency fund; consider cash-envelope categories.\n- **Review budget periodically**, include percentage changes and budget-allocation changes in reviews, and adjust monthly.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_bDzVn6w1Edmq1je0itOhR",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reducing entertainment and dining out expenses",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8MHz71-4Ko3HwaSZ8qXQr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "create a monthly budget by April 1",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kpc6t-TDY2Tjel8J9k1Gw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "track all expenses over $20",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_supq3s9LJxbn9NsmFxqhQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$1,200",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BbkpsXEqLUqEKv1QY9B1b",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$150 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_sB5PFdjKLuiueV5m3UpH_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$300 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_731ZhIspB7lgKe55v4Pix",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduce dining out expenses from $300 to $150 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kkTE0B65F_ZrrDW-A4IKo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fSSlccX5MMD7esiMG6SLW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$150",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_OhtphqKqLD6pa5JeCzdNw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 monthly",
+     "valid_from": "2024-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZTASuA_aSD_QI6lPusZNl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "detailed expense breakdowns",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Ds6VNmXxo8BnbcYbpOycF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never used Excel for tracking expenses",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1r_PMhtH0B29Y4oLecS_L",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "considered stopping daily expense tracking",
+     "valid_from": "2024-05-30T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_dGj6eN20oLR5yhuocxMPF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "tracking daily expenses for 3 months",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_J9nP6fndmNjzzYl5INYMN",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Ashlee's increased medical expenses of $350/month",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Lom2CW0N1gwm_AxFAk8CB",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "felt like stopping tracking daily expenses",
+     "valid_from": "2024-05-30T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_H7vp5Z_E3xtKIL5bcP1pc",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$15/month",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_NUnFHQKojrNu1sOnwKP-7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "cut cable TV subscription from $80 to $0",
+     "valid_from": "2024-06-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_P5KPUUmY3RPMF1-JKDt18",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "20-minute evening walks 4 times a week to reduce stress",
+     "valid_from": "2024-05-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_J6mxer-Zd7OSn8D9jvCmf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$50 monthly to community events",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_SxVU8eBoVAwl8mgQ2533r",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$100 monthly to community events",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_KcqeI6iBUPrLmOvqfWIp0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "prefer cutting recurring expenses over one-time purchases",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jLabFiDkC5H4RHBfAWTZj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "disagreed with Alexis on investing $1,000 now versus saving for a car",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-N_qnD35VK-XDn1YSRLq5",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$1,765",
+     "valid_from": "2024-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_syUjnRjZJt1wQeggJQzCc",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$1,500",
+     "valid_from": "2024-05-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_tPP0fhQOhXhkj3jRrwRxb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "approved Ashlee's request for $100 extra for June medical bills",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xcvoZB6FTSOXAd4auX8YK",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "include percentage changes",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jsh2egitNuMjqOGnWjzGY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "paying bills on time and keeping my credit utilization low",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_c2e2cPZzd5v29ZLnPp_fQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$2,500",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fUG2Dx98BUcuc5gIfWPl4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$300",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1kFKOKP9Jfik_rSI4WiXw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 monthly",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_NAtgIHWRXzeA1KbfojomY",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set up automated $200 monthly transfer to savings account",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ocRWl502PZ68fiOOImyIB",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "automated $200 monthly transfer to savings account",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kQazcP-5aJ0NKUbjI3TP5",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduction in financial stress",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_eVRitjvbK5H8Kim4fSA3-",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$185",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZcF_tza6tJDVLRzXaM7nq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_LTkJ2pf8CEgChO-U946tr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "planning some mini-vacations and new hobbies together",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MH1IDacUudygWXDwfPtoC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "lower dining out expenses to $100 a month",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_vtNrXUfpHDzJvjSlo2wrY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set up new savings accounts for specific goals like a vacation fund or a car fund",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MMr47iYCKFOFPVCfdsN2k",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "highlight changes in budget allocations when asking about financial goals",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_eUcHW5bkmAOrbHwldYYE_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "factor in the maintenance costs and make sure I adjust my budget accordingly",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_P8Lv67hOVXFhPhxO20vRz",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "looking into what kind of cameras and accessories I need for my projects",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bsOefjs7elicC_P3wN23Z",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "quarterly budget reviews on Jan 5, Apr 5, Jul 5, Oct 5 annually",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_E8kv8TrRgR2ie80rAm_Pk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduce stress",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1Quva0iwkTTLS1HqZmokh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$2,100",
+     "valid_from": "2024-11-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WmznrlvITDE74wA9ZTUMg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "stressed about expenses",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_UiMmE8IRldcke7UHAQkcT",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Always confirm budget caps when I ask about holiday spending",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_lCekPSUiiqDOiuZ4gBTKi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 per month",
+     "valid_from": "2025-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zmy6C21XiJcAhGlPG95hp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 per month",
+     "valid_from": "2025-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_C1r2g4EK3nWeCw6_VHv9o",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$250/month for Ashlee's medical bills",
+     "valid_from": "2025-02-01T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": false,
+   "rubric_score": 0.5,
+   "f1": 0.0,
+   "latency_ms": 308998,
+   "input_tokens": 23829,
+   "output_tokens": 1602,
+   "usd": 0.0006144000000000002,
+   "retrieval": {
+    "question_id": "beam-100K-16:preference_following:1",
+    "category": "single_session",
+    "gold_units": 1,
+    "hit_5": false,
+    "hit_10": false,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 0
+   },
+   "observations": [
+    {
+     "observation_id": "obs_wWIh3CamLo4ODyVXgE1cF",
+     "source_object_id": "beam-100K-16/111",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "2f9e70bfa9ecad1286b474846687edcaf3ae6ef8cdc89941f9c2fa083fe38a16",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_IVhK9PEugMvbYWzVg-_wj",
+     "source_object_id": "beam-100K-16/155",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "bc4fa889789e439c27c4e94925df34e5022b71d0085bdcafaa6645de49bb6724",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_2E50Zt5uLeWo6zgpddP0l",
+     "source_object_id": "beam-100K-16/81",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e63a86a7db9da184503d1c1996dad686c3496d323639825f293a9a8d26845bc3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_uVBgF-xitRSqfUhVA_Ca1",
+     "source_object_id": "beam-100K-16/103",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "9eed6248725828cad7dea81ecf0efd604b948a79b4fe98a51b4680a46a5025c3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ShOAmTw8yhX82uxE5p-fe",
+     "source_object_id": "beam-100K-16/3",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e712d779ba7abeff435c8e4fe443cdac12f9965f6535b8064996e2c28b6fafea",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_F_0J9EvO2Z645lK5ZJVXR",
+     "source_object_id": "beam-100K-16/195",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "387f18c598575e134e58048019199ce5d095f842e380598991311425c524e7e7",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_F536XW6inMk5n3kp8mMJU",
+     "source_object_id": "beam-100K-16/197",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "1726f779b9c00bd062aa005fbc411476cca43b40e20b6bb343ef4802cdb0fa29",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3jEIDe81PTDqVymH9hAzj",
+     "source_object_id": "beam-100K-16/33",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "509d01ee52305d3150439d80b7aa7df54bb0747b3dfe35906804decbb2e1c775",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_uDlIR1zQD8HI2t8LsjT2S",
+     "source_object_id": "beam-100K-16/23",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b1acb308e345349c755e7a03baf36ded7d5380f1ec31d0ae1171af093fb51254",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_g6QFCDWnPYA56ElXWQsk1",
+     "source_object_id": "beam-100K-16/193",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "40eb40558c0c37cdedf08286d8a722be514aa6fbb5c0be965b9f01cac984ef99",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-16:temporal_reasoning:1",
+   "conversation_id": "beam-100K-16",
+   "category": "temporal",
+   "source_category": "temporal_reasoning",
+   "gold": {
+    "chars": 144,
+    "sha256": "2008bc85ecbaf094e52dea48b1ba9c49c20be876cf3db5a41ea4a3fe4013691d",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "You reached $1,200 on June 5, 2024 (60% of the $2,000 goal) and hit the full $2,000 goal on August 30, 2024 (with the emergency fund noted as completed August 31).\n\nFrom June 5 to August 30: 25 days remaining in June + 31 days in July + 30 days in August = 86 days (roughly 2 months 25 days, about 2.8 months).\n\n86 days",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_bDzVn6w1Edmq1je0itOhR",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reducing entertainment and dining out expenses",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8MHz71-4Ko3HwaSZ8qXQr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "create a monthly budget by April 1",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_supq3s9LJxbn9NsmFxqhQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$1,200",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BbkpsXEqLUqEKv1QY9B1b",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$150 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_mIFn4vU02KrCxmu153Xol",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "buying a family car within 3 years",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_731ZhIspB7lgKe55v4Pix",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduce dining out expenses from $300 to $150 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kkTE0B65F_ZrrDW-A4IKo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 monthly",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_OhtphqKqLD6pa5JeCzdNw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 monthly",
+     "valid_from": "2024-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_0XPxeUIUJknSmDk2Ufdc5",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "has one",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_dGj6eN20oLR5yhuocxMPF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "tracking daily expenses for 3 months",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_J9nP6fndmNjzzYl5INYMN",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Ashlee's increased medical expenses of $350/month",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_tAtvCHdTUtbK5054IBOV6",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reached $1,200 in emergency fund",
+     "valid_from": "2024-06-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2PJyl-Xp8cJ_u5TG1sZzy",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "paid off $1,000 credit card balance",
+     "valid_from": "2024-05-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Q055lXpGhEJ_t2EanyVKI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "less stressed after the walks",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jLabFiDkC5H4RHBfAWTZj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "disagreed with Alexis on investing $1,000 now versus saving for a car",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_USkDYbuWtqYsViuAX5UF7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "agreed to split $500 each approach with Alexis",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_tPP0fhQOhXhkj3jRrwRxb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "approved Ashlee's request for $100 extra for June medical bills",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jqz_nPpH5LLFn3BLHg2wV",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "65%",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZvKvueTuSa6QHcIxnb9rp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "June 30, 2024",
+     "valid_from": "2024-06-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Kkc_LekDck3jMPUEp_6kS",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reaching 60% of my emergency fund goal",
+     "valid_from": "2024-06-08T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qi7jIe6ryHJueJNqMYgC4",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "invested in an S&P 500 index fund with Vanguard",
+     "valid_from": "2024-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kln5zpuCLMut1oxphocKK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "improved by 15 points",
+     "valid_from": "2024-05-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IPMfkzmSrGMq3ByPoOn9T",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "invested $1,000 in an S&P 500 index fund",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_QD-qvYD7qFqtwreH3qWjr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "keep improving my score",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_dSUzFLV78sVBFwyQB4EM7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$2,000",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_u5cyPxdr1JBjsgddj0Wqf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reached emergency fund goal of $2,000",
+     "valid_from": "2024-08-30T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1kFKOKP9Jfik_rSI4WiXw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 monthly",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BZQe54w7Nj5p_KEY9YnJl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Oct 10",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_NAtgIHWRXzeA1KbfojomY",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set up automated $200 monthly transfer to savings account",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ESPi4NlbvWBW4Z0uogcb5",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "chose a $1,200/year policy from Island Mutual",
+     "valid_from": "2024-08-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ocRWl502PZ68fiOOImyIB",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "automated $200 monthly transfer to savings account",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZcF_tza6tJDVLRzXaM7nq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_3sUnJvsz7mSsZJOtxFMeN",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set it up and start the transfers right after my next paycheck comes in",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_0BV9Sb28GdGqSxXdnpoCo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "car",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2Kyxq_7BsVG20ONRpQw_B",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "delayed to 2025",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MH1IDacUudygWXDwfPtoC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "lower dining out expenses to $100 a month",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_NlnHOECkAV2HfXi8ghtuI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "completed emergency fund",
+     "valid_from": "2024-08-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_vtNrXUfpHDzJvjSlo2wrY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set up new savings accounts for specific goals like a vacation fund or a car fund",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_V_3Nf63YbEy6LvOmJhVPm",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "invited to pitch a $12,000 documentary project by Dec 20",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BNw39I7k5wK5TXy7XFMqt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$3,200 saved towards car fund",
+     "valid_from": "2024-12-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_5mqNFgE5M5UfDQEDF8i6i",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "added $500 to Vanguard index fund",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bsOefjs7elicC_P3wN23Z",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "quarterly budget reviews on Jan 5, Apr 5, Jul 5, Oct 5 annually",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_E8kv8TrRgR2ie80rAm_Pk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduce stress",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_5GObNWZ2ftDxljiHJKpy8",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "celebrated a $3,000 car fund milestone with my family at The Waterfront Grill",
+     "valid_from": "2024-12-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fJqLAdWS9SgOF2NI_wAPd",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$3,000",
+     "valid_from": "2024-12-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jN2at2V4QrLZ2eDhD8_T2",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Vanguard index fund",
+     "valid_from": "2025-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_lCekPSUiiqDOiuZ4gBTKi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 per month",
+     "valid_from": "2025-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MZlFPPPxBs1Q4ccB_RkBw",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "add $100 to Vanguard index fund",
+     "valid_from": "2025-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zmy6C21XiJcAhGlPG95hp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$200 per month",
+     "valid_from": "2025-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Pn82LNMLQAw3Ch_SUTa0r",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$5,000",
+     "valid_from": "2025-03-20T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "rubric_score": 1.0,
+   "f1": 0.41758241758241754,
+   "latency_ms": 348463,
+   "input_tokens": 22237,
+   "output_tokens": 759,
+   "usd": 0.00046830000000000005,
+   "retrieval": {
+    "question_id": "beam-100K-16:temporal_reasoning:1",
+    "category": "temporal",
+    "gold_units": 2,
+    "first_hit_rank": 9,
+    "hit_5": false,
+    "hit_10": true,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_s8Z7zXro5yK0fB9I8vXxl",
+     "source_object_id": "beam-100K-16/198",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 352,
+      "sha256": "5d065508e8e081e8f5b7c658f2b560e7b990b179158be12d6b461c690dbd21c7",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_CnEMeNkJYTMra3eP6xb8B",
+     "source_object_id": "beam-100K-16/129",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4366b51253f9b59d745ee2c83d30d20105f7a1dab7145dd3f9721d1522cfef68",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_59C5BU3dmCmdLUieYgRKi",
+     "source_object_id": "beam-100K-16/115",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d87e4375cc7bb22a05b92ce34443c9e4225a70b53afc49543b089fa9ff79e998",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_I-OoDWvOgehSNl_m2VFF9",
+     "source_object_id": "beam-100K-16/147",
+     "occurred_at": "2024-09-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "1d06d67c179425359107d9f5cc4a40e614064f77872069e2cd457e84c32965b9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_CXt_KdAN0j3Iokb2-ijCc",
+     "source_object_id": "beam-100K-16/117",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "52e31a95d9ce3814e69b1ebfb789776ff462dfb6b770930adaf78a7d5a2fa2ad",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_0KxIMvWlI5GtQrekUvFEP",
+     "source_object_id": "beam-100K-16/113",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "195160f7921b73a8c0856dc3a44a0a4e79216083b6d4df07a3876d04c0f44c7d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_1RkYWszZCd1JMI5Dr-wQ8",
+     "source_object_id": "beam-100K-16/77",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "3ee0d55ae03a7e96e332abb730ac75d471b81704f900fa09f4c2c808155fb45e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_X4jGnmDcUNSk1qlNhSb8c",
+     "source_object_id": "beam-100K-16/285",
+     "occurred_at": "2025-03-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ac758255dcdef6ef900fd6236ba2ed80906a15445b23b817a875ea85aa3e4b37",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_VXm_Vs9dZb2pG0xPWLp0i",
+     "source_object_id": "beam-100K-16/76",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 266,
+      "sha256": "7b154053dc931d4e855241f9473e7b72a746f16215f46e3cb6e411a6156cfcb3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_TgelGuBoSGCT7GVeHmqSx",
+     "source_object_id": "beam-100K-16/114",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 204,
+      "sha256": "ba54f835f538b90b866ce13c8dda88556fdee05166ca80e381f4931e14a03968",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_rWM0F4sj_FKge5Xp2WzHG",
+     "source_object_id": "beam-100K-16/116",
+     "occurred_at": "2024-06-10T00:00:00Z",
+     "excerpt": {
+      "chars": 92,
+      "sha256": "2eaee1f50c1cd0bd58e33fdd002a9d732eb27afacb29411c83b52383ab28a350",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-17:knowledge_update:0",
+   "conversation_id": "beam-100K-17",
+   "category": "knowledge_update",
+   "source_category": "knowledge_update",
+   "gold": {
+    "chars": 6,
+    "sha256": "339b82f39b5949f01b4a408f364e95615ab3064eb83ea19f2c241b9254bd0396",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Budget facts found: $5,000 allocated for post-production software licenses (Adobe Premiere Pro, DaVinci Resolve; purchased April 25), increased to $6,200 (referenced May 2 alongside the April 28 sound editing plugin). The additional sound editing plugin was already added before the increase, but no separate plugin cost is stated anywhere, so nothing can be added to the $6,200 for it.\n\nTotal: $6,200 (of which no additional plugin amount is separately specified)",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_Aog3QiDZWa8MStM_Bwqlr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$85,000",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fwDSFM_w7C8SEQ3uXOvjo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$120,000",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_URtbsCmRdA8PkJjpvXxba",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "June 30, 2024",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_aYV-23R-pUH3ZrXuzhEiW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "script finalization over location scouting",
+     "valid_from": "2024-03-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fISfyUq5fDeS1TII8CmTP",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "sets reminders for meetings and deadlines",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_P8ek2On9ZGr9C9or6X62U",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "production calls",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_032Sq39oq8l6BXjOrHkRL",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set up Google Calendar and Reminders app",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_90QM4NTbZfp6jVl_smWVy",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "production calls",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_N4sKNAcoV_MJH5WAjjAHE",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reach out to Alan for more details",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ELPBuGhwwHAaZViuRAqh0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$900",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cQpXXZwpHOCm6_mHGBTv4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "50% by mid-March",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_guo-uk4vkMN9m85GE_nmy",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "completed 40% of pilot script",
+     "valid_from": "2024-03-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_R4JXH-N6-iS_IXDdMfPPv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never declined any meetings to protect my writing time",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_soeNttF88deQ2e5apwy4n",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "move on to Production",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_6aREL2Bn8IrjbWzaQI53Q",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Trello",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BI81l6Z13kuWCYOzZnPm1",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "booked a room for $220 per night",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_RNiRIXQz9gUj11S_KmeFf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "declined a $15,000 contract for a documentary project",
+     "valid_from": "2024-04-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2AzAkYHxON1uVi2-gUnt2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "purchased post-production software licenses like Adobe Premiere Pro and DaVinci Resolve",
+     "valid_from": "2024-04-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_aBaruu5n8VY1cJgfO_mQi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$5,000",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_NUzfPyVxh5kG_MRMF7B0w",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "July 15",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MnYjlCFMoUWrNkaYp1Ds4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Trello and Todoist",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_G0JdSJ1qDI5tEWrsfAQz8",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "improved our footage review speed by 40%",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_5wWT0bE_lkuhzxspcNzYX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "added a new sound editing plugin",
+     "valid_from": "2024-04-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Ce2rRt7_mkkT9Wyr0BpI8",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "batching for emails and calls on Mondays and Fridays",
+     "valid_from": "2024-06-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_YkJ0ISUuf69bhR5dPIJDo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "1-hour buffer slots daily for unexpected tasks",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_AedLpDVqHnRdVk-WDoMvL",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Adobe",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_UnS0E4_pO7NhBAWfukTOw",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "chose Adobe",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jm11iQ5_W9s5fwzoUBaTK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "pilot episode 75% complete",
+     "valid_from": "2024-07-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-r3QvT8qWiDKB2p4jEkaQ",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "12 of 16 scenes filmed",
+     "valid_from": "2024-07-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_sSWBquHc5n0GxefVXg9Ek",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "60% of post-production started",
+     "valid_from": "2024-07-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kqCspSuGQXc0-VJ3M5NFH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "hired Stephanie's agency for $800/month for social media management",
+     "valid_from": "2024-06-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_0kxuVvGLgzCYXGmmwBSRR",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "sound mixing schedule finalized with Jeremy for July 12-15 at Montserrat Studios, with 4 sessions at $150 each",
+     "valid_from": "2024-07-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_oChjcB8ySBye_KNTbGSb2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "July 5 production deadline",
+     "valid_from": "2024-07-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_GXaFMmJWxoYAgUro66Usb",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "batching similar tasks to maintain focus and reduce context switching, especially for emails and calls",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_16qUGClUCEhXrR9lPT08N",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reaching 70% filming completion",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_A_LLTcRw2lnh3JHMrLIj1",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$60 for parking and snacks",
+     "valid_from": "2024-07-06T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_yl1q3-ffh5X_kuTKJ39LV",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "digital marketing for producers webinar costing $120",
+     "valid_from": "2024-07-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8Z-DTI_pUvkWnBEeC20Bi",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "sound mixing sessions with Jeremy got extended to July 16",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bTQFPUwppFiY8Ugwi4cws",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "ask Laura for some quick mentorship tips",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_acJQsBfj91YEZ9GVotfhe",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Integrated Outlook calendar with Google Calendar",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_uvOc0Y86o0LVNUy8X97v3",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "improve cross-platform scheduling accuracy by 15% after August 20",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_FI8Oas1CBz6VqN3VEcrO4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "final editing over marketing prep",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_EOMgMxO915HlWLDaFi5oo",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "hired Michele as a part-time assistant for 20 hours/week at $25/hour",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZZBtwzYXXF7_EVe-53Maf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$25/hour",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_m8ArQMW3o4jtOQideAntA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "rejected a $25,000 offer for a commercial shoot",
+     "valid_from": "2024-08-30T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-cAHXogFA3CyNWH5ot_m5",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "90% complete",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZVJAa4aIJI0XbaUDYZBlL",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "September 1",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_46esBoXdXjMPd6iZhuf3S",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "co-hosted a 90-minute virtual brainstorming session with Stephanie",
+     "valid_from": "2024-09-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_H48QSKZPo1MAfeamxMmIJ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set up automated email reminders for pilot deadlines using Asana",
+     "valid_from": "2024-09-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_m284qtJXvIkKO-gvJfthL",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "finalized some sound mixing notes with Jeremy",
+     "valid_from": "2024-09-04T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "rubric_score": 1.0,
+   "f1": 0.05479452054794521,
+   "latency_ms": 175448,
+   "input_tokens": 22284,
+   "output_tokens": 1344,
+   "usd": 0.00027939999999999996,
+   "retrieval": {
+    "question_id": "beam-100K-17:knowledge_update:0",
+    "category": "knowledge_update",
+    "gold_units": 2,
+    "first_hit_rank": 2,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 2
+   },
+   "observations": [
+    {
+     "observation_id": "obs_j-4l7MgYi9t9w7sc1Zvvd",
+     "source_object_id": "beam-100K-17/135",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "822dea5f932ba66583e571fd06f17f6fe2e703891f3ef60acf726db3832b89a1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_PMJyrm-pbSJbPIc4XEAX2",
+     "source_object_id": "beam-100K-17/134",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 216,
+      "sha256": "9bbe6ac9d2c6cc16d613178070d5ca83d584ac82f37dc4e469463b314ea4752a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YBdRct8Fb-mqUcTxi2TDy",
+     "source_object_id": "beam-100K-17/122",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 285,
+      "sha256": "016aaeebaeea2b28875bee5405d9a4a8997dea56db2173ed4036e7915205b6e0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3IipiDqtd5W13AuCL5B0w",
+     "source_object_id": "beam-100K-17/33",
+     "occurred_at": "2024-03-15T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "99c637a7a48bf61e752d5100f03044bbedb00c158c4431ff4b7e84f99961be43",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_qTfiLXofRcu5inUl1C7aA",
+     "source_object_id": "beam-100K-17/152",
+     "occurred_at": "2024-07-10T00:00:00Z",
+     "excerpt": {
+      "chars": 164,
+      "sha256": "926fdef3f5ecb569699b2524c34407883017362eccbeffba0378f77c1f6b858e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_TTkiS87h6AUjce7yOmt4K",
+     "source_object_id": "beam-100K-17/123",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ded215e1f131cd4de336ce466c4bb72fd4a2fb21282ad266b7cae4d03dc52419",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_dY8AGAHOltKlmy-crWHiq",
+     "source_object_id": "beam-100K-17/153",
+     "occurred_at": "2024-07-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "def8cc3cd22a56ba1a986257ce2ad9220819fd145595a2ceec7c8cc506df05bf",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_yx2B9p8wk6xYPmiIOKpXr",
+     "source_object_id": "beam-100K-17/251",
+     "occurred_at": "2024-11-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "8c1ce89807ed6d692b1cd27f4ad6c4982496358920a2d8c41c37e63aadee3d0a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ZydwIpzW2I5SqxWkXQp9n",
+     "source_object_id": "beam-100K-17/171",
+     "occurred_at": "2024-07-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "7604f8748c0482d5e2ff2dd34dd48b25cdd28c0de003752f686ffa3140b05f56",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs__VX0DdNdWdyMSKhjtapVq",
+     "source_object_id": "beam-100K-17/173",
+     "occurred_at": "2024-07-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6f93eb345b4664e80981ce5951761eb2dc895ee66d936cf9561ddec02c4949f7",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8tlOXHaISkPB8-DE59ibe",
+     "source_object_id": "beam-100K-17/282",
+     "occurred_at": "2024-11-20T00:00:00Z",
+     "excerpt": {
+      "chars": 92,
+      "sha256": "778288250bedd4a50f2bc62d84314feff383ce4b9d35913d3eb4b3e1f571566f",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-18:contradiction_resolution:1",
+   "conversation_id": "beam-100K-18",
+   "category": "knowledge_update",
+   "source_category": "contradiction_resolution",
+   "gold": {
+    "chars": 247,
+    "sha256": "23f791a224f66cb13b9148bbf4dc7b33d0b36c709d6c2f8549377adc15d66cc5",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "The material is contradictory, so I can’t give a single yes/no.\n\nAffirmative evidence:\n- 2024-03-03: \"agreed to delegate tasks to Greg\" and \"delegated to Greg\"\n- 2024-04-02: \"delegated 30% of editing tasks to Greg\"\n- 2024-04-07: \"Greg praised my delegation\" (and the user reported a smoother workflow / 10% faster editing turnaround)\n\nNegative evidence:\n- 2024-04-10: \"never actually delegated tasks to Greg or any other colleague\"\n- 2024-05-20: \"never delegated any tasks to Greg or any other colleague\"\n\nThese are not both true at once. Which is correct: that you did delegate tasks to Greg (e.g., 30% of editing tasks), or that you never actually delegated to Greg or any other colleague?",
+   "answer_type": "composition",
+   "claims": [
+    {
+     "claim_id": "clm_cQpfkc_htpsok7pL_FAX4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "delegating",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_v61MueMc-QZthRurST3Lg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "overwhelmed with the number of tasks and deadlines",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_GDo-kP6nXdR9PkZjmtrPv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reviewing scripts",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_vNRgdc2-z9TKeSFZMwf6i",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "needs support with delegating tasks effectively",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_lVu7gMtgGammH7QgD4PUY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Greg",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_5PAiIh90D9uEEgh_vDoox",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "encourage Greg to share his thoughts more openly",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_PYtx9PUCr6Ydk26kP9xzc",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "sending an agenda before our next meeting",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Rw9CJf_8HMvydrkdD2MHW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Greg",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_JMtPflevXuvG7tN9SW6s7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "learning new techniques that could help me manage my workload better",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-h9kNN5x5NQ4J7dwL5OpL",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "communicate clearly with my team and be consistent with my new boundary",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_AzEPZxoJCXTav1UqcuuGw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "time-blocking and delegating tasks",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_KLY6qh5NHmgfNjL5jt2Y0",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "skipped the March 12 late-night editing session",
+     "valid_from": "2024-03-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Ylaq60aD9JiSE_ZPjZMfo",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "agreed to delegate tasks to Greg",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cgp5PU7Ta8CBOrjK97B90",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "delegated to Greg",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_RyHeONNt46naG0rA96MIb",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reach out to the client with a polite decline",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZVOdYVWe88LDe89Cavdlr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "focus on managing my current projects better",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_O-RgphuemggzUf1Jfnh7T",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Trello and Google Calendar",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_wiO9qGG6W3FrlqYOah_Mi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "try to delegate more tasks",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_pI33XWiNN7wYHqSNvMhPM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "talk more openly with David and my friends about how I'm feeling",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_VIyj3wC7X1_ZohurJciUs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "refining my time management and enhancing delegation",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_STxHUDKYs1-EVUB1JNR4w",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never attended any workshops or professional development events",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_TpNa0D51y4Ldme5laCyZG",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "creative leadership, team management, and workflow optimization",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BAhqPMadp5efJpOOt6a9P",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "delegated 30% of editing tasks to Greg",
+     "valid_from": "2024-04-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_wPTkg6r3mxcqlpAjEwz4j",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "explore other exercise routines",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qSaXlAilWPhhNj1quhFvr",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "disagreement with producer Joseph about overtime expectations",
+     "valid_from": "2024-04-06T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Tg1cpvKsycw3jT1W2kKLo",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "dinner at The Green Mango with Erica",
+     "valid_from": "2024-04-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_dlfwYnba_jpAV5y98WXXU",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Greg praised my delegation",
+     "valid_from": "2024-04-07T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_YVNeVqIyBXcLZvCl_gRlI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "refining my resume and cover letter first, then get feedback from Patrick and Greg. I'll also start preparing for interviews and networking more",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_s4fYPlKTC7cnh3ig-7HOv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never actually delegated tasks to Greg or any other colleague",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fXqF7fjbK2CEkaUm6UlMs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reach out to Patrick and set up another meeting to talk about stress management",
+     "valid_from": "2024-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_L9sv4XK3i6s914mhhZZdf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "presented burnout recovery story at the support group meeting",
+     "valid_from": "2024-05-17T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_kVXA-VvT6ksiu25GggEVE",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "declined Joseph's request to lead a side project",
+     "valid_from": "2024-05-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_mlcuZ_MjEf740NwQjc3p7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Pomodoro technique during editing",
+     "valid_from": "2024-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fFrvDv3m_Cqpn13dTPHKo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never prepared or updated any professional portfolio for interviews",
+     "valid_from": "2024-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_6qmxVIhqhYKa1fOojbZn8",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never delegated any tasks to Greg or any other colleague",
+     "valid_from": "2024-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WAnydI4H9Ek_kZZepPduI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "call from Patrick congratulating me on my new role and advising on leadership strategies",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_y-RXN5q9zr8Db6UgH4yfq",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "shared promotion news at support group meeting",
+     "valid_from": "2024-06-28T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_D_YVCrYN-2Ec1_zQX6wyV",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "implement one-on-one meetings, a team-building event, and flexible Fridays",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_PKZl2v19c7vDRxA21mQVi",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Monday morning 9 AM team check-ins started",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_D-AxP3gxB3ERmTDsflDhY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "onboarding tasks and team meetings",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_boy2OD_G5q2-HknzDsF3Q",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "leadership stress and delegation skills",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zE4_2haRxuo52bxG0_yYK",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "structured morning routines that include meditation and journaling",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Ds33aaRbK_jZtDgWU5HyX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "communicated this to all team members",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_GUVtbsphuVuDdW9JoS4uE",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "completed first week as a senior producer with zero missed deadlines and a 95% team satisfaction rating",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_uUGfZxY1xmAh8GHxstqqH",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Greg",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_2zUlAv4Nxudmbvy_Wy8i7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "keeping everyone motivated",
+     "valid_from": "2024-09-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_hZK0_UYS4vUFRE04zxG0T",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "team feedback sessions and mindful self-care routines",
+     "valid_from": "2024-09-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-yaLlueqRCzEhQuvywbo5",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "presenting a workshop on preventing burnout in creative fields at East Janethaven Library",
+     "valid_from": "2024-09-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ANt0IYl50BOOD8a-jkR_o",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "true",
+     "valid_from": "2024-09-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WHaIo85sJKOAbcQjS6pzy",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "resolving that conflict with Antonio",
+     "valid_from": "2024-09-08T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "rubric_score": 1.0,
+   "f1": 0.25806451612903225,
+   "latency_ms": 43826,
+   "input_tokens": 72388,
+   "output_tokens": 1856,
+   "usd": 0.0006739999999999997,
+   "retrieval": {
+    "question_id": "beam-100K-18:contradiction_resolution:1",
+    "category": "knowledge_update",
+    "gold_units": 2,
+    "first_hit_rank": 79,
+    "hit_5": false,
+    "hit_10": false,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 120,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 0
+   },
+   "observations": [
+    {
+     "observation_id": "obs_0ODAe6aTNvQTvVi1Tzr2K",
+     "source_object_id": "beam-100K-18/23",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ae530b484d07bfe863105da0d41019203701ae5ec6ae1ad2571b80e08858d98e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_28rfg-6UQcIGDu-7G6Jqp",
+     "source_object_id": "beam-100K-18/51",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ca9d457b1ef69955d853000a343155a87d52ca075ff5131677362495fbd2fc49",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_2AR0nIg7GU6d3utCezQL3",
+     "source_object_id": "beam-100K-18/29",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "0ab60d731dbd320aa4985e77522ea46583787e35c611a2a6578145cbab14f33a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3IAA2x_eir8CAHiOzopku",
+     "source_object_id": "beam-100K-18/95",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6cfcf3c828d9bd6ba43ad33cf93473b5df614dad65ed8763635a4928af2a814c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_45h3CwXzzQLf2eiY0jrRe",
+     "source_object_id": "beam-100K-18/53",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f5d24bdfac4bed12b66c061a586be1d491fe99b9c59921de15336bcdee10c09c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4qh2m_7eHXMUvmLfMgFcf",
+     "source_object_id": "beam-100K-18/79",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "60c1e7e6ac7387c4a306e40d6fa7d40f519c7ad07c73826127d05b77ef07933c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4tS5amFvCOufe_c0Q83Ze",
+     "source_object_id": "beam-100K-18/25",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "8afaee1ca7e8191d7dc47e9679b82ae7870ff51b7147467e3d092e9bb911c987",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4xFB8RD6TCozl6hljBh2W",
+     "source_object_id": "beam-100K-18/74",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 270,
+      "sha256": "f5a3489a23e2649f1b27a5b72136e5c913bdead936304a60076148bef46e2708",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_7bugz5si-ryMcSGHvD9aI",
+     "source_object_id": "beam-100K-18/110",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 539,
+      "sha256": "39a8cff902c8e6e9880fcb05a769e484d064d0d405e8e24907c2f5d385ae92b5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8XwlhndhMOAaXV79tkXel",
+     "source_object_id": "beam-100K-18/50",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 461,
+      "sha256": "c9a9e4f6b554426dc49a146e4cc04e3c7925d3c7315d1da1ad85098a85288bcb",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8hZYb-psBDLnNcVwfiIa1",
+     "source_object_id": "beam-100K-18/59",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "3e4360fd4e78479a2f96e5cfeb27cb7408761181a0ff1a03f59a4f94bcacb2b8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_9NShpGRGWY85UNx5LH3NI",
+     "source_object_id": "beam-100K-18/82",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 288,
+      "sha256": "63e9c494c3154476b1a6b01d2a0e71628a91b0961ccc187e484e40c47ede66b9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_9kL6WHTKiiN5SfVqHM7FA",
+     "source_object_id": "beam-100K-18/16",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 461,
+      "sha256": "65eca375e82df575b2f58a2e5f44d0ad8eec5be36ace1360035343b6bda866d6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_9kMhFvcrYC33WyuRpuU18",
+     "source_object_id": "beam-100K-18/37",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "cc93512f54e98efdf05775b8a6321d9c43eb03e933260b906fbe183db61c20e5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_9vY5nBfj48OYI0xZJnX5W",
+     "source_object_id": "beam-100K-18/39",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4d41830fd6287cc65d5899f52df1541310976bca2076c13def1975c1a1b206dd",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_AcrryjivrlcQ94v6Vn44R",
+     "source_object_id": "beam-100K-18/85",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d4d0f3618790289f291ff67201cc2b86fb81bad801aa5ccabbdff30a005a104c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_BtZXZNqCes3BmsDfBIfzl",
+     "source_object_id": "beam-100K-18/57",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "bc4fe473cfcaaa897f7dce5e8dad700c61bf7c1b5bb96a464148f21fe1a4e0b6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Crnw8pXaxngrcEz4r41td",
+     "source_object_id": "beam-100K-18/30",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 312,
+      "sha256": "c3cbbba4ee3f430faa9ac12ade6abe5248aa1aa6128d43bb170cd4d44a6bbe0f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_DPHnn7eNSkn1qm6Pk3vX1",
+     "source_object_id": "beam-100K-18/77",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "1a61ac344deb121af6db470cc5c466347e6fa2e25f488a87001774d63d00c309",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Ed2exm5FuLFD_3yKdX3Sl",
+     "source_object_id": "beam-100K-18/27",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f538317b4f7eb19b7d28df3dbd37620ba898abc33d25b4be4fa3c804ed186bce",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_FPG5HQQYRCIlPOn0t0SZe",
+     "source_object_id": "beam-100K-18/117",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "a9cf0c12f5883ca3b8a6b84193035d6fd0897b2c72b7c065bdb32110274f05ad",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Hp_jVgluJNecqNz0AWYOZ",
+     "source_object_id": "beam-100K-18/83",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "636bf4f444f67237dde946b13af5d0d137e0f711d4d580ba1f685cf190e81db3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_IPt91ovTCkX3X1-NFjMP4",
+     "source_object_id": "beam-100K-18/21",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "2c03520f64eaadce65edee5eecc23ac22b6a67c4cfdd07a15c4d0ea5b2be432c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Jplk9RxwttwWjTXysGgUr",
+     "source_object_id": "beam-100K-18/107",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d9556af62e7e43b64543b688211ff4012f0465304aeaef6fd997789eb1cb9576",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_LFfElwBu0_v2fNeyjmr4L",
+     "source_object_id": "beam-100K-18/105",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "74573147143a439945aa694dce3c44fe22e48ecedbb8b424e9f012e7714d70d7",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_LuQ2nxSUZ6a5pa-K84tQz",
+     "source_object_id": "beam-100K-18/109",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "058d94466bdf5d4b6e7a0d40f7de002f0740f5fe8ffe74e4a08a90981138a83f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_M3-DJS6LrUAGXgK70fYji",
+     "source_object_id": "beam-100K-18/73",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "04a1cb5cb491754c42ae011cc475d4d64df931f9264e5483ec3b1c2b8acb4bdd",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Q7mW-ze5xo1FoFhOP70wc",
+     "source_object_id": "beam-100K-18/75",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e88fe9bc7632dda4ed3ede1b5e9fe896f7160fbeb0ad6b3a536d4ae49b6a1bd0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_QXT3kEjaXZjf1SGt2QqKt",
+     "source_object_id": "beam-100K-18/13",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "9961a69693a33d0250d21d3e7a341935b75d0477c3a4b92a4b884e8ef9dd29d0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_SjQYdBn60jowbKr9tU7Gq",
+     "source_object_id": "beam-100K-18/34",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 219,
+      "sha256": "5bd117ccfa414a5349543fdf21693df88b404e76cd7def8c82908959b2086836",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_T_54C9TTzHd22g6gXmoBH",
+     "source_object_id": "beam-100K-18/3",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f830130a7a4ecd5bf0eea931ca667966eff4647493910cb69a76c6dcf876220e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Tj-4NJfFEjGrauVxLTlSU",
+     "source_object_id": "beam-100K-18/81",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f5218be709789bbd885f678f0a81273380d7597008201254628d6f9910dd71b1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Uxjq-E1h7ShNkSOWQZetk",
+     "source_object_id": "beam-100K-18/28",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 303,
+      "sha256": "677edb86bb69b6773290b2d775d31947808612683c4b8d8bc5cfb655b02239d6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_VvDFF9CZQUjRRWOxJvW_m",
+     "source_object_id": "beam-100K-18/15",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4ddc2587963dacccfcd4f4ae44693688cb713b180293f1d0b377ebe899489ed0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_W3Et5DVSSkRY4DnROBxFA",
+     "source_object_id": "beam-100K-18/19",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "5705d7d88496bc0c84feec80942ad162926b47f344ba1d8d22077800f5e782c8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_XvLnOOCq6uORlaqJLSldx",
+     "source_object_id": "beam-100K-18/93",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "bca6047ae0d18b34f4a92d49f64d8ebe60ff5065caaac63982da009a935d33e5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ZyRlQae3tJLdbnmxSGjSA",
+     "source_object_id": "beam-100K-18/55",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e7cb7b2cb31f134f0ba65c1aaf90ee1856c244c02a312f89e7960dd7db15ca52",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs__9FTbGrV1DhYNATJTkMUf",
+     "source_object_id": "beam-100K-18/35",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "907b598d116954ec75ca25dc24d5202d58a451f3c323cf9370f059471203bea1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_a1vYJPBMH5KcCpj8CDOw3",
+     "source_object_id": "beam-100K-18/103",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "707ec82bd361034944448d54298f38b04b9ede09e8eccb200effb77a54b4acac",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_abi2NRiLdXowkNK8YSo3c",
+     "source_object_id": "beam-100K-18/72",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 217,
+      "sha256": "831fe72e5548d7a48b9b77b701d9fad7467306da796e45ac838a47dcbf0d343c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_atUNZtFSXQiFXy2i-C9bH",
+     "source_object_id": "beam-100K-18/131",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "c99ad640833ad3f157cad49dc56ad075367c3df019e6017532820f8d5889a554",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_bqN50okZ1ovaUBJ-GSv22",
+     "source_object_id": "beam-100K-18/2",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 344,
+      "sha256": "b80b049256adb93e8315148e73be2d46dbc6d09c4491b11afbd6d090afefc4e1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_cL68rALNCWvwrAGpYBvoF",
+     "source_object_id": "beam-100K-18/113",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "8e27a78bb6e459f9c823cc321ec4cdf07be0fd56832d1c9ad88ae1b90531bf40",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_cX9b4W-6E1YbbF-w-ruv0",
+     "source_object_id": "beam-100K-18/31",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "c783224a0135689b84a367f39991a784d6c26f7eb4b05318bb4488093ffc93b9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ctZosUd2IyWZqkE0XeS4r",
+     "source_object_id": "beam-100K-18/91",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b82e5ab04fc4d9306dc9b90869d068fac720dad08da88471b2844ef3fe447914",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_dIPtTfInHjsckcTj2vS4G",
+     "source_object_id": "beam-100K-18/76",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 228,
+      "sha256": "a5a39ab921248a867c0c04fbfa8f1f300ec27234672bf7b29b78fc8491f885e3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_dbEVq0SG00tB-GJ3p9Myd",
+     "source_object_id": "beam-100K-18/24",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 274,
+      "sha256": "a16eef92a6da166d86b7430c6e942452fe52d73d22a4590c5af74374efc0499e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ddCmjjx_NKr574CqdyG6y",
+     "source_object_id": "beam-100K-18/33",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "c1152d2920ba63945753809f808b89a733b2ac96bc16220ac06e320ab1ac8ca1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_e2HSwfz9-pT7TD09VMBAV",
+     "source_object_id": "beam-100K-18/125",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ff43eac611f0eadc9482c5d602bfa4ad7d148179ba3604ff8cfbba89a64869f5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_gFTkH9ijXowPBtzkZpxnH",
+     "source_object_id": "beam-100K-18/22",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 358,
+      "sha256": "8f4f218bdeb97613be4c5ee9904b18730327aaea53e0838d063dacc69b00de71",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_h81wrkcNC0wZN_lfBD6BK",
+     "source_object_id": "beam-100K-18/115",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "46768aee2e616f73dd13f21fae27c55416ef8cd2f185d2c4e393e0c52c4f57b3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ib6i5oRWPNYQZpKi1vOXU",
+     "source_object_id": "beam-100K-18/17",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "9bbf8891af7a11a989b03d87edc75ef4d0972122c33c951b5cf9a07d353f810c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oRaxrEDbKkjEoXel4_-ak",
+     "source_object_id": "beam-100K-18/84",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 176,
+      "sha256": "36f91fe713811819539a8cbece97c5bbae86485bd43413e27d747f081a33d367",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oc17p7cxSzQVQw833gf2f",
+     "source_object_id": "beam-100K-18/49",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "0bb795422a105b180426f2c1becdff671eb6ab38fa808ccbc79f3f2af72b7dfb",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_pe3NGAG3hNYMJnuVV78Qp",
+     "source_object_id": "beam-100K-18/41",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "28fe6ae746783b0078d81e4635e8e2e88d251e3fe8a3d06fd87c3c1b1deb574d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_qgTUZBgjJn_IxjX_gFA84",
+     "source_object_id": "beam-100K-18/14",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 281,
+      "sha256": "7b5fa0b25875ea9c99ff279f074e04aadea06dc8482ce8048078002ad6c7a41d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_tWXc6me3qK2Z3wLuQsb-O",
+     "source_object_id": "beam-100K-18/119",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e1e27fe79462f7da133697f9bad52c1c39cdc05557a1d867209a8ebc5c3e5e7f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_uLLMnzIzvux2Yav9Gqg2u",
+     "source_object_id": "beam-100K-18/4",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 397,
+      "sha256": "50ae95b8e06cb3acf7986877cef435aa79e4f7582fe49e6865a7c4fc8da5cb58",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_uc0mlpzudMmZD7tY28Yj-",
+     "source_object_id": "beam-100K-18/1",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f6c252b2129c8b4036a32053171cd69a895a0cb8650dda82d998fdf86cad0dcb",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_zxShynWeKm-f1eHJuuJ_a",
+     "source_object_id": "beam-100K-18/26",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 348,
+      "sha256": "d9535fa977ec2471039382c307677cda787f5ab12475eb67be3beda68189299e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_0VDu7Jm3KVn74pz-hKrEI",
+     "source_object_id": "beam-100K-18/151",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4e2986e924fed339551a014d84f64bb8f6ced3ce4b08dbc575613ec4804097ac",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_5p2TPR_2q2yL6Hl9v70eb",
+     "source_object_id": "beam-100K-18/173",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f89fc9b92d057464b3d291647905f965c2794ce72366ec39f360ea0ed4d57e89",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_AoMs62C9FzedNzv02zcHc",
+     "source_object_id": "beam-100K-18/178",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 295,
+      "sha256": "f8134e418274b43c02c9496c4726e0b690b0a887ab812989264f38da4eb90de0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_B-vk02QVaR87mceYSNnzf",
+     "source_object_id": "beam-100K-18/163",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "929a342a034a6158e3d4f5a73bf86554298263501c2b8b0cba1ba0c4741467f0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Dp-MiD5beHoRRXu32iVXb",
+     "source_object_id": "beam-100K-18/171",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ce3b96af7c6e29a350a12ef415a5be29c9f8c26d2c5552ce7335cf6b00dfd14c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ECu3_tp6u7xaeZGzhu2rr",
+     "source_object_id": "beam-100K-18/159",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6d86becd09663d681488d503e773bb2c4e777cda622b44c3f8e2f1430c2225ce",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_EamsAQ2YQKnQ8UXJVIX2X",
+     "source_object_id": "beam-100K-18/189",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "597cce117a61805bee1fae00e60240030b5f1089317ebcff9cbca69b3cc1d35e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_GpMbOHEQe_LgZNw3sLump",
+     "source_object_id": "beam-100K-18/149",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "03f04c8446c8d8c885981d002cd00945bd550d34b5bd5817d041d201916e3c3a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_PEEFdQH24uoLKbFPz95-P",
+     "source_object_id": "beam-100K-18/187",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "30816fd275a7816f0f639a5bbfb7fee0b92dceab3566924ef389401836652480",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_VCwwRc2l2iZu0wssJHaaN",
+     "source_object_id": "beam-100K-18/181",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "17512b2b9a4b4440935f3ab191c9c6c91897e8e8ef3f4d8c500a55790776a05d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_VoFm3-6G8D9UNxq6FhsZ8",
+     "source_object_id": "beam-100K-18/167",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "bce36e21129063b699d5f4c02b0c0161841dd0a8f065f02f73a128cd4fd6f259",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_W18koy5yQi38KmAHjwLt9",
+     "source_object_id": "beam-100K-18/161",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f39561a9b8d2599550906da54af0ac5b42259cd0b5c87f7c3838181948ca2031",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_cycVzk7h4ljrF-vZ65d2P",
+     "source_object_id": "beam-100K-18/175",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "294ee8d2e617202f25d57b3682496f8f6d2740ec397f9c857f29223154f4562d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_enB_4iw_TciVCxpuvWPhd",
+     "source_object_id": "beam-100K-18/172",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 238,
+      "sha256": "18285305fec41ad9dbb44e9f7e4cd284456c3d2817538036c52612be795b2564",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_g8P-xrQ37QE9nAf7dY29j",
+     "source_object_id": "beam-100K-18/133",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "15e46db3447095547247e52f37c5468310a0d0d618b6f1ffdfe8d3e75369f79f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_hgleLJs3rEYJtrEQxqKtO",
+     "source_object_id": "beam-100K-18/180",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 318,
+      "sha256": "04776f3e123ba46584d9a0bfdcc6530c354f5fe9a1783b490d77f42d15a8794c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_l0E3TpzR5Mx8Bjj63ymK_",
+     "source_object_id": "beam-100K-18/186",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 253,
+      "sha256": "b3463731617bf7152ff0273d605fc1cde7cec286bcab634af29b1b6e7f4869b5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_npVWiho_o22SFnPoVFIvO",
+     "source_object_id": "beam-100K-18/157",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "467897f5d3e73b9a5d4f670f56befe8672d6dc0119f754a370058d26caeeddc3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_q5Or0dbCO7eyWFNV9Xx4C",
+     "source_object_id": "beam-100K-18/188",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 210,
+      "sha256": "a6979870f3d9831fb0b8bff26185994a3bce9bace5707aee6fd51c240a825b6f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_u-vjxH3YOFsyIDkD88aFt",
+     "source_object_id": "beam-100K-18/179",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "9b4bbf43d8edc71e18b79d425fe4cbb1f9707e584294142b22cc46425b20a28e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_yOnlfkF7Yv0PlICgnJjyj",
+     "source_object_id": "beam-100K-18/185",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "76b72f5732de90aeeda8763b396e5dec1277bc9494cd45ccf8af176984c6da7b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_yyW4Jgt5yyFHU3BbMmEcK",
+     "source_object_id": "beam-100K-18/183",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ce3ce940396740da945024835e2f7c4908f9b8611ccc7bb79dc40a0c0922d2c1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_1dWTnBYnwmoQfxf0APxic",
+     "source_object_id": "beam-100K-18/234",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 229,
+      "sha256": "c817e4d0ff317e69157a0dc55b5a871888a23738e864ae5b181a98c08174440d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_5lStShEbU3huSIim6TlZ3",
+     "source_object_id": "beam-100K-18/223",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f984b9d0ef708a0c22cebd6606897306221a36e2053f1a00b9f4fe883e9b3f0b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_5vGQu4O8ibZQ-Enbca9Kg",
+     "source_object_id": "beam-100K-18/235",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e5096a6af80e400aacd3539ea0e1bdd70d965cafb1ed4f0474881fcbe2c36f0e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_6RBHz_K5exfeQqT3HD5j-",
+     "source_object_id": "beam-100K-18/242",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 102,
+      "sha256": "1ced878ae0743e41430ed57673f3235c26e3b1215ddac5da91f157d2aa55df9e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_7B15LAxCcBxHGtIrpAJdu",
+     "source_object_id": "beam-100K-18/209",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "351f73c78aa8859ab4b73401943aabb76515fe9bc7cd8144cffbab927e83003f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_E1OvFaBqsJ1TdBdSDCWxX",
+     "source_object_id": "beam-100K-18/243",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 1132,
+      "sha256": "ab70ab17f6230db7844f36d782fa492d6776f96a3a94fdc21e005e2f735518c9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Eq9tl-frATHY1WvWgK4yT",
+     "source_object_id": "beam-100K-18/219",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "491b1c954d7e65726b318054a0f5274e2bec74734b0864abca0330d197b68ebc",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_IZsch43c9rQCj5sdoFsy1",
+     "source_object_id": "beam-100K-18/217",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "48e730a5a171d59592606d0f1e4d3930c0e4273a0d19a10a21278c1f6462eca9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_JDmwJvh2s6TlyqaBe3u6E",
+     "source_object_id": "beam-100K-18/249",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "7953be346b9917c0fce90539cd3e1a6147bc26b67a80f252cab40865c3176ebd",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_L_owdtiJT3ULo9_qu4E6N",
+     "source_object_id": "beam-100K-18/248",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 252,
+      "sha256": "f6ff2730d268e9dc7d2333a0399b517ff95625b35060c385103cd751fce49ec3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MpI2o8Vs0cYnIH4EVfESc",
+     "source_object_id": "beam-100K-18/227",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "3d975b53e626350ad9fb85453263a201611f7d86616b6a3a7780744b1fe4c64a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_RoSZMcs58knjZWfHcb6bR",
+     "source_object_id": "beam-100K-18/216",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 264,
+      "sha256": "095442121879d838d70818e7148f1f619e6e0941a6892a6cb2b4255da71f6707",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YDHjtVYFsM1xmUVBDpIML",
+     "source_object_id": "beam-100K-18/218",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 212,
+      "sha256": "62dc3c93bc5b021b240880bfce90abb782e32fc8c0e487d7633e3f8618762164",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YW_6Zo3Zj8pqA3l30eB8x",
+     "source_object_id": "beam-100K-18/229",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d3b82796e1bd6d280f137e12bd11630fa7f9ac85d937849e3941b3843ceb0ddd",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YsHyc4P_nkDu0j1Hy6UG8",
+     "source_object_id": "beam-100K-18/201",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ea49671b2ad85e4de891497b5ec630f07d4f6e8ac07f7b3e632848de1b6b093d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_bQanxybrmNUtSelz9WECy",
+     "source_object_id": "beam-100K-18/205",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "35f380ce9f5a1a602a65d4bcfdbc249ed74a412912201c02cccda3d23d8b8b91",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_dMhvAQya-BJVqk8m339ZT",
+     "source_object_id": "beam-100K-18/197",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "2331b0368f368cd406667d24634996ecdfc608faabce04b1e59759b0e501881b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_gfQIbl-rfh7-Ft_gO5UV1",
+     "source_object_id": "beam-100K-18/199",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "2907b6ae8f7889324f0a9290b7b520ab67c976ee5a83085d1176defb29712735",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_hfERKaHBMggO7zu1RqzJd",
+     "source_object_id": "beam-100K-18/220",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 199,
+      "sha256": "d2670dc172d442885dfcc3c6cb508128efa7de1a26992d4b684c60da355c9810",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_kXzqpqKGFm50MWje5q11S",
+     "source_object_id": "beam-100K-18/190",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 211,
+      "sha256": "8dd2dc1ba6db60e6c0e85880c9d5fb01ac534e1a94a14ee2e21861bc993aea7f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oBEjvRPx9KhVlE9IIUK6V",
+     "source_object_id": "beam-100K-18/221",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b59c9638f0e15695224b20f3b2b33b1aad3ee1d9c60b8209f81602711d087cf1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_zjxhHLISIcEWvP5TGirNZ",
+     "source_object_id": "beam-100K-18/211",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e94e4773f1a6b4750f9e817e2a8c0f64e1e304e1b479cb3d170059794f491efe",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_96ucLfTtSwv7BpzmsRL9A",
+     "source_object_id": "beam-100K-18/266",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 327,
+      "sha256": "c68aa3e94beac014c84332f75ddc39c60b34c273492c085d773a5068a6df9012",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Gr7zZKhVeXKKgWts0fvWS",
+     "source_object_id": "beam-100K-18/274",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 197,
+      "sha256": "2413f4febb6c72d5002c61d01f84319f5b192b1472a6c533b4aaa8962375dcda",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_HmME19VmGhVVlAcquJGiM",
+     "source_object_id": "beam-100K-18/259",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d8809415b103344a54d24d08a6014660275b495e40edf4af5a0a43bad73e5cf6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_HxU9dv8iY68xOUi0xuTNH",
+     "source_object_id": "beam-100K-18/265",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "213845ce3d7e17158164fe6d70bd44945359401457ccf50a58195afc220ed239",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Ihgz7OQLe5BVY93UGw_5U",
+     "source_object_id": "beam-100K-18/292",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 215,
+      "sha256": "e76bcb353d1e041f469ef5e387d01bfde5dced68cf150b462f6bfb8be750cc63",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Iyu2SRY8TDRwOHJSKFKAP",
+     "source_object_id": "beam-100K-18/277",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "5344a30e5dc4e5428dfce92c5de71bed0f839b44def8f3e4e72bc5b7ebde1cfa",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MHevzCe9eRc0supcgDS7_",
+     "source_object_id": "beam-100K-18/284",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 258,
+      "sha256": "6f4c3c4114e0a97ebc65d057e9953c104919455b5fe4b9c64f3e263a641506fd",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MbCGZdNV7NFL8acfntiNe",
+     "source_object_id": "beam-100K-18/279",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "562ba7e32f28d94b966b0e59e8c65fe2c268ebf392eebfc08b8e32eaabedcaf3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MiWAYAGBzsWvWMhDpRhUm",
+     "source_object_id": "beam-100K-18/275",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ae403f640e986f3337e474d08d6e1499ea4dc33608ced1670462bfc4e5b95505",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MlafYxeM86whygOXJMeD5",
+     "source_object_id": "beam-100K-18/264",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 350,
+      "sha256": "53c56a13a120c5377893f9eff39be94a9fbf9953f0a3d0cc331d1ed0ba69d909",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_N4haYF3j1yvprMZJqw1By",
+     "source_object_id": "beam-100K-18/267",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "c62c96c84871f4bb7e2ea123b1e5a73aaffd12993fec6d1ffe64e9f8ad049b8b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_NOXAobdmXQLMAavfRrLky",
+     "source_object_id": "beam-100K-18/294",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 212,
+      "sha256": "b0b4a98fccdc8adc6007d666a5069630d4b8e31c87df58da89a1583c2f790e3c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_OVEtrp6E7NkwrWDGRZPwc",
+     "source_object_id": "beam-100K-18/297",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "68bd26dd6c9af68e17761bf6483664588a1d1629304c626db842eb7cd2c94fcb",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Q5GtnCfeGrdNdRTs9Z7Dx",
+     "source_object_id": "beam-100K-18/289",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b64d6fb9394842dbbbb7b7a7791f69e1581294b9372992fe7120840db107fa9d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_U_heU135gfruXn7IIo3UW",
+     "source_object_id": "beam-100K-18/300",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 108,
+      "sha256": "8ec94b79287d09df9950d72e53c7e2f4f74a262618492ca1f58edc829163c32f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Yx5iB9ICc2p3p3DRC3xoS",
+     "source_object_id": "beam-100K-18/299",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "2b32f939bbfef40cb7d4fd8793d6b3e7f1b0b9913cd85da808ae11817a0ba0e8",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-18:knowledge_update:0",
+   "conversation_id": "beam-100K-18",
+   "category": "knowledge_update",
+   "source_category": "knowledge_update",
+   "gold": {
+    "chars": 19,
+    "sha256": "8e1299b666aab7e7e72e34ba1f816efe47ce153aaa7ce07d4a7cf922eea58cbc",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Most recent overtime tracking: 5 hours. I traced the overtime-related records: 12 hours in February (2024-02-01), 4 hours in March (2024-03-01), then the cut from 12 to 5 hours by April 7, 2024 — after which \"max 2 extra hours/week\" was set as a boundary (2024-04-10) rather than a tracked amount. So the latest tracked overtime figure is:\n\n5 hours",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_v61MueMc-QZthRurST3Lg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "overwhelmed with the number of tasks and deadlines",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fBNaVIP81PztxEivVOzsJ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "start tracking my progress more closely",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_awvKgdFA5bihfeg4QsIuO",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "April 30",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_eNXHGvfRvOZFLXmkjR5NW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "40",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_21k04CgQuDx5ljsvPXWBd",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "blocking 2 hours every Tuesday and Thursday morning for self-care starting March 7 at 8 AM",
+     "valid_from": "2024-03-07T08:00:00Z"
+    },
+    {
+     "claim_id": "clm_AzEPZxoJCXTav1UqcuuGw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "time-blocking and delegating tasks",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_O-RgphuemggzUf1Jfnh7T",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Trello and Google Calendar",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_LqLQ_nW-hHrVxdD6_UQ4c",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "12 hours of overtime in February",
+     "valid_from": "2024-02-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_D3MXBR-kIwYH-bexlio2E",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "need a bit more help with the time-blocking technique",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_mPyZUfC-xCekdQY0pMZN6",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "start tracking my time more closely",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_sVC6Q1Qq3Kg1nke6legze",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "tracking my mood and stress levels",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_SaWpNGq1aIinViWsMuDe6",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "4 hours",
+     "valid_from": "2024-03-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_L7NOXAAOgrpp3M2bSzOl3",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "start with time blocking and the Pomodoro Technique this week",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_sZSarrQ8X6d6U2xQ1qdqf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "time blocking and the Pomodoro Technique",
+     "valid_from": "2024-03-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_eja3T4gME-EDHFVGFIVvb",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "45",
+     "valid_from": "2024-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IISjTrjapONM4KDpUKFma",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "45",
+     "valid_from": "2024-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_7B8kaxIDav20zqSwXmp0r",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "every Friday at 6 PM",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_nt9SszK57KNdwoYIgM6R3",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "8 hours",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qSaXlAilWPhhNj1quhFvr",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "disagreement with producer Joseph about overtime expectations",
+     "valid_from": "2024-04-06T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_9atYqXkSwqNuDjC4MEkH-",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "max 2 extra hours/week",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_56m-TqiqcMs1zrSeqU04b",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "cut it down from 12 to 5 hours",
+     "valid_from": "2024-04-07T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_K0UyUurjtKRiFzZ8RhjV5",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduce my weekly overtime",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_UqHubysTFza50DdFFNMuY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "finish \"Burnout: The Secret to Unlocking the Stress Cycle\" by April 25",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_xA3ynr3qAiReK6xOqU3i9",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "found out the deadline was extended to May 20",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_DBlGpzAus0oDcYu2h4QpV",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "5 years",
+     "valid_from": "2024-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1dZW4lhmTHbQxbaYJtYxC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mock interview at Erica's home office from 6:30 to 7:30 PM",
+     "valid_from": "2024-05-20T18:30:00Z"
+    },
+    {
+     "claim_id": "clm_MC2Ho8kfEVBve14sALSCC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mock interview at Erica's home office from 6:30 to 7:30 PM",
+     "valid_from": "2024-05-23T18:30:00Z"
+    },
+    {
+     "claim_id": "clm_-nJCofNvbW1a_4CfnTA_Y",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mock interview at Erica's home office from 6:30 to 7:30 PM",
+     "valid_from": "2024-05-21T18:30:00Z"
+    },
+    {
+     "claim_id": "clm_NZb9wIrCFErZzGo7sPBR_",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "improved sleep from 5.5 to 6.8 hours nightly",
+     "valid_from": "2024-05-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ajwDrrO1xMnUpqnMmMH8o",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "increased daily productivity by 20%",
+     "valid_from": "2024-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_twO816x4PAbj0EER5hdqY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "avoiding screens from 8 AM to 8 PM",
+     "valid_from": "2024-05-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_WPJTVjK-be5DV2Cm64mD8",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "blocked 1 hour daily for it from 7 to 8 PM, May 15-24",
+     "valid_from": "2024-05-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Om2pCS6kFgGr61fw0Nu8N",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "45",
+     "valid_from": "2024-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_HHppARML-yuHmk7uEmxUZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Asana",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_LcmaYwnCfq7Uj354g3KkH",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Monday morning 9 AM",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_PKZl2v19c7vDRxA21mQVi",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Monday morning 9 AM team check-ins started",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_vSrXIuf-Ya8ymqpUhJoYZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "rejecting overtime requests",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Kuy8iENzjtdfWa31X2cBs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "no-work emails after 7 PM",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bwTTe0K4EPSyoT2UuoRSj",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "not checking work emails after 7 PM",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_GUVtbsphuVuDdW9JoS4uE",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "completed first week as a senior producer with zero missed deadlines and a 95% team satisfaction rating",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_o_TF8brcP7Yy-wvqra7At",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "reduced missed deadlines by 40%",
+     "valid_from": "2024-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1h2mrLm3oq63bLe_gtvsA",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "progressive muscle relaxation daily at 8 PM",
+     "valid_from": "2024-07-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm__QJVrgFXbjF0F40o9Fchu",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "40-hour",
+     "valid_from": "2024-09-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cFlQaOSUaBiELUUcThYs6",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "40-hour workweeks",
+     "valid_from": "2024-09-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qOvplyZ7P7MscvKztA1qO",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "7 hours of sleep every night",
+     "valid_from": "2024-09-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_jwqxatmFpd3XmiSjs0jOm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "45-minute nature walks at Montserrat National Park every Sunday morning",
+     "valid_from": "2024-08-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_q0ef1QsaiIvyXCGhrv_bZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "daily 1-hour phone-free period from 6 to 7 PM",
+     "valid_from": "2024-08-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_F2-UpuOgPXV_KCfEAhLk5",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "received a positive mid-year review with a rating of 4.7/5 for leadership and project delivery",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_nmM3NiNDYSQxC-cRmeGGD",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "9 AM to 12 PM daily",
+     "valid_from": "2024-09-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_wYx7K-W1J_V9iXSI9n3f9",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "course ending mid-October",
+     "valid_from": "2024-10-15T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": false,
+   "rubric_score": 0.0,
+   "f1": 0.0909090909090909,
+   "latency_ms": 239614,
+   "input_tokens": 22252,
+   "output_tokens": 766,
+   "usd": 0.00033660000000000027,
+   "retrieval": {
+    "question_id": "beam-100K-18:knowledge_update:0",
+    "category": "knowledge_update",
+    "gold_units": 2,
+    "first_hit_rank": 6,
+    "hit_5": false,
+    "hit_10": true,
+    "recall_5": false,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 2
+   },
+   "observations": [
+    {
+     "observation_id": "obs_VoFm3-6G8D9UNxq6FhsZ8",
+     "source_object_id": "beam-100K-18/167",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "bce36e21129063b699d5f4c02b0c0161841dd0a8f065f02f73a128cd4fd6f259",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_jJvORnnwmNTHGjnEtVzwz",
+     "source_object_id": "beam-100K-18/166",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 272,
+      "sha256": "860ca55341321b7bac19a9e3f5e2e8bc015d0bed682a909a1ec7edc7b1eac90f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ctZosUd2IyWZqkE0XeS4r",
+     "source_object_id": "beam-100K-18/91",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b82e5ab04fc4d9306dc9b90869d068fac720dad08da88471b2844ef3fe447914",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ECu3_tp6u7xaeZGzhu2rr",
+     "source_object_id": "beam-100K-18/159",
+     "occurred_at": "2024-04-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6d86becd09663d681488d503e773bb2c4e777cda622b44c3f8e2f1430c2225ce",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_h81wrkcNC0wZN_lfBD6BK",
+     "source_object_id": "beam-100K-18/115",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "46768aee2e616f73dd13f21fae27c55416ef8cd2f185d2c4e393e0c52c4f57b3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_pPfIiMh64IQ4ke6Ba-DIf",
+     "source_object_id": "beam-100K-18/114",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 193,
+      "sha256": "a2716679338e0bcc50eaca90c7fbe2ff7d1547a6db7f4547ea06369151941b70",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_VOozSDdUXWovwJKPjgkXq",
+     "source_object_id": "beam-100K-18/90",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 204,
+      "sha256": "38613dc631e9cf7fa024b071e307d8886181b5863a4932c97862f64f4c9fd1e6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8hZYb-psBDLnNcVwfiIa1",
+     "source_object_id": "beam-100K-18/59",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "3e4360fd4e78479a2f96e5cfeb27cb7408761181a0ff1a03f59a4f94bcacb2b8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_HxU9dv8iY68xOUi0xuTNH",
+     "source_object_id": "beam-100K-18/265",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "213845ce3d7e17158164fe6d70bd44945359401457ccf50a58195afc220ed239",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ZyRlQae3tJLdbnmxSGjSA",
+     "source_object_id": "beam-100K-18/55",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e7cb7b2cb31f134f0ba65c1aaf90ee1856c244c02a312f89e7960dd7db15ca52",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_U_heU135gfruXn7IIo3UW",
+     "source_object_id": "beam-100K-18/300",
+     "occurred_at": "2024-07-02T00:00:00Z",
+     "excerpt": {
+      "chars": 108,
+      "sha256": "8ec94b79287d09df9950d72e53c7e2f4f74a262618492ca1f58edc829163c32f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_c5uipQXUQgGSKFjwszu16",
+     "source_object_id": "beam-100K-18/120",
+     "occurred_at": "2024-03-03T00:00:00Z",
+     "excerpt": {
+      "chars": 115,
+      "sha256": "0580031f9ca512bcb8624a4cd8d337da31c1f5022c1636e12b7480a93d8f3bd9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_6RBHz_K5exfeQqT3HD5j-",
+     "source_object_id": "beam-100K-18/242",
+     "occurred_at": "2024-05-20T00:00:00Z",
+     "excerpt": {
+      "chars": 102,
+      "sha256": "1ced878ae0743e41430ed57673f3235c26e3b1215ddac5da91f157d2aa55df9e",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "beam-100K-20:temporal_reasoning:1",
+   "conversation_id": "beam-100K-20",
+   "category": "temporal",
+   "source_category": "temporal_reasoning",
+   "gold": {
+    "chars": 117,
+    "sha256": "3ffa024b952e85ecb38ceb6baa6091c5f5bc7d26ce2ebaf595db292d0af9dec0",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Meeting with Ashlee: 2024-05-14 (meeting at her Montserrat office). Patent response due: July 20, 2024.\n\nSpan: May 14 → May 31 = 17 days; June = 30 days; July 1 → July 20 = 20 days.\n\n67 days",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_gGKufa_vBbwfbKxLYtcMc",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "applying for a patent",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_QFdF5c7Z52uqNlfXvZEIY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "checking with Montserrat Community College, reaching out to the Montserrat Bar Association, and using online directories like Martindale-Hubbell and Avvo to find reliable attorneys",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_RjlTqscPY36KCKHik5qLv",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Heather suggested applying for a patent to protect a new invention",
+     "valid_from": "2023-01-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZXPE0ySBk5ww_n9wWuMkW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "file a provisional patent by June 1, 2024",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_5TJBROn7gQrzn6NhpcpOD",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "secure patent approval within 18 months after filing the non-provisional application",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm__g6MQC1JnkkuXrgMLa9xK",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "April 10, 2024",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_vkbnAf-Ra5McvTG6EJGU2",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$3,500 by July 2024",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cyGejhaCTCLrP_WxZ3XKm",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "hired a patent attorney for $250/hour",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_blg0qJoAzfBYdAeFOxS_A",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "production meeting",
+     "valid_from": "2024-04-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4V1W4YGAZuKcQJjpNTDA4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "detailed timelines when asking about patent application processes",
+     "valid_from": "2024-03-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_3B8tkCm7lQAZcmI3_9Vc_",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "completed a prior art search on April 10, 2024, which found 3 similar patents but none with AI tagging features",
+     "valid_from": "2024-04-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ULiRYeqWnD7BItDk8ARmG",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "discussing filing strategy with a patent attorney",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Vl2WmItkisHIvBxmZ7voo",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "met patent attorney Ashlee to discuss filing strategy",
+     "valid_from": "2024-04-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZuHAD6QOKxQNf0-pTGUCa",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "next meeting with patent attorney Ashlee",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_hchNg0jQhDSfVE2aEV4y7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "filed a provisional patent",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_SLB0cZsPMWgnUD7RZeiml",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "webinar about patent claim drafting and examiner responses",
+     "valid_from": "2024-04-05T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_InhDitShNhLweG3UU9Yvq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "patent work",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_pF0ssWfLWEWTNKzHlWvZv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "2 hours daily for patent work",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_wFXBux0uowBA_p4UikZgB",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "meeting with Ashlee at her Montserrat office",
+     "valid_from": "2024-05-14T15:00:00Z"
+    },
+    {
+     "claim_id": "clm_ubAOOcIT2WW6DwpmPjqcy",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "combining detailed drawings with video demos",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm__Chwr8QttpgZvbSYkGsvm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "patent claims",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fZHknTIXECCT3zZMSkrNA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "shared insights about the patent process with Heather during a production meeting",
+     "valid_from": "2024-05-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BCW4sT-79M-USYzxJlUlg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never attended any patent-related webinars or workshops",
+     "valid_from": "2024-05-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Q8fw5QYk_HDt95c8FykPo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "non-provisional patent",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_w4YcnhbQdcPyInOz7DJHZ",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "filed a provisional patent with the receipt number 12345678",
+     "valid_from": "2024-05-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_LvFCBo0XvHk0BM_BEoVR8",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "file a provisional patent",
+     "valid_from": "2024-05-15T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_EMsX_8Z3o3m8eZnYWEW82",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "meeting Stephen's demo request by July 15",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-4e8Am47t736KchjzN9NS",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "discussed potential infringement lawsuit with Ashlee",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-QKeCAlv8artQ_az0B08p",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "patent response that's due July 20",
+     "valid_from": "2024-07-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_i_buAA77D-0YaAcc4OE1G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "addressing patent office actions within 10 days",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_AUr9n8mGYFWs3hPKtNBab",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "non-provisional patent filing",
+     "valid_from": "2024-11-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_gGYO7y9bGQ6CicqIC9UnA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Jake suggested clearer technical language for amended claims",
+     "valid_from": "2024-07-07T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-ZwPmlnXxSzvSIlX6Xxis",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "target non-provisional patent filing date",
+     "valid_from": "2024-11-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ewfWGIwYOWbHBXFWlohru",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "researching AI tagging patents filed in Q2 2024 via WIPO database",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4KmviXImMqxmbeGYrBuiU",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "pause patent work on Saturdays",
+     "valid_from": "2024-07-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_S4_J9UCevdheX5O59ZbFd",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "never filed any patent applications or received USPTO receipts",
+     "valid_from": "2024-07-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4gAxcJEHcsVR8ny63_1ss",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "November",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Ki9dnu084PHNaP9DtgsMk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "drafting a non-provisional patent application with Ashlee",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_oQ5tgaEmedPVTOWIsDJmb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "met Ashlee at her office to review the 45-page draft including 12 drawings",
+     "valid_from": "2024-09-10T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_UHsNlpgnZQlT7QwwtB3SA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "begun drafting my non-provisional patent application",
+     "valid_from": "2024-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_71Qp5aTXVHcraN9DackH4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "non-provisional filing and international PCT application by October 15, 2024",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_EGj4SWqbJmk26wqF7_eIG",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "15 cycles by September 30, 2024, and achieving 98% accuracy",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_nRAOEUURDSaiFa4DOscA2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Linda helped proofread the patent draft today",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_vYNr3GEJgnJ2bv5-GzOuB",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Linda helped proofread the patent draft",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_mLOvcbzYuise7X43e2tXl",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Linda helped proofread the patent draft",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_FeLX4shMmtbKlLgGTeDpS",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "meeting on the 17th",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_7vRz2XxAQY57NlScryE_Y",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "meeting with Francis",
+     "valid_from": "2024-09-17T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZRYYHHJTO8cunykCxgNdu",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "talk to Francis before our meeting on the 17th",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_VW8O_txurUXwD8Q8jmZBl",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "agreed with Francis to address concerns from him about public disclosure before the patent grant",
+     "valid_from": "2024-09-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_S1t3CdWit2wbEtN13oQu5",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "work with Ashlee to draft the NDAs",
+     "valid_from": "2024-09-18T00:00:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "rubric_score": 1.0,
+   "f1": 0.4727272727272728,
+   "latency_ms": 295685,
+   "input_tokens": 23137,
+   "output_tokens": 1062,
+   "usd": 0.00040019999999999986,
+   "retrieval": {
+    "question_id": "beam-100K-20:temporal_reasoning:1",
+    "category": "temporal",
+    "gold_units": 2,
+    "hit_5": false,
+    "hit_10": false,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 0
+   },
+   "observations": [
+    {
+     "observation_id": "obs_hAf3s1MRYf3Fh8t3VLuNW",
+     "source_object_id": "beam-100K-20/77",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "f46f0dc27d738ccc2d19c24ca847b2becf4d731b8cddcebf7cf7eba97b0ec19f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_uPaAS-JUlUmlC3WxnjFFv",
+     "source_object_id": "beam-100K-20/79",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "26847446ccbddc04f57044d8a3469e21cf9eec2a11b1f7d670786ae334672e83",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ajZUl5HipKjCztUBNS-mJ",
+     "source_object_id": "beam-100K-20/115",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "96f66a807d55e9e0251eae1b80ca1a939f53262b0087a35566708950b903e8bf",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_zE4tv_O2H1bt6Vo-F3WKY",
+     "source_object_id": "beam-100K-20/103",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "06e03ce290fb3444a7afc1a9f816c46b4fb4ecf630bf2e199809501243d2c4e5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_RdQymfew8U2Ol9mzBhvr-",
+     "source_object_id": "beam-100K-20/193",
+     "occurred_at": "2024-09-18T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d9e7930c185d59a293e88a9c1fdf1d07ae07cb36107695a1d034049cff82fd45",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Sc9Ww5OSg2ah7qTBrHR44",
+     "source_object_id": "beam-100K-20/155",
+     "occurred_at": "2024-07-10T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "c6c92149abd62d447a0aebacc39f8e82ef29c43e863593bbe15b4cfd8d849224",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MrrqyiDCIgxgf2ddACHyE",
+     "source_object_id": "beam-100K-20/81",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "601079fb548e78887423b1bdf1a33edc25b896f262d995f8589000c10adecee9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YjtUoCgUC6TMbbK8W_k7Y",
+     "source_object_id": "beam-100K-20/119",
+     "occurred_at": "2024-05-02T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "d47ad0e9d9550dd2120679be51324454a152ca8b614db3427371c91db7d949c5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_wMRBo0WNC_legctKsIFyb",
+     "source_object_id": "beam-100K-20/229",
+     "occurred_at": "2024-09-18T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "a3568513345a8df0c0ae37a4e0e770c57bfe0bfd304f49dc04d54216fe9b634c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Kzre-vMWyjGahMNz2sP-b",
+     "source_object_id": "beam-100K-20/189",
+     "occurred_at": "2024-09-18T00:00:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4a922bedc5b05b0ec8af21ac14524110ef8a10426a0b5800e26839d87ac9c6fa",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  }
+ ]
+}
