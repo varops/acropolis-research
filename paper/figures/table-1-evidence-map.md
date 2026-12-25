@@ -5,7 +5,7 @@
 | Signed intake, distillation, claims with evidence and supersession | measured | Exercised by every benchmark run; door quarantined 5,732 malformed submissions on the first BEAM conversion |
 | Retrieval at published budgets, identity-scored | measured | Figure 6; Hit10 99.80 / 93.06 / 44.00. Unchanged when the extractor is swapped: on brains built by a local 31B model, Hit5 99.2 / 91.2 / 40.6 against 99.0 / 90.7 / 40.6 on the published brains (LongMemEval, LoCoMo, BEAM 100K) |
 | Absence labeled: coverage states in the envelope | measured | BEAM abstention 75.7 vs 52.5; 25 to 28 of 30 traps refused on LongMemEval; 29 of 30 with no frontier model in any seat. Never-refuse measured on the same brains: removing the refusal moved LongMemEval 88.0 to 87.2 and turned 30 refusals into 30 fabrications |
-| Pythia loop: ask, compute, extract with a time anchor | measured | Agentic row 90.5 vs core 89.2, four full runs |
+| The oracle's loop: ask, compute, extract with a time anchor | measured | Agentic row 90.5 vs core 89.2, four full runs |
 | Governed composite routing on refusal and contradiction signals | measured | Figure 8; validated live before the full run |
 | Refusal posture as a configuration | measured | Figure 5; two endpoints, three variants at 56.4 / 57.4 / 57.1; escalation on the system's own refusals measured at 88.4 to 91.4 across four local configurations |
 | Scores do not depend on the judging model | measured | A local 31B judge agrees with the frontier judge on 98.7 to 99.2% of 2,223 LongMemEval answers and preserves every ordering; its disagreements are stricter, protocol-literal calls |

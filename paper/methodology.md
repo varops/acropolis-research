@@ -6,14 +6,16 @@
 
 ```
 Reference v1.5 · 2026-12-25 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11; v1.4 adds the answer-seat campaign in A.11; v1.5 adds the one-model run in A.4, A.9 and A.11)
-Varys harness, main at draft:       93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc  (merge of probe/never-refuse-contract, #65)
-Parthenon, main at draft:           554ae5b18273b6a1a92b8eb7099559c60ef534f4  (merge of feat/directory-generation-revocation, #50)
-Eunomia, main at draft:             549fbf122db8b19e8bde1092795a85456383ae73  (merge of test/permission-propagation-measured, #5)
-Pythia, main at draft:              6742742edee9a340485194dcc34ac0ef993eb945  (merge of feat/derivation-is-coverage, #2)
-Release tag:                        whitepaper-2026-09 at 93ad8b6 (varys)
-Report bundle manifest (SHA-256):   230800cf9c0b72c5aed0ae57be51c39e10745dd4eccec3b1fcd013198defbd1b
+Distillery and test harness (varys), main at draft:        93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc  (merge of probe/never-refuse-contract, #65)
+Organization model (parthenon), main at draft:             554ae5b18273b6a1a92b8eb7099559c60ef534f4  (merge of feat/directory-generation-revocation, #50)
+Identity & Permissions Manager (eunomia), main at draft:   549fbf122db8b19e8bde1092795a85456383ae73  (merge of test/permission-propagation-measured, #5)
+Oracle (pythia), main at draft:                            6742742edee9a340485194dcc34ac0ef993eb945  (merge of feat/derivation-is-coverage, #2)
+Release tag:                                               whitepaper-2026-09 at 93ad8b6 (test harness)
+Report bundle manifest (SHA-256):                          230800cf9c0b72c5aed0ae57be51c39e10745dd4eccec3b1fcd013198defbd1b
 ```
-Each published run report carries the harness and Parthenon SHAs that produced it,
+Code names. The repositories, commands and run reports keep the names in brackets above, so a reader can find and run the code. The paper uses the plain names everywhere else.
+
+Each published run report carries the harness and organization model SHAs that produced it,
 which may predate the commits above; the manifest lists every report and its hashes.
 The September reports record the harness commit that produced them: the LongMemEval
 local rows at 187cc9e and 8e92cac (clean trees); the LoCoMo rows at cb1606a and the
@@ -21,14 +23,14 @@ BEAM 100K, never-refuse and assembly_v3 rows at 6be26f0, both flagged dirty. The
 flag at both commits is one uncommitted line on the bench machines, `Cargo.lock`
 gaining `futures-util` for the buffered extraction stream, committed since as 460011e
 on the same branch; the code that ran is the recorded commit plus that lockfile line and
-nothing else. The Parthenon SHA is recorded as unknown in the ask reports (the bench
-machines run a built binary, not a checkout); the manifest carries the Parthenon
+nothing else. The organization model's SHA is recorded as unknown in the ask reports (the bench
+machines run a built binary, not a checkout); the manifest carries the organization model's
 version string instead. The manifest covers 2,539 reports: the September local campaign, the reference rows on
 the published brains (lme-gpt41, 2026-09-07: core 89.4 and loop 91.4, six shards each,
 fully retained), and what remains of the August frontier work directories lme-s and
 beam-1M.
 The four branches are merged to main as of 2026-09-15; the release tag names the
-varys merge commit above.
+harness merge commit above.
 
 Draft 4, 2026-09-15. The canonical metric definitions and correction history remain
 in the VarOps benchmark metrics glossary. This appendix is the publication-specific,
@@ -94,10 +96,10 @@ re-run against a different file is refused rather than silently compared.
 
 ## A.3 The harness
 
-All figures come from `varys bench`, a Rust harness committed in the Varys repository.
+All figures come from `varys bench`, a Rust harness committed in the Distillery's repository.
 It has three commands and no others were used:
 
-- `varys bench ingest <dataset>` — provisions one fresh Parthenon brain per
+- `varys bench ingest <dataset>` — provisions one fresh brain per
   conversation, submits every message through the production signed-intake door,
   and runs the production distillation pipeline (triage, extraction, claim proposal,
   validation) with tier budgets on. The extractor is the system under test; the
@@ -129,7 +131,7 @@ Properties that matter for reproduction:
   the whole-corpus state so the ask guard cannot read a partial ingest as complete.
 - **Every report is self-describing.** It carries the dataset hash, the shard, the
   model ids for extractor, answerer and judge (the pipeline model is recorded in the
-  retrieval reports, a v1.1 gap for ask reports), the compose contract, the harness and Parthenon git SHAs with a dirty-tree flag, the claim-registry
+  retrieval reports, a v1.1 gap for ask reports), the compose contract, the harness and organization model git SHAs with a dirty-tree flag, the claim-registry
   hash, per-question rows with the retrieved claims, the delivered observations (excerpt
   capped at 2,000 characters), the question's own retrieval score (`retrieval`: first hit
   rank, Hit@5/10, strict Recall@5/10, pool size, gold in pool, gold in top 10), cost and
@@ -164,7 +166,7 @@ such (A.12).
 | embeddings | nomic-ai/nomic-embed-text-v1.5 | local, CPU; semantic projection |
 | pipeline (query rewrite, rerank) | gemini-3.7-flash | pinned snapshot |
 | answerer, core row | gemini-3.7-flash | composes from the evidence envelope under the `assembly_v2` contract |
-| answerer, agentic row | Pythia loop on gemini-3.7-flash | bounded ask / compute / extract loop over the same envelope |
+| answerer, agentic row | the oracle's loop on gemini-3.7-flash | bounded ask / compute / extract loop over the same envelope |
 | answerer, BEAM composite | gpt-5.6 (snapshot `gpt-5.6-sol`) loop, gemini-3.7-flash direct pass | see A.7 |
 | judge | gemini-3.7-flash | fixed prompts, A.6 |
 
@@ -175,7 +177,7 @@ such (A.12).
 | extractor (ingest) | gemma-4-31b-it (open weights) | vLLM on one NVIDIA H200 per bench machine; bf16 weights, fp8 KV cache; 8 to 16 extractions in flight |
 | embeddings | nomic-ai/nomic-embed-text-v1.5 | unchanged, local |
 | pipeline (query rewrite, rerank) | gemma-4-31b-it | same server; "local reranker" in the tables |
-| answerer, own-everything rows | gemma-4-31b-it, single call or Pythia loop | thinking enabled; `<thought>` blocks stripped before the reply is read |
+| answerer, own-everything rows | gemma-4-31b-it, single call or the oracle's loop | thinking enabled; `<thought>` blocks stripped before the reply is read |
 | answerer, rent-the-thinking row | gemini-3.7-flash | the only frontier call; sees the evidence envelope for one question |
 | judge | gemini-3.7-flash, with gemma-4-31b-it as co-judge on every stored answer | A.6, judge agreement |
 
@@ -186,7 +188,7 @@ such (A.12).
 | extractor (ingest) and contradiction check | gemma-4-31b-it (open weights) | hosted provider; no thinking; extraction replies reused where the message and prompt were unchanged |
 | embeddings | nomic-ai/nomic-embed-text-v1.5 | unchanged, local |
 | query rewrite, rerank | none | the answer model writes its own lookups; the record's lexical and semantic ranking is used as it stands |
-| answerer | Muse Glimmer 1.5 (`meta/muse-glimmer-1.5`, 30B, Apache-2.0) in the Pythia loop | hosted provider, pinned to one host with fallback: 11,289 of 11,461 calls on the pinned host |
+| answerer | Muse Glimmer 1.5 (`meta/muse-glimmer-1.5`, 30B, Apache-2.0) in the oracle's loop | hosted provider, pinned to one host with fallback: 11,289 of 11,461 calls on the pinned host |
 | judge | gemini-3.7-flash | temperature 0, the A.10 prompts |
 
 On our own server: one NVIDIA H200 (144 GB), vLLM `0.36.0rc1.dev463+gdb427dc2d`, both models at full precision. Glimmer needs reasoning effort set to `medium`, which is what the hosted endpoint does by default. Left at the model's own default it writes about six times as much reasoning.
@@ -195,7 +197,7 @@ In September, the vLLM server ran with a 65,536-token context for LongMemEval an
 raised to 131,072 (the model's configured maximum) for BEAM 100K, where the synthesis
 envelope reaches about 57,000 tokens and the 8,000-token answer budget overflowed the
 smaller context (A.9). The two bench machines are 16-core, 62 GB rented CPU boxes with no GPU; each ran up to
-14 (BEAM) or 28 (LongMemEval) Parthenon lane servers beside the harness, and each was
+14 (BEAM) or 28 (LongMemEval) organization model servers beside the harness, and each was
 tunnelled to its own H200. These September machines are not the August BEAM ingest
 machines whose cost table Part I Section 6 reports (two Xeon 8280s, 31 GB); the boxes
 were resized for the local campaign. Local tokens are priced at the frontier
@@ -348,12 +350,12 @@ placement; they differ in which model fills which seat and how the answer is com
   and its compliance is exactly what the abstention and fabrication metrics measure. A
   deterministic short-circuit (empty coverage scored as an abstention without calling any
   model) exists only in the harness's substrate-only mode, which is not a published row.
-- **Agentic (Pythia).** A bounded loop with three tools over the same envelope, ask
+- **Agentic (the oracle).** A bounded loop with three tools over the same envelope, ask
   (retrieve more), compute (deterministic arithmetic and date logic), extract, with a
   mandatory `asked_at` time anchor. Same answering model as core.
 - **Governed composite (BEAM 1M only).** A deterministic routing policy over two
   complete runs: the cheap direct pass's refusals and contradiction declarations ship
-  as-is (150 of 700 rows); a frontier loop answers the remainder. No oracle, no
+  as-is (150 of 700 rows); a frontier loop answers the remainder. No hindsight, no
   per-question selection by score; the routing rules are three fixed signals and were
   validated live on the governance categories (abstention 71.9, contradiction 73.4 on
   the smoke set before the full run).
@@ -362,9 +364,9 @@ placement; they differ in which model fills which seat and how the answer is com
 escalation rows:
 
 - *Own everything*: local extractor, local embeddings, local rewrite and rerank, local
-  answer (single call or Pythia loop). The published figure is the better of the two.
+  answer (single call or the oracle's loop). The published figure is the better of the two.
 - *Own the knowledge, rent the thinking* ("upgrade" in the run reports): everything local
-  except the answer seat, which is gemini-3.7-flash in the Pythia loop.
+  except the answer seat, which is gemini-3.7-flash in the oracle's loop.
 - *Rent only when the local answer refuses* (escalation): derived by joining two stored
   runs on question id. The local row's answer is kept wherever it answered; on the
   questions it declined (an answerable question with an abstention), the frontier row's
@@ -586,7 +588,7 @@ appears only in Part I's Figure 7 and here.
 **The answer seat, revisited (added in v1.2, 2026-11-26).** Section 2's v1.2 rows come from one live campaign on 22 to 26 November 2026. The harness, the composition scripts and every per-question record are in `reproduction/answer-seat-2026-11/` and `reproduction/reports/answer-seat-2026-11/`.
 
 - **Build and brains.**
-  - Harness `varys` tag `whitepaper-2026-11`, commit `fa4d35c`: the September harness plus per-model sampling defaults and a log line for each failed compose. Both bench machines ran the same binary; the second machine's reports record its checkout, `6be26f0`, because the commit is read from the working tree, not the binary.
+  - Harness tag `whitepaper-2026-11`, commit `fa4d35c`: the September harness plus per-model sampling defaults and a log line for each failed compose. Both bench machines ran the same binary; the second machine's reports record its checkout, `6be26f0`, because the commit is read from the working tree, not the binary.
   - Gemma's loop drafts (`agentic_gemL`) ran on 22 November on the September binary (`6be26f0`).
   - Brains, retrieval budgets and the compose contract (`assembly_v2`) are September's local placement (A.4, A.7). Nothing was re-ingested.
 - **Models.**
@@ -609,7 +611,7 @@ appears only in Part I's Figure 7 and here.
 
 **One model in the answer seat (added in v1.3, 2026-12-25).** Section 2's v1.3 rows come from one full run on 25 December 2026. The scripts are in `reproduction/one-answer-model-2026-12/` and the per-question records in `reproduction/reports/one-answer-model-2026-12/`.
 
-- **Build.** Pythia `0b13e44`, Parthenon `a8f0afc` and Varys `b4d33f1`, all on their main branches.
+- **Build.** Oracle `0b13e44`, organization model `a8f0afc` and Distillery `b4d33f1`, all on their main branches.
 - **Record.**
   - Every conversation's record was rebuilt from scratch: 500 LongMemEval, 10 LoCoMo, 20 BEAM 100K.
   - Extraction replies saved the week before were reused where the message and prompt were unchanged. They came from hosted Gemma. About 60,000 embeddings were computed on a workstation GPU, equal to the CPU's to 4e-7.
@@ -617,8 +619,8 @@ appears only in Part I's Figure 7 and here.
 - **Scoring.**
   - The v1.2 judge port and prompts. "Reply text" scores the reply alone, exactly as v1.2 did.
   - "Refusals read from the field" adds two rules. If the answer's `premise_not_on_record` field is set, a trap is correct and a real question is wrong and counted as declined. If `corrected_person` is set, a trap is correct only when the person named is the one the evidence is about and the judge finds the stated fact matches the trap's; a real question is wrong and counted as declined.
-  - On LoCoMo the system refused or corrected 409 of 446 traps; 381 of those were scored correct.
-- **Own protocol on BEAM.** Mean rubric score over the answerable questions the system answered, the basis of the published 67.5. Counting declined questions as zero, the four rows of Table 9 read 64.9, 65.5, 65.8 and 67.6.
+  - On LoCoMo the system refused or corrected 409 of 446 traps; 381 of those were scored correct. On the 435-question sample it refused or corrected 84 of 88, with 81 scored correct.
+- **Own protocol on BEAM.** Mean rubric score over the answerable questions the system answered, the basis of the published 67.5. Counting declined questions as zero, the four rows of Table 9 read 64.9, 65.5, 65.8 and 67.6. The v1.3 run's weakest kinds on this basis are event ordering at 21.7 and summarization at 46.7.
 - **Model swap.** 20 December, the same record and lookup service, Glimmer alone against Gemma's loop, Inkling's draft and Inkling's settling call, as in v1.2. Scored with the `corrected_person` rule only; the premise field did not exist yet.
 - **Contradictions.** The three passes are the full run and two further passes over the same 40 questions on the same build.
 - **Own server.**
@@ -633,7 +635,7 @@ appears only in Part I's Figure 7 and here.
 ## A.12 Release gate for reproducibility
 
 Reproducibility is a claim only if the artefacts are available. Before publication,
-the Varys repository, the `varys bench` harness and the committed aggregator are
+the Distillery's repository, the `varys bench` harness and the committed aggregator are
 publicly available under the release tag named in the report-bundle manifest; the
 per-question run reports behind every published figure are published alongside the
 paper; dataset retrieval instructions and hashes are included; model pins name
@@ -663,14 +665,14 @@ The report-bundle manifest is published alongside the paper in human-readable an
 machine-readable (JSON) form; its SHA-256 is printed in the reference block above. It
 records the repository URL, release tag, immutable commit SHA and licence, and for every
 published run report: file name, SHA-256, dataset and dataset hash, configuration name,
-compose contract, model ids and snapshot identifiers, harness and Parthenon SHAs with
+compose contract, model ids and snapshot identifiers, harness and organization model SHAs with
 the dirty-tree flag, run date range, shard and part coverage, question count against
 the dataset, whether resumed work was included, and the exact aggregate output file
 behind each published number.
 
 Report format: machine-readable JSON, one file per shard (and part) per configuration,
 each containing the run's provenance block (dataset hash, shard, model ids and
-endpoints, compose contract, harness and Parthenon SHAs with dirty-tree flag, registry
+endpoints, compose contract, harness and organization model SHAs with dirty-tree flag, registry
 hash) and one row per question with the question id, category, gold, the answer,
 abstention flag, judge verdict, strict and rubric scores where the dataset has a
 rubric, the retrieved claims with their source object ids and ranks, the delivered
@@ -689,7 +691,7 @@ For every path the paper or website names, its status at publication:
 | signed intake door, distillation pipeline, claims with evidence and supersession | shipped; exercised by every benchmark run |
 | projections (lexical, semantic, graph, synopsis) and retrieval at published budgets | shipped; exercised by every run |
 | coverage states in the answer envelope (answered / searched-and-empty / outside-the-ontology) | shipped; the abstention figures depend on it |
-| Pythia loop (ask / compute / extract, `asked_at` anchor) | shipped in the harness host; the agentic row |
+| The oracle's loop (ask / compute / extract, `asked_at` anchor) | shipped in the harness host; the agentic row |
 | governed composite routing (refusal and contradiction signals) | shipped as a deterministic policy in the harness; validated live |
 | per-brain isolation, fails closed | shipped; measured by an adversarial probe against live per-brain servers: five brain pairs, nine cases each, 45 of 45 refused or contained (wrong tenant, foreign key, tampered, expired and missing assertions refused with no data; an assertion replayed against another brain's server returns none of the first brain's claims; naming another brain or another principal's scope refused) |
 | graduated disclosure ladders | shipped; rungs derived at write time, never redacted at read time; 18 integration tests including an adversarial reconstruction over 22 reader-visible tables; end to end, a finance reader's envelope carries the precise value and a sales reader's carries the band and trend on the same subject with no byte of the precise value |

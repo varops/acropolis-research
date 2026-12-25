@@ -2752,7 +2752,7 @@ Harness https://github.com/varops/acropolis-varys · tag whitepaper-2026-11 · c
 
 ## One model in the answer seat (v1.3)
 
-Pythia `0b13e44`, Parthenon `a8f0afc`, Varys `b4d33f1`. Records under `reproduction/reports/one-answer-model-2026-12/`; check them with `reproduction/one-answer-model-2026-12/verify.py`.
+Oracle `0b13e44`, organization model `a8f0afc`, Distillery `b4d33f1`. Records under `reproduction/reports/one-answer-model-2026-12/`; check them with `reproduction/one-answer-model-2026-12/verify.py`.
 
 26 scored runs.
 
