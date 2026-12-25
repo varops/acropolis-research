@@ -1,6 +1,6 @@
 # Report bundle manifest
 
-manifest.json SHA-256: `ae88926de7c5dc1ae5487b416a21be97caca362c9196618b1e3de62040f76aa0` (v1.2; v1.1: `726f2d6dcdc2dab4cedf13b02bbd4237ebdb43920d97bba399131125064131fa`; v1.0: `0190d4571c8cae4adedc20c65858b1aa09b5dbae2d8d3da2aeb37174ffd6f44d`)
+manifest.json SHA-256: `fe08beeeb9c885965edf221e07ca3c49f5719b30d0db86f75088938cfba10561` (v1.3; v1.2: `ae88926de7c5dc1ae5487b416a21be97caca362c9196618b1e3de62040f76aa0`; v1.1: `726f2d6dcdc2dab4cedf13b02bbd4237ebdb43920d97bba399131125064131fa`; v1.0: `0190d4571c8cae4adedc20c65858b1aa09b5dbae2d8d3da2aeb37174ffd6f44d`)
 
 repository https://github.com/varops/acropolis-varys · tag whitepaper-2026-09 · commit 93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc · license CC-BY-4.0
 
@@ -2749,3 +2749,38 @@ Harness https://github.com/varops/acropolis-varys · tag whitepaper-2026-11 · c
 | answer-seat-2026-11/scored/replay-settle-gemma/beam/judge-referee | stored answers | 48.75 | 23/40 | 1852ecda234f |
 | answer-seat-2026-11/scored/replay-settle-gemma/locomo/judge-referee | stored answers | 74.02 | 64/88 | d6fabc5c887d |
 | answer-seat-2026-11/scored/replay-settle-gemma/longmemeval/judge-referee | stored answers | 86.4 | 28/30 | 2855e6643a75 |
+
+## One model in the answer seat (v1.3)
+
+Pythia `0b13e44`, Parthenon `a8f0afc`, Varys `b4d33f1`. Records under `reproduction/reports/one-answer-model-2026-12/`; check them with `reproduction/one-answer-model-2026-12/verify.py`.
+
+26 scored runs.
+
+| scored run | questions | strict | traps refused | results.jsonl SHA-256 |
+|---|---|---|---|---|
+| one-answer-model-2026-12/model-swap/one-model/beam | 400 | 52.5 | 22/40 | 91c30c65bb93 |
+| one-answer-model-2026-12/model-swap/one-model/locomo | 1986 | 76.08 | 341/446 | 6e4ae5612ff8 |
+| one-answer-model-2026-12/model-swap/one-model/longmemeval | 500 | 89.4 | 21/30 | 4535745e91a9 |
+| one-answer-model-2026-12/model-swap/v12-combination/beam | 400 | 52.5 | 22/40 | 0b3fd5ebb2c6 |
+| one-answer-model-2026-12/model-swap/v12-combination/locomo | 1986 | 76.44 | 364/446 | 73310257f7e6 |
+| one-answer-model-2026-12/model-swap/v12-combination/longmemeval | 500 | 87.8 | 21/30 | 5282fade9b12 |
+| one-answer-model-2026-12/own-server/hosted-again/beam | 100 | 55.0 | 9/14 | a850d8ee144b |
+| one-answer-model-2026-12/own-server/hosted-again/locomo | 100 | 87.0 | 26/26 | 68bca662d48a |
+| one-answer-model-2026-12/own-server/hosted-again/longmemeval | 100 | 84.0 | 11/11 | efb9f2953b08 |
+| one-answer-model-2026-12/own-server/own-server/beam | 100 | 59.0 | 10/14 | 4702e1a7d43b |
+| one-answer-model-2026-12/own-server/own-server/locomo | 100 | 84.0 | 24/26 | 57c1af934804 |
+| one-answer-model-2026-12/own-server/own-server/longmemeval | 100 | 86.0 | 11/11 | a2bd8e02c4fb |
+| one-answer-model-2026-12/own-server/rebuilt-hosted/beam | 60 | 46.67 | 0/6 | 6870f6389ed2 |
+| one-answer-model-2026-12/own-server/rebuilt-hosted/locomo | 60 | 83.33 | 14/17 | 3c5ef237a953 |
+| one-answer-model-2026-12/own-server/rebuilt-hosted/longmemeval | 1 | 100.0 | 0/0 | 0c44cea69123 |
+| one-answer-model-2026-12/own-server/rebuilt-own-server/beam | 60 | 51.67 | 2/6 | 28b603edd91e |
+| one-answer-model-2026-12/own-server/rebuilt-own-server/locomo | 60 | 81.67 | 15/17 | 3997a382cc63 |
+| one-answer-model-2026-12/own-server/rebuilt-own-server/longmemeval | 1 | 100.0 | 0/0 | 82a20461e73a |
+| one-answer-model-2026-12/scored/answer-fields/beam | 400 | 56.0 | 25/40 | 7b2fef2f26d6 |
+| one-answer-model-2026-12/scored/answer-fields/locomo | 1986 | 85.55 | 409/446 | 247d3f6865fe |
+| one-answer-model-2026-12/scored/answer-fields/longmemeval | 500 | 92.4 | 27/30 | 684f9fcd84c2 |
+| one-answer-model-2026-12/scored/contradictions-pass-2/beam | 40 | 67.5 | 0/0 | ae0b8cc6cfb9 |
+| one-answer-model-2026-12/scored/contradictions-pass-3/beam | 40 | 62.5 | 0/0 | 3ab8013b43e8 |
+| one-answer-model-2026-12/scored/reply-text/beam | 400 | 55.0 | 18/40 | 06afcd088101 |
+| one-answer-model-2026-12/scored/reply-text/locomo | 1986 | 68.13 | 23/446 | 789b62a60954 |
+| one-answer-model-2026-12/scored/reply-text/longmemeval | 500 | 88.8 | 7/30 | 0f842f63cd05 |

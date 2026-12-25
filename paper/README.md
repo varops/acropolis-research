@@ -1,4 +1,4 @@
-# Own the Knowledge, Rent the Thinking.
+# Own the Knowledge, Rent the Thinking?
 
 ## Separating institutional understanding from frontier intelligence
 
@@ -6,12 +6,12 @@
 
 Ran Aroussi
 VarOps LLC
-December 2026 · Version 1.3 draft (v1.0: September 2026; v1.1: October 2026; v1.2: November 2026)
+December 2026 · Version 1.3 (v1.0: September 2026; v1.1: October 2026; v1.2: November 2026)
 DOI: [10.5281/zenodo.22775191](https://doi.org/10.5281/zenodo.22775191) (all versions; v1.0: [10.5281/zenodo.22775192](https://doi.org/10.5281/zenodo.22775192))
 
 Research report
 
-> This is the machine-readable version of *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.3 draft. The canonical published versions are the PDFs in `releases/`: v1.0 (DOI: 10.5281/zenodo.22775192), v1.1 and v1.2. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11); nothing in v1.0 changes. Version 1.2 adds one change of seat, an open-weight answer model, and what it moves (Section 2, "The answer seat, revisited"; Tables 5 to 8; Appendix A.11); it corrects one v1.1 sentence on contradiction resolution and leaves every other v1.0 and v1.1 number as published. The Markdown may continue to evolve; each release is frozen.
+> This is the machine-readable version of *Own the Knowledge, Rent the Thinking?* (Acropolis Technical Report 01), v1.3. The canonical published versions are the PDFs in `releases/`: v1.0 (DOI: 10.5281/zenodo.22775192), v1.1, v1.2 and v1.3. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11); nothing in v1.0 changes. Version 1.2 adds one change of seat, an open-weight answer model, and what it moves (Section 2, "The answer seat, revisited"; Tables 5 to 8; Appendix A.11); it corrects one v1.1 sentence on contradiction resolution and leaves every other v1.0 and v1.1 number as published. Version 1.3 answers with one open-weight model and rents nothing (Section 2, "One model in the answer seat"; Tables 9 to 11; Appendix A.4, A.9 and A.11), and corrects the basis of version 1.2's own-protocol BEAM figures. The title gained its question mark in version 1.3. The Markdown may continue to evolve; each release is frozen.
 
 Figures: `figures/acropolis-figures.html`. Numbers come from
 the run reports under `../reproduction/reports/`; how they were produced is Appendix A
@@ -328,9 +328,6 @@ Two negative results. Inkling in the loop, as the model that plans follow-up sea
 
 Run-to-run variation, measured rather than assumed: re-running v1.1's fully local loop in November moved it by +2.4, +1.6 and −3.2 points on the three benchmarks with nothing changed, and this campaign's Gemma single call read 85.4 and 70.1 on LongMemEval and LoCoMo against 87.8 and 74.5 in September; the single-call configuration moved with it. Differences under about three points between runs made in different weeks are not findings in this section, which is why the v1.2 rows are compared with a same-week control rather than with v1.1's rows.
 
-The model is a replaceable seat. The organizational understanding is the asset. The
-rest of the paper is about the record that makes that true.
-
 ### One model in the answer seat (added in v1.3)
 
 Version 1.2 needed two local models and up to three calls to write one answer. Version 1.3 needs one model. Muse Glimmer 1.5 (30B, Apache-2.0) decides what to look up, reads what comes back and writes the answer. No other model rewrites the question, ranks the evidence, drafts beside it or checks it. Gemma-4-31B still builds the record, and now also looks for places where a person has contradicted themselves. No frontier model answers anything.
@@ -404,6 +401,9 @@ Fewer real questions are turned away: 15, 16 and 4, against 29, 38 and 11 in ver
 Our server differs from the hosted run by no more than the hosted run differs from itself. No answer failed, came back empty or was cut off. Building the record matched too. Gemma, run from scratch on our server over 1,551 messages, agreed with the published extraction on whether a message holds a fact 98.1 percent of the time; the hosted provider agreed with its own earlier run 97.7 percent of the time. Both models fit side by side on the one GPU at full precision, using about 140 of its 144 GB. With both loaded, five conversations were extracted, checked for contradictions and answered start to finish: 81 of 121 correct, the same as the published run.
 
 So every model in the system can run on a single GPU server the company controls. The scores were measured on the same open-weight models at a hosted provider, and a check of 300 questions on our own server matched.
+
+The model is a replaceable seat. The organizational understanding is the asset. The
+rest of the paper is about the record that makes that true.
 
 ## 3. What Acropolis is
 
@@ -1000,6 +1000,6 @@ cannot be independently re-run, the paper says so next to the figure.
 
 ---
 
-Cite as: Aroussi, R. (2026). *Own the Knowledge, Rent the Thinking. Separating institutional
-understanding from frontier intelligence.* Acropolis Technical Report 01, VarOps LLC, version 1.3 (draft).
+Cite as: Aroussi, R. (2026). *Own the Knowledge, Rent the Thinking? Separating institutional
+understanding from frontier intelligence.* Acropolis Technical Report 01, VarOps LLC, version 1.3.
 Methodology: Appendix A, reference v1.5.

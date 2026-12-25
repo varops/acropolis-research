@@ -1,4 +1,4 @@
-# Own the Knowledge, Rent the Thinking.
+# Own the Knowledge, Rent the Thinking?
 
 ### Separating institutional understanding from frontier intelligence.
 
@@ -16,7 +16,7 @@ This repository holds the paper, the methodology, and every benchmark report beh
 The paper's claim in one line: institutional understanding and frontier reasoning can be separated. A locally operated 31B open-weight model can build the organizational record; a frontier model can be rented only for per-question reasoning over that record. Across LongMemEval-S, LoCoMo and BEAM 100K, keeping everything local retains 84 to 96 percent of all-frontier performance, and renting only the answer seat retains 96 to 99 percent. Version 1.2 adds a second open-weight model in the answer seat: with it, keeping everything local retains 94 to 97 percent on every benchmark, statistically tied with renting every answer in the same week.
 Version 1.3 answers with one open-weight model, Muse Glimmer 1.5, and rents nothing. On the questions that have an answer it scores 93.0, 85.0 and 56.1 on LongMemEval-S, LoCoMo and BEAM 100K, against 91.5, 79.5 and 54.2 for the September all-frontier reference (Section 2, Tables 9 to 11). The scores were measured at a hosted provider, and a check of 300 questions on our own server matched.
 
-The Markdown under `paper/` is the source of truth and can evolve; the PDFs under `releases/` are the frozen, citable releases, v1.0, v1.1 and v1.2. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11), and changes nothing in v1.0. Version 1.2 adds one change of seat, an open-weight answer model, measured in a live campaign with a same-week control (Section 2, Tables 5 to 8; Appendix A.11); it corrects one v1.1 sentence and changes no other published number. This repository is not Acropolis source code.
+The Markdown under `paper/` is the source of truth and can evolve; the PDFs under `releases/` are the frozen, citable releases, v1.0, v1.1, v1.2 and v1.3. Version 1.1 adds one result, BEAM 100K under the published comparison protocol (Section 5, Tables 3 and 4; Appendix A.11), and changes nothing in v1.0. Version 1.2 adds one change of seat, an open-weight answer model, measured in a live campaign with a same-week control (Section 2, Tables 5 to 8; Appendix A.11); it corrects one v1.1 sentence and changes no other published number. This repository is not Acropolis source code.
 
 It is the evidence the paper promises to publish: per-question run reports, their hashes, the code revisions and model pins that produced them, and enough of the method to re-run it.
 
@@ -31,11 +31,11 @@ It is the evidence the paper promises to publish: per-question run reports, thei
 | `paper/references.bib` | references |
 | `reproduction/README.md` | harness, revisions, model pins, dataset hashes, commands |
 | `reproduction/manifests/` | the public manifest over the published reports, and the manifest of the unredacted bundle |
-| `reproduction/reports/` | 2,539 per-question run reports, one JSON per shard or part; v1.1 adds `beam/100k-published-protocol-2026-10/` (21 re-scoring runs); v1.2 adds `answer-seat-2026-11/` (1,548 live reports, 97 scored runs, timing records) |
+| `reproduction/reports/` | 2,539 per-question run reports, one JSON per shard or part; v1.1 adds `beam/100k-published-protocol-2026-10/` (21 re-scoring runs); v1.2 adds `answer-seat-2026-11/` (1,548 live reports, 97 scored runs, timing records); v1.3 adds `one-answer-model-2026-12/` (26 scored runs) |
 | `reproduction/beam-published-protocol/` | the v1.1 re-scoring harness and `verify.py` |
 | `reproduction/one-answer-model-2026-12/` | the v1.3 judging script, the own-server match rule and `verify.py`; records in `reproduction/reports/one-answer-model-2026-12/` (26 scored runs) |
 | `reproduction/answer-seat-2026-11/` | the v1.2 settling and judging scripts, `verify.py` and `latency.py` |
-| `releases/` | the frozen releases: `acropolis-v1.0.pdf`, `acropolis-v1.1.pdf` and `acropolis-v1.2.pdf` (paper and Appendix A in one document, the citable objects) and their Word sources |
+| `releases/` | the frozen releases: `acropolis-v1.0.pdf`, `acropolis-v1.1.pdf`, `acropolis-v1.2.pdf` and `acropolis-v1.3.pdf` (paper and Appendix A in one document, the citable objects) and their Word sources |
 | `CITATION.cff` | how to cite |
 
 ## Results
@@ -86,17 +86,17 @@ The two diagram figures (Figure 1, the boundary; Figure 4, the request path) are
 
 If you use the results, the methodology or the reports, please cite the report.
 
-Aroussi, R. (2026). *Own the Knowledge, Rent the Thinking. Separating institutional understanding from frontier intelligence.* Acropolis, a governed model of the organization: Technical Report 01, version 1.1. VarOps LLC. https://doi.org/10.5281/zenodo.22775191
+Aroussi, R. (2026). *Own the Knowledge, Rent the Thinking? Separating institutional understanding from frontier intelligence.* Acropolis, a governed model of the organization: Technical Report 01, version 1.3. VarOps LLC. https://doi.org/10.5281/zenodo.22775191
 
 ```bibtex
 @techreport{aroussi2026ownknowledge,
-  title       = {Own the Knowledge, Rent the Thinking. Separating institutional understanding from frontier intelligence},
+  title       = {Own the Knowledge, Rent the Thinking? Separating institutional understanding from frontier intelligence},
   author      = {Aroussi, Ran},
   institution = {VarOps LLC},
   number      = {Acropolis, a governed model of the organization: Technical Report 01},
   year        = {2026},
-  month       = {10},
-  version     = {1.1},
+  month       = {12},
+  version     = {1.3},
   doi         = {10.5281/zenodo.22775191},
   url         = {https://github.com/varops/acropolis-research}
 }
