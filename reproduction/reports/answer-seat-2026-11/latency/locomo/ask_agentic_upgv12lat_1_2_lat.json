@@ -1,0 +1,4051 @@
+{
+ "schema_version": 2,
+ "benchmark": "locomo",
+ "mode": "parthenon",
+ "answering": "full",
+ "compose_contract": "assembly_v2",
+ "generated_at": "2026-11-26T05:22:22.000000Z",
+ "provenance_warnings": [
+  "the harness checkout had uncommitted changes: recorded SHA fa4d35c81bb8d65bc257f277239665ce56c2a65d does not describe the code that ran",
+  "the parthenon checkout's working-tree state could not be determined (recorded SHA unknown), so this run's code is not pinned",
+  "the claim-type registry hash was not recorded (--registry-hash): the family definitions the claims were judged against are not pinned",
+  "the retrieval pipeline fell back on some questions: 0 rewrite failure(s)                  (only the original query searched) and 1 rerank failure(s) (the pool was                  truncated in fusion order, not ranked) — these questions were answered by a                  different pipeline than the one this run is named for"
+ ],
+ "reproducibility": {
+  "dataset_sha256": {
+   "locomo10.json": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4"
+  },
+  "sampling": "stratified: up to 2 conversation(s) per category, seed 7",
+  "shard": "shard 1 of 2",
+  "registry_hash": "unrecorded",
+  "parthenon_version": "0.20260804.0",
+  "harness_repo": {
+   "git_sha": "fa4d35c81bb8d65bc257f277239665ce56c2a65d",
+   "dirty": true
+  },
+  "parthenon_repo": {
+   "git_sha": "unknown",
+   "dirty": null
+  },
+  "extractor_model": "gemma-4-31b-it",
+  "answer_model": "google/gemini-3.7-flash",
+  "judge_model": "google/gemini-3.7-flash"
+ },
+ "ingest": {
+  "benchmark": "locomo",
+  "mode": "parthenon",
+  "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "dataset_file": "locomo10.json",
+  "sample": {
+   "per_category": 2,
+   "seed": 7
+  },
+  "shard": {
+   "index": 1,
+   "count": 2
+  },
+  "extractor_backend": "model",
+  "extractor_model": "gemma-4-31b-it",
+  "conversations": [
+   {
+    "conversation_id": "conv-49",
+    "brain_id": "brn_b_loco_conv_49_48517991",
+    "identity_id": "ini_b_loco_conv_49_48517991",
+    "sessions": 25,
+    "messages": 509,
+    "bundles": 223,
+    "bundle_claims": 358,
+    "accepted": 509,
+    "duplicate": 0,
+    "quarantined": 0,
+    "rejected": 0,
+    "cost": {
+     "llm_calls": 512,
+     "input_tokens": 218009,
+     "output_tokens": 792463,
+     "usd_total": 0.0,
+     "accepted_claims": 358,
+     "usd_per_accepted_claim": 0.0
+    },
+    "resumed_submissions": 0,
+    "resumed_claims": 0,
+    "claims_in_brain": 358
+   }
+  ],
+  "usd_total": 0.0,
+  "llm_calls": 512,
+  "accepted_claims": 358,
+  "resumed_claims": 0,
+  "resumed_claims_unknown": false,
+  "claims_in_brains": 358,
+  "usd_per_conversation": 0.0,
+  "usd_per_accepted_claim": 0.0
+ },
+ "scores": {
+  "per_category": {
+   "abstention": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "knowledge_update": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "multi_session": {
+    "questions": 2,
+    "scored": 2,
+    "correct": 1,
+    "accuracy": 0.5,
+    "mean_f1": 0.05555555555555555
+   },
+   "open_domain": {
+    "questions": 1,
+    "scored": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "mean_f1": 0.14339622641509434
+   },
+   "single_session": {
+    "questions": 2,
+    "scored": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "mean_f1": 0.4428274428274428
+   },
+   "temporal": {
+    "questions": 3,
+    "scored": 3,
+    "correct": 2,
+    "accuracy": 0.6666666666666666,
+    "mean_f1": 0.21153846153846154
+   }
+  },
+  "overall_accuracy": 0.75,
+  "abstention_precision": 0.0
+ },
+ "answer_cost": {
+  "input_tokens": 206702,
+  "output_tokens": 8225,
+  "llm_calls": 63,
+  "usd_total": 0.0020791000000000004,
+  "usd_per_question": 0.00025988750000000005
+ },
+ "answer_latency": {
+  "p50_ms": 171861,
+  "p90_ms": 472009,
+  "p99_ms": 472009
+ },
+ "pipeline_failures": {
+  "rewrite": 0,
+  "rerank": 1,
+  "compose": 0
+ },
+ "questions": [
+  {
+   "question_id": "conv-49:qa3",
+   "conversation_id": "conv-49",
+   "category": "multi_session",
+   "source_category": "category_1",
+   "gold": {
+    "chars": 3,
+    "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Evan has owned the following Priuses:\n- Old Prius (repaired and sold in May 2023): 1\n- New Prius (mentioned in May 2023): 1\n- New Prius (bought in December 2023): 1\n\n3",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_0jeqBJmAZ2Xj-fCpJONpb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went to Rockies",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_r4q7HHEAxVAu2O-dN3wNP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Prius broke down",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_cy6Gd0P--8kEhmrjE1wDC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started painting",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_TnsIb75tmKXTpZuIs-KDm",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip to Jasper",
+     "valid_from": "2023-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_uiLgHiCguvFoX1XkBq6MQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves the feeling of being healthy and strong",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_4IHyiVWYwOHLNvna60nXp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a gym membership",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_CnMAsmMYZRKoSHYjggcmK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "new mystery novel",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_9LoDBFNJctwDl-OdWih8G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "The Great Gatsby",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_6LnJD1RxZYulTdJgHgIKh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "met an awesome Canadian woman",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IUtMOvZGpnUYz_A_DZGya",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "dealing with health issues",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_1Rh8IimFHbB0H06KZwjwM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "smart watch",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_akHr_y7Fb2bZJibpeKzsw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has family",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_9_thnRDc30rcR2Gg77JKP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started taking painting classes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_1YvcoJjiT7F1ko8bmPshX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "joined the classes to find like-minded people and show them what I can do",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_jrhhgTCjWmYZcNuWdKk1m",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road tripping in my trusty car",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_UqctRFlqhcc2Sd5cSbMFh",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "truck",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_pO87et-9l-ncc9P80iTCF",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "drove somewhere fun",
+     "valid_from": "2023-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_YqhvrBaVrgR4KYVTdozGm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "skiing, snowboarding, and ice skating",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_988T9DZHPQgB71rUeu2sp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "enjoys winter activities",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_7zpSMhtR1iAu59jwEmaJI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Twisted my knee",
+     "valid_from": "2023-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8KbSN8g15Cn5s2rx1YY9L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a usual fitness routine",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_V876ldT-afVchODHxGNpp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "staying active is mega-important",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_XNH4UUnpEi6GP1YBg8s3d",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a road trip",
+     "valid_from": "2023-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_KnkK7tmu0FjxpHLHL7QHO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went up to the Rocky Mountains",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_8YLbimSUMx5eZ1r-Zi3Of",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting of a sunset over a body of water",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_PS4kzuh3njqKZos18hNIQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "making healthier choices",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_csGZVFh_5cV_9FcHWpD3h",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting or going for a drive",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_AcaxiPc1hGsqpmtBuRsGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_bpnW9DfeQkNYnEkAtZsSt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "active outdoors",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4_1k6pXF9gNZOCxGry_Jj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Helped a lost tourist find their way, and we ended up taking an unexpected tour around the city",
+     "valid_from": "2023-09-22T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4-y4AKS0dfE_NYrSOxbvP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip that inspired a cactus painting",
+     "valid_from": "2023-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bwCKMly_D3VkoUcGFJO7w",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "visited the gym",
+     "valid_from": "2023-10-16T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bl6MLqyEbs7Xo4fCmPqY2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "morning walk",
+     "valid_from": "2023-10-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_PpdiwIkzaKILc5LYGuXU0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "focusing more on my well-being rather than fixating on quick results",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_BOSOyzaq2n__KF6GZiZLe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Letting go of unrealistic expectations was liberating, both physically and mentally.",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_L2o7BtMEuvjG1CX2e8J_7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had some personal challenges",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_3QBIkZr9Pfgy3arKSZWx-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "received a 1968 Kustom K-200A vintage guitar as a gift from a close friend",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_kxkLtxihC6jkjzDhedkbr",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "1968 Kustom K-200A vintage guitar",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_SNg-5JS-wqAGcejCzvZpy",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "part of company downsizing",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_RCC1hP9DkxMnPgFZTqNFq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "often goes to a peaceful place close to home to relax and unwind",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_jd50RQf3Gf7e0xym6-etw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "by the beach",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_pdaIrl0SKUKcsm-AwCJW0",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a picture at favorite spot by the beach",
+     "valid_from": "2023-11-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bqIy6Jee8cmlTE0J4eauC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "doing well",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_DI_Gz3G_jO54pHMsyx-CV",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "taught me the value of life",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_6eJeMzjuR3FIfkYom6rA1",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "hitting the gym",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_9WpdfbBUz4GBvU0QgKDRp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "car",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_813QZa7LejNGiIFCYmaCI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "little island",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_AJq-MGhXNe86DjMFVIXsf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Prius broke down",
+     "valid_from": "2023-12-05T20:16:00Z"
+    },
+    {
+     "claim_id": "clm_gOO2hdRxOJRnqnyDzRpOX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "bought a Prius",
+     "valid_from": "2023-12-05T20:16:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": false,
+   "f1": 0.0,
+   "latency_ms": 154288,
+   "input_tokens": 54689,
+   "output_tokens": 1881,
+   "usd": 0.000199,
+   "retrieval": {
+    "question_id": "conv-49:qa3",
+    "category": "multi_session",
+    "gold_units": 2,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 2
+   },
+   "observations": [
+    {
+     "observation_id": "obs_W4boN-z_O135C7AnmKMN4",
+     "source_object_id": "conv-49/D1:2",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 110,
+      "sha256": "44b4ab6e66d3d766fcb5cb4c2b1309ee72a95325116ce50452428bbf480474f9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs__x4A_oLPMgU4VPK63XC6E",
+     "source_object_id": "conv-49/D18:1",
+     "occurred_at": "2023-12-05T20:16:00Z",
+     "excerpt": {
+      "chars": 293,
+      "sha256": "4af25f7f40682b208a444e7738c473a7c6d709d5c3f2d41c706cb9b5a55c97ae",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_2H8wNM-vK84n9BrBkjqe2",
+     "source_object_id": "conv-49/D18:2",
+     "occurred_at": "2023-12-05T20:16:00Z",
+     "excerpt": {
+      "chars": 172,
+      "sha256": "cda6f782223b3c3d01c5982f3937bd9ac878c1ab9cc8c14e97de8a864fcc7e3c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_OhNznrMdrxtqJj5pK-Or0",
+     "source_object_id": "conv-49/D1:4",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 243,
+      "sha256": "80439b9d2dda36e07676a5b6ff725dd6d2f941800f96518d79b0fc4a48a8d9b6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_IXS_IDWAiC--ixKCL28rd",
+     "source_object_id": "conv-49/D22:2",
+     "occurred_at": "2023-12-31T11:00:00Z",
+     "excerpt": {
+      "chars": 345,
+      "sha256": "0f4aabd3d1147f8ab3078edc6f125560089190249c738295dbffc0654b4b2ca6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_IKOkL9SNVwuuDRZkEEVhE",
+     "source_object_id": "conv-49/D18:3",
+     "occurred_at": "2023-12-05T20:16:00Z",
+     "excerpt": {
+      "chars": 279,
+      "sha256": "1ee26f266e64e671cf5018e9ca3c0f4f1fa1b56f203c7d5cc3cfa3d6b6052345",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YEQliOrIyT1HA85nwXdOW",
+     "source_object_id": "conv-49/D1:3",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 102,
+      "sha256": "bdf1ac3acff8180f083f3f0b5bc0db1062fba0e1e0a6f1ee52a76892ba394327",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_H7ZKbMI9dbbvM9Bk598EF",
+     "source_object_id": "conv-49/D17:28",
+     "occurred_at": "2023-11-21T19:30:00Z",
+     "excerpt": {
+      "chars": 84,
+      "sha256": "00d9f711211c111a280899292620e8749dd8b2048625f431a3943b0e44a269c4",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4ZAzY2d4z43hqQMU0f7eb",
+     "source_object_id": "conv-49/D18:6",
+     "occurred_at": "2023-12-05T20:16:00Z",
+     "excerpt": {
+      "chars": 277,
+      "sha256": "75b403875e51513c54904d35f20269d673dfaf7f1ffe49fe1077cc36f9b4b60d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_--q6Gz3xFYwcvsUnaVNOe",
+     "source_object_id": "conv-49/D17:27",
+     "occurred_at": "2023-11-21T19:30:00Z",
+     "excerpt": {
+      "chars": 53,
+      "sha256": "7ed99a21e755ffd5875580e922106955722edcdf83e040ac3adce3f81fdd96e9",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa4",
+   "conversation_id": "conv-49",
+   "category": "temporal",
+   "source_category": "category_2",
+   "gold": {
+    "chars": 8,
+    "sha256": "a54e5638bbc34d80ddd34634760fe0db2bbbb301bc97675112c21df61eefdb63",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "UNANSWERABLE",
+   "answer_type": "observational",
+   "claims": [],
+   "abstained": true,
+   "scored": true,
+   "correct": false,
+   "f1": 0.0,
+   "latency_ms": 400192,
+   "input_tokens": 7652,
+   "output_tokens": 1726,
+   "usd": 0.0,
+   "retrieval": {
+    "question_id": "conv-49:qa4",
+    "category": "temporal",
+    "gold_units": 1,
+    "first_hit_rank": 10,
+    "hit_5": false,
+    "hit_10": true,
+    "recall_5": false,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_GzEFVVz5dypl9FHrs7i7T",
+     "source_object_id": "conv-49/D1:20",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 146,
+      "sha256": "7f9fccb304a538c3b861e3da609340ff52b942b197d50af0218c8eb2ed96a42c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_gbdmc5ZJOiWAqgIIy8PBq",
+     "source_object_id": "conv-49/D13:5",
+     "occurred_at": "2023-10-14T16:07:00Z",
+     "excerpt": {
+      "chars": 163,
+      "sha256": "388c46132ddc7dc2f2b3cdb0ad4a01fd6e855ab32e3a01ee9154e4b92dd5d2d8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oMnFiG8raCWMvodnB8n-l",
+     "source_object_id": "conv-49/D21:20",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 260,
+      "sha256": "c35aa147cc710fa7cda6bf9d1c72391670aaf7504fa26772e9086b471b7a31ab",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_F-AtN1GWUY4MEUqVVvyMn",
+     "source_object_id": "conv-49/D10:8",
+     "occurred_at": "2023-09-11T09:28:00Z",
+     "excerpt": {
+      "chars": 225,
+      "sha256": "490fbfcb0fbd10efe43ff8dd74cb6e9567a2e1f0f9b6a0079006d5ca96f70f55",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_WomAons4mjoVARiWPDPXD",
+     "source_object_id": "conv-49/D11:1",
+     "occurred_at": "2023-10-06T20:57:00Z",
+     "excerpt": {
+      "chars": 231,
+      "sha256": "ae354da24523fc161b26d5734e9284feb119fd8bcd4b3cc41fb9437820ca71e2",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_vpqZbiWMQrq9GDZRqKetH",
+     "source_object_id": "conv-49/D2:10",
+     "occurred_at": "2023-05-24T19:11:00Z",
+     "excerpt": {
+      "chars": 215,
+      "sha256": "368fa8495c48cb05a193147243544ca062760cf742bda6056e996f9d79a21fc9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_AqSwIVa3PS7dCIpeZjq9-",
+     "source_object_id": "conv-49/D10:13",
+     "occurred_at": "2023-09-11T09:28:00Z",
+     "excerpt": {
+      "chars": 128,
+      "sha256": "4f6a4cab9cab4bd278d3b4baf04d83ce44b8fe8ef8bb76c7919e8c7055adf705",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_DM1ac2yPEDgDMvq_bk7R3",
+     "source_object_id": "conv-49/D10:14",
+     "occurred_at": "2023-09-11T09:28:00Z",
+     "excerpt": {
+      "chars": 140,
+      "sha256": "29d71a32622ffef8b4ce8c6e71677b3be6c1d70762c7de0889f6e112a7fe53e5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Ay_bhejltxCGr9R4vk007",
+     "source_object_id": "conv-49/D17:4",
+     "occurred_at": "2023-11-21T19:30:00Z",
+     "excerpt": {
+      "chars": 210,
+      "sha256": "120742006880b789126724952a3051727a882ca29a27e07b18c8554f198d2507",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MqjpJnaG6BexkB_4AHllo",
+     "source_object_id": "conv-49/D1:11",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 197,
+      "sha256": "93ed5aa4b0c6a650f64a4c04eb5ff85551e040856e973b0227977ae095008951",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa26",
+   "conversation_id": "conv-49",
+   "category": "multi_session",
+   "source_category": "category_1",
+   "gold": {
+    "chars": 66,
+    "sha256": "70e22a18be5812daf2e5f7e80647e84033ff16f92cf6a2825076dd08532cd496",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Evan is motivated to stay healthy by his family.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_0jeqBJmAZ2Xj-fCpJONpb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went to Rockies",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_mazcQJ56goeI8-ttyIcqO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "got into it",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_uiLgHiCguvFoX1XkBq6MQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves the feeling of being healthy and strong",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_wf34_nGZ-nBnzIXONIaPI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "sudden heart palpitation incident",
+     "valid_from": "2023-05-30T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_JtmoxkMSzomNQi2kJHEMo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "extra careful with health",
+     "valid_from": "2023-06-06T15:55:00Z"
+    },
+    {
+     "claim_id": "clm_OifGJRw8UG7-zx7SObxQB",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves ginger snaps",
+     "valid_from": "2023-06-06T15:55:00Z"
+    },
+    {
+     "claim_id": "clm_lmB9N2KHIlWkgaERVeQu0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "on a health journey",
+     "valid_from": "2023-06-06T15:55:00Z"
+    },
+    {
+     "claim_id": "clm_4IHyiVWYwOHLNvna60nXp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a gym membership",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_9LoDBFNJctwDl-OdWih8G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "The Great Gatsby",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_6LnJD1RxZYulTdJgHgIKh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "met an awesome Canadian woman",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IUtMOvZGpnUYz_A_DZGya",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "dealing with health issues",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_1Rh8IimFHbB0H06KZwjwM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "smart watch",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_akHr_y7Fb2bZJibpeKzsw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has family",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_usQPec6vtibx6rd_2Rp-q",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "stay healthy",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_XBnRDgTIenqpek-UQxsjG",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "taking son to the doctor",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_PEsS1nIKKDGA037U0svEI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "add more vegetables to my meals",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_1jNciHx2GbsfpcRsK-cAu",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "somewhat concerned",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_9_thnRDc30rcR2Gg77JKP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started taking painting classes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_1YvcoJjiT7F1ko8bmPshX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "joined the classes to find like-minded people and show them what I can do",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_YqhvrBaVrgR4KYVTdozGm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "skiing, snowboarding, and ice skating",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_988T9DZHPQgB71rUeu2sp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "enjoys winter activities",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_7zpSMhtR1iAu59jwEmaJI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Twisted my knee",
+     "valid_from": "2023-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8KbSN8g15Cn5s2rx1YY9L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a usual fitness routine",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_V876ldT-afVchODHxGNpp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "staying active is mega-important",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_ZPSzg8LmJEDFdL7ah5bNl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "knee issue requiring physical therapy",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_8YLbimSUMx5eZ1r-Zi3Of",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting of a sunset over a body of water",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_PS4kzuh3njqKZos18hNIQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "making healthier choices",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_csGZVFh_5cV_9FcHWpD3h",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting or going for a drive",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_AcaxiPc1hGsqpmtBuRsGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_bpnW9DfeQkNYnEkAtZsSt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "active outdoors",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4_1k6pXF9gNZOCxGry_Jj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Helped a lost tourist find their way, and we ended up taking an unexpected tour around the city",
+     "valid_from": "2023-09-22T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4-y4AKS0dfE_NYrSOxbvP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip that inspired a cactus painting",
+     "valid_from": "2023-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_j1FUdXZFfjoTqUrepy6SK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation that inspired a sunset painting",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_2Ct5sKG6ObBUqkSbnC3QW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "weight's a serious health risk",
+     "valid_from": "2023-10-08T15:09:00Z"
+    },
+    {
+     "claim_id": "clm_bwCKMly_D3VkoUcGFJO7w",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "visited the gym",
+     "valid_from": "2023-10-16T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_QpaRfGlj0wwHp6LN9Zdkg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "gaining strength",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_bl6MLqyEbs7Xo4fCmPqY2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "morning walk",
+     "valid_from": "2023-10-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_CwFxbbz7AygtRjX6geOSM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "new health routine",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_zlb4JnSH6l4JIhzm3-avt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started walking regularly",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_Zxm-QNbWKnaCk2zv1Ahpg",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Changed my diet",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_PpdiwIkzaKILc5LYGuXU0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "focusing more on my well-being rather than fixating on quick results",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_BOSOyzaq2n__KF6GZiZLe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Letting go of unrealistic expectations was liberating, both physically and mentally.",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_tcjR2qNpnR8esDKlj8VCl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "better health",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_L2o7BtMEuvjG1CX2e8J_7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had some personal challenges",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_3QBIkZr9Pfgy3arKSZWx-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "received a 1968 Kustom K-200A vintage guitar as a gift from a close friend",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_SNg-5JS-wqAGcejCzvZpy",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "part of company downsizing",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_RCC1hP9DkxMnPgFZTqNFq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "often goes to a peaceful place close to home to relax and unwind",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_-NAaIRMWdTLknjdjoD-sM",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had a health scare and had to go to the hospital",
+     "valid_from": "2023-11-14T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bqIy6Jee8cmlTE0J4eauC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "doing well",
+     "valid_from": "2023-11-21T19:30:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.1111111111111111,
+   "latency_ms": 382938,
+   "input_tokens": 17057,
+   "output_tokens": 396,
+   "usd": 0.00038110000000000005,
+   "retrieval": {
+    "question_id": "conv-49:qa26",
+    "category": "multi_session",
+    "gold_units": 3,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_0me6gHkaEQWwyzAXLYqLc",
+     "source_object_id": "conv-49/D5:9",
+     "occurred_at": "2023-08-07T19:52:00Z",
+     "excerpt": {
+      "chars": 302,
+      "sha256": "e6738342f3da29d68e8e2dbadbf2a353797f495bdaf3e61c096d41e27db485d7",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_-64_3us203yZl8wT5Naiy",
+     "source_object_id": "conv-49/D4:5",
+     "occurred_at": "2023-07-27T10:52:00Z",
+     "excerpt": {
+      "chars": 119,
+      "sha256": "9089143c549f6c97d245379ab8eefed6e923cee636e4f439f902f0a7b4bf2366",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_lOu4A2nUwkJxre87KsBhg",
+     "source_object_id": "conv-49/D4:3",
+     "occurred_at": "2023-07-27T10:52:00Z",
+     "excerpt": {
+      "chars": 98,
+      "sha256": "27bac4c9262cac1dcdbec6e36cf5b63428e122d4d0a4b6ce465d2382c4f27285",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_0JvKahsaOtzbxrR2JGJq8",
+     "source_object_id": "conv-49/D15:1",
+     "occurred_at": "2023-10-25T14:56:00Z",
+     "excerpt": {
+      "chars": 205,
+      "sha256": "ac8ceeea85c18827cc8a8c8b2d6e0d4a2a6e154b5d05ba822fd121f5f5844d56",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_nA4LgarW4VHFbN766ngWN",
+     "source_object_id": "conv-49/D12:8",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 211,
+      "sha256": "8aae8c8e10c4bd95e862da55d6893bf4761feb6a293536466dff0c37e0f26d2d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4r7W7zfIkxY6o3A9FiclA",
+     "source_object_id": "conv-49/D16:3",
+     "occurred_at": "2023-11-09T21:13:00Z",
+     "excerpt": {
+      "chars": 174,
+      "sha256": "625ce0ba0450b1ee216c7b1df0b0f8ddb4a152a7cc6bc40db2ecd7c9105c5b56",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_XEXn4kAd6-gRU9cLZ3n4c",
+     "source_object_id": "conv-49/D25:2",
+     "occurred_at": "2024-01-11T21:37:00Z",
+     "excerpt": {
+      "chars": 312,
+      "sha256": "e02abf2176429f01e9098c51ca8f6bc666522a5ffef2d19b0d592f46f30c982e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_i0mzaqpDs-_K48PVDjqIO",
+     "source_object_id": "conv-49/D5:6",
+     "occurred_at": "2023-08-07T19:52:00Z",
+     "excerpt": {
+      "chars": 117,
+      "sha256": "2d80e51892895396512424d40332cc0170c02a77137a218cd2102c439144faf0",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_m0NT2wLbJX2ED8xYnwSUe",
+     "source_object_id": "conv-49/D16:4",
+     "occurred_at": "2023-11-09T21:13:00Z",
+     "excerpt": {
+      "chars": 152,
+      "sha256": "ea96afa0ad19a928b61561f65b6eece49d3637486fe64e7a74262a9966ae2301",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs__DQpAeathYtA2XEVH_jfa",
+     "source_object_id": "conv-49/D4:4",
+     "occurred_at": "2023-07-27T10:52:00Z",
+     "excerpt": {
+      "chars": 372,
+      "sha256": "36db565bd4af037d21ff45fe4ebf375d31ec2291edf523166a3f8cc2e0ba57fd",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa40",
+   "conversation_id": "conv-49",
+   "category": "temporal",
+   "source_category": "category_2",
+   "gold": {
+    "chars": 32,
+    "sha256": "76e219c46f77d10b4887c0b408d86acd91dd48df3c741b7109dd6fb2a8aca223",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Evan mentioned on August 19, 2023, that he had started taking painting classes a few days prior (in mid-August 2023).",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_0jeqBJmAZ2Xj-fCpJONpb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went to Rockies",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_cy6Gd0P--8kEhmrjE1wDC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started painting",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_mazcQJ56goeI8-ttyIcqO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "got into it",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_v5fsCmB-QadoXW0Pf_Toe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a photo of a glacier",
+     "valid_from": "2023-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4IHyiVWYwOHLNvna60nXp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a gym membership",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_CnMAsmMYZRKoSHYjggcmK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "new mystery novel",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_9LoDBFNJctwDl-OdWih8G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "The Great Gatsby",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_6LnJD1RxZYulTdJgHgIKh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "met an awesome Canadian woman",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1Rh8IimFHbB0H06KZwjwM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "smart watch",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_akHr_y7Fb2bZJibpeKzsw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has family",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_qRrZcCfxR5KkkieNnw4oA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation in Canada",
+     "valid_from": "2023-08-13T16:09:00Z"
+    },
+    {
+     "claim_id": "clm_XBnRDgTIenqpek-UQxsjG",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "taking son to the doctor",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_9_thnRDc30rcR2Gg77JKP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started taking painting classes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_1YvcoJjiT7F1ko8bmPshX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "joined the classes to find like-minded people and show them what I can do",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_lZ4DlVeHTUfrM8ipC4gFZ",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "a friend of mine gave me this painting",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_LvOM6c5kCYUEUGlt7TZb1",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went skiing",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_vZFfO5wFtD_d7n1ytrcm_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "go skiing again next year",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_YqhvrBaVrgR4KYVTdozGm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "skiing, snowboarding, and ice skating",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_988T9DZHPQgB71rUeu2sp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "enjoys winter activities",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_7zpSMhtR1iAu59jwEmaJI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Twisted my knee",
+     "valid_from": "2023-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8KbSN8g15Cn5s2rx1YY9L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a usual fitness routine",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_KnkK7tmu0FjxpHLHL7QHO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went up to the Rocky Mountains",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_8YLbimSUMx5eZ1r-Zi3Of",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting of a sunset over a body of water",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_csGZVFh_5cV_9FcHWpD3h",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting or going for a drive",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_AcaxiPc1hGsqpmtBuRsGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_C4J3ONZ5nrTiAh9uPjmkf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "paint with Evan",
+     "valid_from": "2023-09-23T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bpnW9DfeQkNYnEkAtZsSt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "active outdoors",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_qn55AcfC7gRaqUdiHvPYD",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_xsC0Vc_ODMXhQeIgOQ321",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painted a cactus in the desert",
+     "valid_from": "2023-09-29T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4_1k6pXF9gNZOCxGry_Jj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Helped a lost tourist find their way, and we ended up taking an unexpected tour around the city",
+     "valid_from": "2023-09-22T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4-y4AKS0dfE_NYrSOxbvP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip that inspired a cactus painting",
+     "valid_from": "2023-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_j1FUdXZFfjoTqUrepy6SK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation that inspired a sunset painting",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_qGKA7FBydgWhiV6uderFU",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started lifting weights",
+     "valid_from": "2022-10-08T15:09:00Z"
+    },
+    {
+     "claim_id": "clm_N9jIXwtPjtpIC8c8XkipM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_xhrOUr_047J8BlqHbSq5v",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "finished a painting of a sunset",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_bl6MLqyEbs7Xo4fCmPqY2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "morning walk",
+     "valid_from": "2023-10-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zlb4JnSH6l4JIhzm3-avt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started walking regularly",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_Zxm-QNbWKnaCk2zv1Ahpg",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Changed my diet",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_BOSOyzaq2n__KF6GZiZLe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Letting go of unrealistic expectations was liberating, both physically and mentally.",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_3QBIkZr9Pfgy3arKSZWx-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "received a 1968 Kustom K-200A vintage guitar as a gift from a close friend",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_JDBXRzVRurU3mma1RDxd0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "watching the waves and the sunset colors",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_pdaIrl0SKUKcsm-AwCJW0",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a picture at favorite spot by the beach",
+     "valid_from": "2023-11-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_DI_Gz3G_jO54pHMsyx-CV",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "taught me the value of life",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_6eJeMzjuR3FIfkYom6rA1",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "hitting the gym",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_9WpdfbBUz4GBvU0QgKDRp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "car",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_813QZa7LejNGiIFCYmaCI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "little island",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_AJq-MGhXNe86DjMFVIXsf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Prius broke down",
+     "valid_from": "2023-12-05T20:16:00Z"
+    },
+    {
+     "claim_id": "clm_8OJsO4vnQKPjSDpXyVMiG",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "first child was born",
+     "valid_from": "2023-12-09T13:45:00Z"
+    },
+    {
+     "claim_id": "clm_2HkqQtNVzJU3rlfPo_qP-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "trip to Banff",
+     "valid_from": "2023-12-09T13:45:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.3846153846153846,
+   "latency_ms": 171715,
+   "input_tokens": 37560,
+   "output_tokens": 731,
+   "usd": 0.0002992,
+   "retrieval": {
+    "question_id": "conv-49:qa40",
+    "category": "temporal",
+    "gold_units": 1,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_RJyR7sOLmZSq4reaAJFMr",
+     "source_object_id": "conv-49/D8:12",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 313,
+      "sha256": "8ab7a049f1944ff5040b879434f76885240062f477810169f78c248609336fad",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3PyuTRquKDofhqFdagrw8",
+     "source_object_id": "conv-49/D1:14",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 185,
+      "sha256": "b0a8a4fae43e6e4ee49c9e07fd90c27085e38d1b52680b5886437ec3db5266b6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_X9nv8QOky8KZaQ0APleQs",
+     "source_object_id": "conv-49/D8:14",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 395,
+      "sha256": "f1b26ac3745ea675c227250fb803d58fc502e21b434dbc87d2e00e7cad680be8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_2cb0pzS6AOq4ZsHnRymeG",
+     "source_object_id": "conv-49/D8:17",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 79,
+      "sha256": "e7879f2e3bcf4586f487addd02d3f829cbbb4e82fd15a16472d625098e00f32d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_ECerfQu-wuV3JVKviU9V_",
+     "source_object_id": "conv-49/D8:18",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 313,
+      "sha256": "1f46e398f9165dbba9da75aa4d4f8dcf57073eee301b280ddb243784a818a1f8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_-x6xryRFDD-TwZNgZqdpE",
+     "source_object_id": "conv-49/D8:16",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 281,
+      "sha256": "f1695102bf90d4bce6c5ca15f4037187e247667ce86e80c602969e724c8e3486",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_jACBhCmoRMtlanj4X0iui",
+     "source_object_id": "conv-49/D8:15",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 123,
+      "sha256": "c7328defb276c4d45cc70b0aaf1eb76d9bbd49925d21fb2e12139f9f53f1dd72",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_0udhZ-ou_5_gfI7Kf7qT4",
+     "source_object_id": "conv-49/D8:13",
+     "occurred_at": "2023-08-19T18:17:00Z",
+     "excerpt": {
+      "chars": 153,
+      "sha256": "3e42fd665deb15997ace1c767e821978b6e5fe78cc91be63d84d46a5eb9b00b3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_i2k_oB4jHcirsFCMVoEqs",
+     "source_object_id": "conv-49/D2:11",
+     "occurred_at": "2023-05-24T19:11:00Z",
+     "excerpt": {
+      "chars": 387,
+      "sha256": "53d902633ddb86a1f77304f6ae190214ca050d95cd9b6d5b38bee42f72a3d262",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_fv0Ambl5pvHGSnNroovbO",
+     "source_object_id": "conv-49/D13:2",
+     "occurred_at": "2023-10-14T16:07:00Z",
+     "excerpt": {
+      "chars": 310,
+      "sha256": "a603cac47e1f244305d1e52f342692099ca65a3dbcd77d5de577c649cbbc9126",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa51",
+   "conversation_id": "conv-49",
+   "category": "open_domain",
+   "source_category": "category_3",
+   "gold": {
+    "chars": 170,
+    "sha256": "b481310be6ce35777fd4b4b16e979e7bde9f9aa93fd7f52bc507e024b6ceb5a1",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "In his pursuit of a healthier lifestyle, Sam encounters several challenges and implements various strategies to overcome them:\n\n### Challenges Faced\n- **Weight and Medical Concerns:** Sam faces significant health risks related to his weight, prompted by doctor visits noting his weight as a serious concern, an ER visit for severe stomach pain, and past experiences with friends mocking his weight.\n- **Dietary Temptations & Emotional Eating:** He struggles with cravings for sugary treats, drinks, and unhealthy snacks, which are often triggered by stress, boredom, or seeking comfort.\n- **Physical Limitations and Discomfort:** Sam experiences physical discomfort that limits his movement and causes uncertainty about whether his body can handle demanding activities like skiing.\n- **Motivation and Impatience:** He finds it difficult to get started and maintain motivation, and can become impatient when wanting fast results from his health routines.\n\n### How Sam Addresses Them\n- **Healthier Nutrition & Cooking:** Sam takes a cooking class to learn how to prepare nutritious meals (such as grilled salmon with vegetables), works on dietary modifications, and attends a Weight Watchers meeting.\n- **Outdoor Exercise & Physical Activities:** He engages in physical outdoor hobbies to build fitness, including hiking, hitting the trails, and kayaking.\n- **Mindset and Pacing:** He adopts the mindset of taking things \"one step at a time\" to build sustainable habits rather than rushing progress.\n- **Accountability and Guidance:** Sam utilizes goals, seeks an exercise partner to stay motivated, and engages a coach for support.\n- **Stress Management:** He uses creative hobbies like painting to manage stress and find peace without turning to comfort eating.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_2dSN86EJD-P3CMjjk3x8k",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "hike with dad",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_2z-_vx5pUzVfzOBpfqyZX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "hiked a good distance",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_9x4yWqYmdZOJ_ssNmeDWL",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "tough",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_orxy4jBsCHWA4898aOAbl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "looking for a hobby to stay motivated",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_FnHC0iLPhwiZvtmoFQZdt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "friends were mocking my weight",
+     "valid_from": "2023-07-21T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_sTxSeCMSU9NZxvAKK8qra",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "frustrating issue at the supermarket",
+     "valid_from": "2023-06-06T15:55:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_IUtMOvZGpnUYz_A_DZGya",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "dealing with health issues",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_Csbtmg8KFyFsXVzOZRmuM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "ordering some similar ones",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_E9YD0WROeY2RT9rIOrYgS",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "quote",
+     "valid_from": "2023-08-13T16:09:00Z"
+    },
+    {
+     "claim_id": "clm_dWaf4nEhqKRpBKNYm2NZZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "moving forward to healthier habits",
+     "valid_from": "2023-08-13T16:09:00Z"
+    },
+    {
+     "claim_id": "clm_nRYXz7Jx8xbvPlhd1t2jR",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "taking a cooking class to learn how to make healthier meals",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_SfPLHnCOTmtXj-oci9ir1",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "Had a tough week",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_EaY5PbExNmw6S8w-9rv9r",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "made a grilled dish of salmon and vegetables",
+     "valid_from": "2023-08-14T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_1jNciHx2GbsfpcRsK-cAu",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "somewhat concerned",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_VNo9e0PZ2oIHDj77SAPKs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "taking things one step at a time",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_MKYYLzzl5cX1PlwqwNznL",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "living healthier",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_0SGILkkngjDStlzdjUjaf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "more energy and less sluggishness",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_pj80FVQA4M-EQNwntlZQk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "unsure if body can handle skiing",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_JxTdIIhMkFGh3Lc7o_mP6",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "started a new diet and exercise routine",
+     "valid_from": "2023-08-21T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Cf1P6JPYJuf1MV95Fy6Wl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "would love to go hiking more",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_L6z7wuIhkdlMJiDi_UJ9n",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "sugary drinks and snacks",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_bI5hIhcnblMsFOQ9Y07bB",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "motivate others to make better choices",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_Rq1Ch15zTFI1sGDqaOBrp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "on a diet",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_6ly7HXG4wIAxe8xJBJ0hm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "painting session",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_C4J3ONZ5nrTiAh9uPjmkf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "paint with Evan",
+     "valid_from": "2023-09-23T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_7ApuQGm0ncyr8rb9WO0HC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "eating healthier",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_b4GlXUjwPvjyylwW8YgZB",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "new phone",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_2Ct5sKG6ObBUqkSbnC3QW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "weight's a serious health risk",
+     "valid_from": "2023-10-08T15:09:00Z"
+    },
+    {
+     "claim_id": "clm_LhaH3p06ns8j-c1uXGHhK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "went for a check-up",
+     "valid_from": "2023-10-02T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ewhDb4Ud738BwHQYQCZ1k",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "unhealthy snacks",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_RoH6XqxxW7rdly9tnsC7m",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "trying to stay motivated",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_DfWmfw9qkzhdNAa8uDk7n",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "trying something different outdoors",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_35ZwXFW-UxjT7nJvZ9_-p",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "kayaking on the lake",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_85SVrBQM9OC_CyQ3T-mzx",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "giving me a hard time",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_F6YrX3gOPw2dnH0Vb7Qm2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "ended up in the ER with a severe stomachache",
+     "valid_from": "2023-10-14T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_XVWg821x4JlX-TYbTPi3-",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "adopting a more nutritious diet and getting regular exercise",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_P_ekq8DbnwqgHAAYuGGEi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "try having goals and someone to exercise with",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_CehTfxj0pnoLzhyisLYH7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "get fit",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_-eX96iZM_UO1bNXawZ8em",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "hit the trails",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_CwFxbbz7AygtRjX6geOSM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "new health routine",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_kS-XwTwZQfFxnyEgtpdQO",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "sometimes gets impatient with themselves when wanting results fast",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_O8b3uyJr2Na6RSepvFZJf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "to feel that same sense of freedom",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_aFw4dSp2bIjnTVi8ACRmb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "chosen as a coach",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_tcjR2qNpnR8esDKlj8VCl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "better health",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_L2o7BtMEuvjG1CX2e8J_7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had some personal challenges",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_HV-tYvQFQxyRh8rx--iWN",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "dealing with some discomfort and it's been limiting my movement",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_z7FkUMofAm1w1qvVGYRTl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "trying to make changes diet-wise",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_10ir5F8B3YGzww8vqjvOC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "a book with a picture of a man on it",
+     "valid_from": "2023-11-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cCKLJqX4jjz3rkM5n3ZUM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "the movie version of the book in the photo",
+     "valid_from": "2023-11-21T19:30:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.14339622641509434,
+   "latency_ms": 402567,
+   "input_tokens": 38524,
+   "output_tokens": 1758,
+   "usd": 0.0005323000000000002,
+   "retrieval": {
+    "question_id": "conv-49:qa51",
+    "category": "open_domain",
+    "gold_units": 4,
+    "hit_5": false,
+    "hit_10": false,
+    "recall_5": false,
+    "recall_10": false,
+    "pool": 100,
+    "gold_in_pool": 4,
+    "gold_in_top_10": 0
+   },
+   "observations": [
+    {
+     "observation_id": "obs_ajO2uvhJxWrqpDutUllG2",
+     "source_object_id": "conv-49/D7:2",
+     "occurred_at": "2023-08-15T16:20:00Z",
+     "excerpt": {
+      "chars": 407,
+      "sha256": "5792a1a6db88d66a504895107c401b7e93b895fe903e994056771b2b426f120b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_viOm6BO-H7J7JTNJ7eNU7",
+     "source_object_id": "conv-49/D7:12",
+     "occurred_at": "2023-08-15T16:20:00Z",
+     "excerpt": {
+      "chars": 166,
+      "sha256": "2c9c6c9b4a4ea8dc2ede5a9518bfbfd87caa20c3a7709fd0196cd756fff421d3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_TNLF326YRikBs1c0x94Bo",
+     "source_object_id": "conv-49/D14:3",
+     "occurred_at": "2023-10-17T13:50:00Z",
+     "excerpt": {
+      "chars": 340,
+      "sha256": "832c5f8e08d7a32b88d6f1befe42a295b888d64f3c86be4d896e40f8b2cce5a6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4OZ9rp1pxiO3Zxsc6ko4X",
+     "source_object_id": "conv-49/D10:6",
+     "occurred_at": "2023-09-11T09:28:00Z",
+     "excerpt": {
+      "chars": 160,
+      "sha256": "3cbf71712fb0c33ecdc9f66e23c60bf56405655ac2519eb30ee7150bbcd9a78d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_i2k_oB4jHcirsFCMVoEqs",
+     "source_object_id": "conv-49/D2:11",
+     "occurred_at": "2023-05-24T19:11:00Z",
+     "excerpt": {
+      "chars": 387,
+      "sha256": "53d902633ddb86a1f77304f6ae190214ca050d95cd9b6d5b38bee42f72a3d262",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_l-CeaBwRPVqgKGEqs5cR7",
+     "source_object_id": "conv-49/D2:7",
+     "occurred_at": "2023-05-24T19:11:00Z",
+     "excerpt": {
+      "chars": 322,
+      "sha256": "0c56346ba5af36df199f421bf4c22a6c1f512f72f56f0c6874d4a96df836a2ac",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YWAiFlrfm2tYZxVQQ9dNP",
+     "source_object_id": "conv-49/D5:4",
+     "occurred_at": "2023-08-07T19:52:00Z",
+     "excerpt": {
+      "chars": 128,
+      "sha256": "26015d954b6316c3c86923b3c06ae11c39fd9a58e411dba11553484131cd739c",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Ay_bhejltxCGr9R4vk007",
+     "source_object_id": "conv-49/D17:4",
+     "occurred_at": "2023-11-21T19:30:00Z",
+     "excerpt": {
+      "chars": 210,
+      "sha256": "120742006880b789126724952a3051727a882ca29a27e07b18c8554f198d2507",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3wv9XTytUBqBqgvUAYNrZ",
+     "source_object_id": "conv-49/D17:3",
+     "occurred_at": "2023-11-21T19:30:00Z",
+     "excerpt": {
+      "chars": 406,
+      "sha256": "3c71472acbac7be7afd23d13040a71af24cd98bafa468fd70227fc82b88190bc",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_glihc52F4dFFznpXeWIC0",
+     "source_object_id": "conv-49/D24:11",
+     "occurred_at": "2024-01-10T00:17:00Z",
+     "excerpt": {
+      "chars": 217,
+      "sha256": "2ca231461fdd616e54ac2671a8ce2cc5e13f250d57789a57df899525518760b2",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa58",
+   "conversation_id": "conv-49",
+   "category": "temporal",
+   "source_category": "category_2",
+   "gold": {
+    "chars": 12,
+    "sha256": "f20428d6693dea64b7bd4a780b7605f49be6e335ec7b7a181ec77ee636b01a80",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Evan started lifting weights in October 2022 (one year prior to October 8, 2023).",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_0jeqBJmAZ2Xj-fCpJONpb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went to Rockies",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_cy6Gd0P--8kEhmrjE1wDC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started painting",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_mazcQJ56goeI8-ttyIcqO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "got into it",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_uiLgHiCguvFoX1XkBq6MQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves the feeling of being healthy and strong",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_wf34_nGZ-nBnzIXONIaPI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "sudden heart palpitation incident",
+     "valid_from": "2023-05-30T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4IHyiVWYwOHLNvna60nXp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a gym membership",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_CnMAsmMYZRKoSHYjggcmK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "new mystery novel",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_9LoDBFNJctwDl-OdWih8G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "The Great Gatsby",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_6LnJD1RxZYulTdJgHgIKh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "met an awesome Canadian woman",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IUtMOvZGpnUYz_A_DZGya",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "dealing with health issues",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_1Rh8IimFHbB0H06KZwjwM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "smart watch",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_akHr_y7Fb2bZJibpeKzsw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has family",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_usQPec6vtibx6rd_2Rp-q",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "stay healthy",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_qRrZcCfxR5KkkieNnw4oA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation in Canada",
+     "valid_from": "2023-08-13T16:09:00Z"
+    },
+    {
+     "claim_id": "clm_PEsS1nIKKDGA037U0svEI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "add more vegetables to my meals",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_9_thnRDc30rcR2Gg77JKP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started taking painting classes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_1YvcoJjiT7F1ko8bmPshX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "joined the classes to find like-minded people and show them what I can do",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_LvOM6c5kCYUEUGlt7TZb1",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went skiing",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_vZFfO5wFtD_d7n1ytrcm_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "go skiing again next year",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_YqhvrBaVrgR4KYVTdozGm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "skiing, snowboarding, and ice skating",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_988T9DZHPQgB71rUeu2sp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "enjoys winter activities",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_7zpSMhtR1iAu59jwEmaJI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Twisted my knee",
+     "valid_from": "2023-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8KbSN8g15Cn5s2rx1YY9L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a usual fitness routine",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_ZPSzg8LmJEDFdL7ah5bNl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "knee issue requiring physical therapy",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_KnkK7tmu0FjxpHLHL7QHO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went up to the Rocky Mountains",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_8YLbimSUMx5eZ1r-Zi3Of",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting of a sunset over a body of water",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_PS4kzuh3njqKZos18hNIQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "making healthier choices",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_csGZVFh_5cV_9FcHWpD3h",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting or going for a drive",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_AcaxiPc1hGsqpmtBuRsGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_bpnW9DfeQkNYnEkAtZsSt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "active outdoors",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_gwZ4LMt6UsC7k7AophqwF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "undergoing physical therapy",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_xSV0y-oWQpSG7UEiz_5VT",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "cannot do intense workouts",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_xxI8RIYZ-sU-8QiAesiTH",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "easy exercises",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4_1k6pXF9gNZOCxGry_Jj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Helped a lost tourist find their way, and we ended up taking an unexpected tour around the city",
+     "valid_from": "2023-09-22T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4-y4AKS0dfE_NYrSOxbvP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip that inspired a cactus painting",
+     "valid_from": "2023-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qGKA7FBydgWhiV6uderFU",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started lifting weights",
+     "valid_from": "2022-10-08T15:09:00Z"
+    },
+    {
+     "claim_id": "clm_bwCKMly_D3VkoUcGFJO7w",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "visited the gym",
+     "valid_from": "2023-10-16T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_QpaRfGlj0wwHp6LN9Zdkg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "gaining strength",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_bl6MLqyEbs7Xo4fCmPqY2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "morning walk",
+     "valid_from": "2023-10-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_zlb4JnSH6l4JIhzm3-avt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started walking regularly",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_Zxm-QNbWKnaCk2zv1Ahpg",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Changed my diet",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_PpdiwIkzaKILc5LYGuXU0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "focusing more on my well-being rather than fixating on quick results",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_BOSOyzaq2n__KF6GZiZLe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Letting go of unrealistic expectations was liberating, both physically and mentally.",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_L2o7BtMEuvjG1CX2e8J_7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had some personal challenges",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_3QBIkZr9Pfgy3arKSZWx-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "received a 1968 Kustom K-200A vintage guitar as a gift from a close friend",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_SNg-5JS-wqAGcejCzvZpy",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "part of company downsizing",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_pdaIrl0SKUKcsm-AwCJW0",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a picture at favorite spot by the beach",
+     "valid_from": "2023-11-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bqIy6Jee8cmlTE0J4eauC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "doing well",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_DI_Gz3G_jO54pHMsyx-CV",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "taught me the value of life",
+     "valid_from": "2023-11-21T19:30:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.25,
+   "latency_ms": 171861,
+   "input_tokens": 17099,
+   "output_tokens": 908,
+   "usd": 0.00021100000000000003,
+   "retrieval": {
+    "question_id": "conv-49:qa58",
+    "category": "temporal",
+    "gold_units": 1,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_HerUaCl0zJx-aMXl7R7dS",
+     "source_object_id": "conv-49/D12:2",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 366,
+      "sha256": "8f56c92b43cd837d35646bb51e141a4acebb533592c8e684d892cb3c8214aa42",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_NaT7nsrBHDHoxQFkgcxat",
+     "source_object_id": "conv-49/D12:3",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 117,
+      "sha256": "33bdde40f11404ea53b9af4508c354de72e241ff0236eaf27146c3743e8ac944",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_N-DsaXoN7AUBGXxawDLr7",
+     "source_object_id": "conv-49/D12:4",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 405,
+      "sha256": "999a7b39dca83619c913d1519e7eed69fb65136a8ff96923b3901cd94e3f7c04",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_-64_3us203yZl8wT5Naiy",
+     "source_object_id": "conv-49/D4:5",
+     "occurred_at": "2023-07-27T10:52:00Z",
+     "excerpt": {
+      "chars": 119,
+      "sha256": "9089143c549f6c97d245379ab8eefed6e923cee636e4f439f902f0a7b4bf2366",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_iYa22FsWuW20olw9wTLfx",
+     "source_object_id": "conv-49/D11:5",
+     "occurred_at": "2023-10-06T20:57:00Z",
+     "excerpt": {
+      "chars": 139,
+      "sha256": "7cfdc6843fc0af85854e230d34b571ebbfccc26cd6d53429294a9c7a96031f10",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs__DQpAeathYtA2XEVH_jfa",
+     "source_object_id": "conv-49/D4:4",
+     "occurred_at": "2023-07-27T10:52:00Z",
+     "excerpt": {
+      "chars": 372,
+      "sha256": "36db565bd4af037d21ff45fe4ebf375d31ec2291edf523166a3f8cc2e0ba57fd",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_nv8VIfyIfUB_z-r-h9sAq",
+     "source_object_id": "conv-49/D3:13",
+     "occurred_at": "2023-06-06T15:55:00Z",
+     "excerpt": {
+      "chars": 247,
+      "sha256": "e398b3731c3b611f4dd47b0ace4abfa4b0c9587016a4457cd942cc58e225a0a8",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3TTJCSFobTiPCIjNEj0VQ",
+     "source_object_id": "conv-49/D2:9",
+     "occurred_at": "2023-05-24T19:11:00Z",
+     "excerpt": {
+      "chars": 301,
+      "sha256": "40b5e03505e61e970f3bc9ad7ecc6756012cf2ab387655d5d09ddb418143bc52",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oGiuuQlQnEBF4UTsGPn4T",
+     "source_object_id": "conv-49/D3:15",
+     "occurred_at": "2023-06-06T15:55:00Z",
+     "excerpt": {
+      "chars": 163,
+      "sha256": "33d7acf79cc96812b103eae381a1f319a899b94387fb05f07d56af52807a2c65",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Jpjg9I_N8VH0YX7pOlIbI",
+     "source_object_id": "conv-49/D4:14",
+     "occurred_at": "2023-07-27T10:52:00Z",
+     "excerpt": {
+      "chars": 130,
+      "sha256": "5d7c83174023c0df3f5a797285f04be8801155d14db569efc5d2e042abb2d564",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa140",
+   "conversation_id": "conv-49",
+   "category": "single_session",
+   "source_category": "category_4",
+   "gold": {
+    "chars": 26,
+    "sha256": "34394894f3f854180d6f3f501b7a2996e4cfe5cb66837c638aa774f9374a372d",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Evan painted it with a sense of joy and freedom, noting that it gave him a massive rush of joy. He shared that the piece reflected a playful and liberated mood, embracing the creative process without restraint.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_Fkot0stegiGrFbYVfrB6I",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "trip with my family",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_0jeqBJmAZ2Xj-fCpJONpb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went to Rockies",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_cy6Gd0P--8kEhmrjE1wDC",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started painting",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_v5fsCmB-QadoXW0Pf_Toe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a photo of a glacier",
+     "valid_from": "2023-05-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_uiLgHiCguvFoX1XkBq6MQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves the feeling of being healthy and strong",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_JtmoxkMSzomNQi2kJHEMo",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "extra careful with health",
+     "valid_from": "2023-06-06T15:55:00Z"
+    },
+    {
+     "claim_id": "clm_4IHyiVWYwOHLNvna60nXp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a gym membership",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_9LoDBFNJctwDl-OdWih8G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "The Great Gatsby",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_6LnJD1RxZYulTdJgHgIKh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "met an awesome Canadian woman",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_nWlF5usrwQR4jdPr3sCvT",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "trip to Canada",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IUtMOvZGpnUYz_A_DZGya",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "dealing with health issues",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_1Rh8IimFHbB0H06KZwjwM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "smart watch",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_akHr_y7Fb2bZJibpeKzsw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has family",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_qRrZcCfxR5KkkieNnw4oA",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation in Canada",
+     "valid_from": "2023-08-13T16:09:00Z"
+    },
+    {
+     "claim_id": "clm_9_thnRDc30rcR2Gg77JKP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started taking painting classes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_1YvcoJjiT7F1ko8bmPshX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "joined the classes to find like-minded people and show them what I can do",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_lZ4DlVeHTUfrM8ipC4gFZ",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "a friend of mine gave me this painting",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_jrhhgTCjWmYZcNuWdKk1m",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road tripping in my trusty car",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_pO87et-9l-ncc9P80iTCF",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "drove somewhere fun",
+     "valid_from": "2023-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_LvOM6c5kCYUEUGlt7TZb1",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went skiing",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_988T9DZHPQgB71rUeu2sp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "enjoys winter activities",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_7zpSMhtR1iAu59jwEmaJI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Twisted my knee",
+     "valid_from": "2023-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8KbSN8g15Cn5s2rx1YY9L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a usual fitness routine",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_KnkK7tmu0FjxpHLHL7QHO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went up to the Rocky Mountains",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_8YLbimSUMx5eZ1r-Zi3Of",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting of a sunset over a body of water",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_csGZVFh_5cV_9FcHWpD3h",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting or going for a drive",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_AcaxiPc1hGsqpmtBuRsGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_C4J3ONZ5nrTiAh9uPjmkf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "paint with Evan",
+     "valid_from": "2023-09-23T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bpnW9DfeQkNYnEkAtZsSt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "active outdoors",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_YJimcUkoQhzcuVNnRvGlj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "messed up my knee playing b-ball with the kids",
+     "valid_from": "2023-09-29T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qn55AcfC7gRaqUdiHvPYD",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_xsC0Vc_ODMXhQeIgOQ321",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painted a cactus in the desert",
+     "valid_from": "2023-09-29T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_4_1k6pXF9gNZOCxGry_Jj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Helped a lost tourist find their way, and we ended up taking an unexpected tour around the city",
+     "valid_from": "2023-09-22T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4-y4AKS0dfE_NYrSOxbvP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip that inspired a cactus painting",
+     "valid_from": "2023-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_j1FUdXZFfjoTqUrepy6SK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation that inspired a sunset painting",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_N9jIXwtPjtpIC8c8XkipM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_xhrOUr_047J8BlqHbSq5v",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "finished a painting of a sunset",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_vzrjpyRp8rIvYzCrvhc6n",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "go on a hike with Evan",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_bwCKMly_D3VkoUcGFJO7w",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "visited the gym",
+     "valid_from": "2023-10-16T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_bl6MLqyEbs7Xo4fCmPqY2",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "morning walk",
+     "valid_from": "2023-10-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_BOSOyzaq2n__KF6GZiZLe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Letting go of unrealistic expectations was liberating, both physically and mentally.",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_3QBIkZr9Pfgy3arKSZWx-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "received a 1968 Kustom K-200A vintage guitar as a gift from a close friend",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_RCC1hP9DkxMnPgFZTqNFq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "often goes to a peaceful place close to home to relax and unwind",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_jd50RQf3Gf7e0xym6-etw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "by the beach",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_JDBXRzVRurU3mma1RDxd0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "watching the waves and the sunset colors",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_pdaIrl0SKUKcsm-AwCJW0",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a picture at favorite spot by the beach",
+     "valid_from": "2023-11-03T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_-NAaIRMWdTLknjdjoD-sM",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had a health scare and had to go to the hospital",
+     "valid_from": "2023-11-14T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_cCKLJqX4jjz3rkM5n3ZUM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "the movie version of the book in the photo",
+     "valid_from": "2023-11-21T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_bqIy6Jee8cmlTE0J4eauC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "doing well",
+     "valid_from": "2023-11-21T19:30:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.2702702702702703,
+   "latency_ms": 472009,
+   "input_tokens": 17056,
+   "output_tokens": 487,
+   "usd": 0.00027570000000000003,
+   "retrieval": {
+    "question_id": "conv-49:qa140",
+    "category": "single_session",
+    "gold_units": 1,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_0l3ufyFOshtPP0hNVyAFs",
+     "source_object_id": "conv-49/D21:16",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 198,
+      "sha256": "7926f9af3016439be1d273751983d4c01fd5e9dfa7171d6741e386d4257cf854",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_-QRz5UAds1PFc4d_kKf0W",
+     "source_object_id": "conv-49/D21:14",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 263,
+      "sha256": "50ea51f58c783806f7741738ed7808723ae20b1037be93235c3c807b3bb68ffa",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_gilwzd8kpgx3nXdZ0TB14",
+     "source_object_id": "conv-49/D21:15",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 90,
+      "sha256": "091f13139afbbe4c70ccc3abd39bfcdbc0835b92e648696b8e77639b3c46d19b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8ZRb3sVdsET5A7fNZROjA",
+     "source_object_id": "conv-49/D10:9",
+     "occurred_at": "2023-09-11T09:28:00Z",
+     "excerpt": {
+      "chars": 197,
+      "sha256": "34f30a80a13a3a94a69cfa29f55904baacd30a2b765e218e6e072a6605bf3241",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3PyuTRquKDofhqFdagrw8",
+     "source_object_id": "conv-49/D1:14",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 185,
+      "sha256": "b0a8a4fae43e6e4ee49c9e07fd90c27085e38d1b52680b5886437ec3db5266b6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_GlLN62zDNe1dKJy5SL3jW",
+     "source_object_id": "conv-49/D20:16",
+     "occurred_at": "2023-12-17T18:48:00Z",
+     "excerpt": {
+      "chars": 93,
+      "sha256": "45f7ed5bb233853211132be02fc925b20fe07151148df69d35fdcc25ffcd6ec3",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_NoMh7c5IcKb-jDY8PDKPi",
+     "source_object_id": "conv-49/D1:17",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 114,
+      "sha256": "b57b1f8472b448cfc914674270fcd99fa65ce1145c87442fad2b0678035c456a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Y9hiMZ0fS71OTivbTnpU3",
+     "source_object_id": "conv-49/D20:13",
+     "occurred_at": "2023-12-17T18:48:00Z",
+     "excerpt": {
+      "chars": 292,
+      "sha256": "8795459b99b6dd7cd7a33df4413844e98e5c2051b1fb145ca955b7858f5eefbc",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_YjUNHcKTsBuxf2gjoawvD",
+     "source_object_id": "conv-49/D11:6",
+     "occurred_at": "2023-10-06T20:57:00Z",
+     "excerpt": {
+      "chars": 393,
+      "sha256": "4d597e2c99e74cbb373872a3da3ce1ec775ca529d0712a70b87eba67b0f2f222",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_jLteV5PGg3vxNquymQHSp",
+     "source_object_id": "conv-49/D11:12",
+     "occurred_at": "2023-10-06T20:57:00Z",
+     "excerpt": {
+      "chars": 209,
+      "sha256": "fd0da9f9bf16e234c0e22a28bd333a938e3c2aae186459afb2ab419488d08104",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "conv-49:qa141",
+   "conversation_id": "conv-49",
+   "category": "single_session",
+   "source_category": "category_4",
+   "gold": {
+    "chars": 22,
+    "sha256": "68fa88d248cdd0869059ae5bc84d6eb1755b0913cb0fc02614999a48f48ae307",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "Evan suggested that Sam should keep trying new things.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_0jeqBJmAZ2Xj-fCpJONpb",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went to Rockies",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_2dSN86EJD-P3CMjjk3x8k",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "hike with dad",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_2z-_vx5pUzVfzOBpfqyZX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "hiked a good distance",
+     "valid_from": "2023-05-18T13:47:00Z"
+    },
+    {
+     "claim_id": "clm_9x4yWqYmdZOJ_ssNmeDWL",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "tough",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_QWeNmhNcWZHiwXVDaKZ4I",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "stayed in a cozy cabin surrounded by mountains and forests",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_uiLgHiCguvFoX1XkBq6MQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves the feeling of being healthy and strong",
+     "valid_from": "2023-05-24T19:11:00Z"
+    },
+    {
+     "claim_id": "clm_OifGJRw8UG7-zx7SObxQB",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "loves ginger snaps",
+     "valid_from": "2023-06-06T15:55:00Z"
+    },
+    {
+     "claim_id": "clm_4IHyiVWYwOHLNvna60nXp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a gym membership",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_aaWmjJLKcSwEZVv3bgwnH",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "struggled with my health",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_CnMAsmMYZRKoSHYjggcmK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "new mystery novel",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_9LoDBFNJctwDl-OdWih8G",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "The Great Gatsby",
+     "valid_from": "2023-07-27T10:52:00Z"
+    },
+    {
+     "claim_id": "clm_6LnJD1RxZYulTdJgHgIKh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "met an awesome Canadian woman",
+     "valid_from": "2023-07-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_IUtMOvZGpnUYz_A_DZGya",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "dealing with health issues",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_1Rh8IimFHbB0H06KZwjwM",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "smart watch",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_usQPec6vtibx6rd_2Rp-q",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "stay healthy",
+     "valid_from": "2023-08-07T19:52:00Z"
+    },
+    {
+     "claim_id": "clm_1jNciHx2GbsfpcRsK-cAu",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "somewhat concerned",
+     "valid_from": "2023-08-15T16:20:00Z"
+    },
+    {
+     "claim_id": "clm_0SGILkkngjDStlzdjUjaf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "more energy and less sluggishness",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_T6r7xqwdz3ItSRxdN59qg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "down to try new recipes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_9_thnRDc30rcR2Gg77JKP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "started taking painting classes",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_1YvcoJjiT7F1ko8bmPshX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "joined the classes to find like-minded people and show them what I can do",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_vZFfO5wFtD_d7n1ytrcm_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "go skiing again next year",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_988T9DZHPQgB71rUeu2sp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "enjoys winter activities",
+     "valid_from": "2023-08-19T18:17:00Z"
+    },
+    {
+     "claim_id": "clm_7zpSMhtR1iAu59jwEmaJI",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Twisted my knee",
+     "valid_from": "2023-08-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_8KbSN8g15Cn5s2rx1YY9L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "has a usual fitness routine",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_V876ldT-afVchODHxGNpp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "staying active is mega-important",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_XNH4UUnpEi6GP1YBg8s3d",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "took a road trip",
+     "valid_from": "2023-07-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_KnkK7tmu0FjxpHLHL7QHO",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "went up to the Rocky Mountains",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_Cf1P6JPYJuf1MV95Fy6Wl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "would love to go hiking more",
+     "valid_from": "2023-08-27T10:18:00Z"
+    },
+    {
+     "claim_id": "clm_8YLbimSUMx5eZ1r-Zi3Of",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting of a sunset over a body of water",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_PS4kzuh3njqKZos18hNIQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "making healthier choices",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_csGZVFh_5cV_9FcHWpD3h",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting or going for a drive",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_NHlYjZOT2SZKXi9lfv8L4",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "give painting a go or find another calming hobby",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_AcaxiPc1hGsqpmtBuRsGk",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "painting",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_6ly7HXG4wIAxe8xJBJ0hm",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "painting session",
+     "valid_from": "2023-09-11T09:28:00Z"
+    },
+    {
+     "claim_id": "clm_C4J3ONZ5nrTiAh9uPjmkf",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "paint with Evan",
+     "valid_from": "2023-09-23T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_7ApuQGm0ncyr8rb9WO0HC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "eating healthier",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4_1k6pXF9gNZOCxGry_Jj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Helped a lost tourist find their way, and we ended up taking an unexpected tour around the city",
+     "valid_from": "2023-09-22T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_4-y4AKS0dfE_NYrSOxbvP",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "road trip that inspired a cactus painting",
+     "valid_from": "2023-09-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_j1FUdXZFfjoTqUrepy6SK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "vacation that inspired a sunset painting",
+     "valid_from": "2023-10-06T20:57:00Z"
+    },
+    {
+     "claim_id": "clm_2Ct5sKG6ObBUqkSbnC3QW",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "weight's a serious health risk",
+     "valid_from": "2023-10-08T15:09:00Z"
+    },
+    {
+     "claim_id": "clm_35ZwXFW-UxjT7nJvZ9_-p",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "kayaking on the lake",
+     "valid_from": "2023-10-14T16:07:00Z"
+    },
+    {
+     "claim_id": "clm_85SVrBQM9OC_CyQ3T-mzx",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "giving me a hard time",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_vzrjpyRp8rIvYzCrvhc6n",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "go on a hike with Evan",
+     "valid_from": "2023-10-17T13:50:00Z"
+    },
+    {
+     "claim_id": "clm_Zxm-QNbWKnaCk2zv1Ahpg",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Changed my diet",
+     "valid_from": "2021-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_PpdiwIkzaKILc5LYGuXU0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "focusing more on my well-being rather than fixating on quick results",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_O8b3uyJr2Na6RSepvFZJf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:sam",
+     "object": "to feel that same sense of freedom",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_BOSOyzaq2n__KF6GZiZLe",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "Letting go of unrealistic expectations was liberating, both physically and mentally.",
+     "valid_from": "2023-10-25T14:56:00Z"
+    },
+    {
+     "claim_id": "clm_L2o7BtMEuvjG1CX2e8J_7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "had some personal challenges",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_3QBIkZr9Pfgy3arKSZWx-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "received a 1968 Kustom K-200A vintage guitar as a gift from a close friend",
+     "valid_from": "2023-11-09T21:13:00Z"
+    },
+    {
+     "claim_id": "clm_RCC1hP9DkxMnPgFZTqNFq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:evan",
+     "object": "often goes to a peaceful place close to home to relax and unwind",
+     "valid_from": "2023-11-09T21:13:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.6153846153846153,
+   "latency_ms": 162744,
+   "input_tokens": 17065,
+   "output_tokens": 338,
+   "usd": 0.00018080000000000006,
+   "retrieval": {
+    "question_id": "conv-49:qa141",
+    "category": "single_session",
+    "gold_units": 1,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_wLTJItS5TG6yMgR-9ogVJ",
+     "source_object_id": "conv-49/D21:10",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 498,
+      "sha256": "729b3695a0f34c964c3b7aea0fd59e6fbe9f05c7da44d0269ed571ae8d1db07a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_c9vMVW9MbUSFyQOSWIBrR",
+     "source_object_id": "conv-49/D1:18",
+     "occurred_at": "2023-05-18T13:47:00Z",
+     "excerpt": {
+      "chars": 109,
+      "sha256": "e8da6b62f2ddafe1cce595811f0e98ed3ba2f814b7829c9be2b0ab95e6554d77",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oEy9PStNuFstT5Lgv-C4u",
+     "source_object_id": "conv-49/D21:5",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 190,
+      "sha256": "c414654edeb9b67e901c5126d9aa81ab59b8465f8ad7248efb74048114a06388",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_HSiAPID5Ua00lCbC5TsPw",
+     "source_object_id": "conv-49/D21:7",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 160,
+      "sha256": "14e6e838f1f73c3a0dcbd57e416d8514ea976aa27a3ec509a1538282f829cc9b",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_JKNVsyATAKpTJN11YXAnj",
+     "source_object_id": "conv-49/D21:8",
+     "occurred_at": "2023-12-26T16:25:00Z",
+     "excerpt": {
+      "chars": 298,
+      "sha256": "f88365bbf658ead8b6b83ef820b1e7ce5dad2c9e0b09615e2569753c3701f730",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_yDtw_QDJCMFdtsbS-jOcz",
+     "source_object_id": "conv-49/D6:7",
+     "occurred_at": "2023-08-13T16:09:00Z",
+     "excerpt": {
+      "chars": 179,
+      "sha256": "46b16408c4f561853ade80bdcb40696ae145af26fe2879800144ad8b24870980",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8O0NtF5GX8SpFRVRzLsqO",
+     "source_object_id": "conv-49/D12:9",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 105,
+      "sha256": "1f2c3864b55c70ac3658855a292b492f264fd98d082af10cdd0f41d887cf179e",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_KgL0uUPIQ9N7Q552g20uc",
+     "source_object_id": "conv-49/D12:6",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 116,
+      "sha256": "b4496ebffbc909dffb9faf5652d8d350b55f89efb4dd9ae27ba8fd8cae87d9b2",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_nA4LgarW4VHFbN766ngWN",
+     "source_object_id": "conv-49/D12:8",
+     "occurred_at": "2023-10-08T15:09:00Z",
+     "excerpt": {
+      "chars": 211,
+      "sha256": "8aae8c8e10c4bd95e862da55d6893bf4761feb6a293536466dff0c37e0f26d2d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_bq8cwmg-X5qalG-LTWlOr",
+     "source_object_id": "conv-49/D19:13",
+     "occurred_at": "2023-12-09T13:45:00Z",
+     "excerpt": {
+      "chars": 119,
+      "sha256": "7aa5cec0bfbd1988e51fd8b48d3ff775f19ccfae91f380e2d7d81a593272a6a8",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  }
+ ]
+}

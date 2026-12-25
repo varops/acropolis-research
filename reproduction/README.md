@@ -112,6 +112,22 @@ Section 5's Tables 3 and 4 re-score the September BEAM 100K evidence under the a
 cd beam-published-protocol && python3 verify.py ../reports/beam/100k-published-protocol-2026-10
 ```
 
+## The answer seat, revisited (v1.2)
+
+Section 2's v1.2 rows come from a live campaign on 22 to 26 November 2026 with the harness at tag `whitepaper-2026-11` (commit `fa4d35c`). That is the September harness plus per-model sampling defaults (`VARYS_SAMPLING_DEFAULT_MODELS`) and a log line per failed compose. Both bench machines ran the same binary; the second machine's reports record its checkout, `6be26f0`, because the commit is read from the working tree. Inkling 2 Mini (`thinkingmachines/Inkling-2-Mini`, revision `ed40e7d`) is served beside Gemma on one H200. Scripts, serving flags and how to re-run them are in `answer-seat-2026-11/README.md`; records are in `reports/answer-seat-2026-11/`. Check every v1.2 number from the records, with no model calls:
+
+```bash
+cd answer-seat-2026-11 && python3 verify.py ../reports/answer-seat-2026-11 && python3 latency.py ../reports/answer-seat-2026-11/latency
+```
+
+## One model in the answer seat (v1.3)
+
+Section 2's v1.3 rows come from one full run on 25 December 2026 (Pythia `0b13e44`, Parthenon `a8f0afc`, Varys `b4d33f1`). Records are in `reports/one-answer-model-2026-12/`. Check every number in Tables 9 to 11, with no model calls:
+
+```bash
+python3 -I one-answer-model-2026-12/verify.py
+```
+
 ## Wall-clock and cost, for planning
 
 Frontier: LongMemEval ingest about $3 and 6 to 7 hours over six lanes; a full ask pass

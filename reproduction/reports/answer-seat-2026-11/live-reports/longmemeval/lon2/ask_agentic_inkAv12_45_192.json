@@ -1,0 +1,1804 @@
+{
+ "schema_version": 2,
+ "benchmark": "longmemeval",
+ "mode": "parthenon",
+ "answering": "full",
+ "compose_contract": "assembly_v2",
+ "generated_at": "2026-11-25T14:30:42.000000Z",
+ "provenance_warnings": [
+  "the harness checkout had uncommitted changes: recorded SHA 6be26f0a1d340f9a1a52764f515437dfb11b643e does not describe the code that ran",
+  "the parthenon checkout's working-tree state could not be determined (recorded SHA unknown), so this run's code is not pinned",
+  "the claim-type registry hash was not recorded (--registry-hash): the family definitions the claims were judged against are not pinned",
+  "the retrieval pipeline fell back on some questions: 1 rewrite failure(s)                  (only the original query searched) and 0 rerank failure(s) (the pool was                  truncated in fusion order, not ranked) — these questions were answered by a                  different pipeline than the one this run is named for"
+ ],
+ "reproducibility": {
+  "dataset_sha256": {
+   "longmemeval_s.json": "08d8dad4be43ee2049a22ff5674eb86725d0ce5ff434cde2627e5e8e7e117894"
+  },
+  "sampling": "every conversation in the verified file",
+  "shard": "shard 45 of 192",
+  "registry_hash": "unrecorded",
+  "parthenon_version": "0.20260804.0",
+  "harness_repo": {
+   "git_sha": "6be26f0a1d340f9a1a52764f515437dfb11b643e",
+   "dirty": true
+  },
+  "parthenon_repo": {
+   "git_sha": "unknown",
+   "dirty": null
+  },
+  "extractor_model": "gemma-4-31b-it",
+  "answer_model": "inkling-2-mini",
+  "judge_model": "google/gemini-3.7-flash"
+ },
+ "ingest": {
+  "benchmark": "longmemeval",
+  "mode": "parthenon",
+  "dataset_sha256": "08d8dad4be43ee2049a22ff5674eb86725d0ce5ff434cde2627e5e8e7e117894",
+  "dataset_file": "longmemeval_s.json",
+  "extractor_backend": "model",
+  "extractor_model": "gemma-4-31b-it",
+  "conversations": [
+   {
+    "conversation_id": "a06e4cfe",
+    "brain_id": "brn_b_a06e4cfe_cf5c996c",
+    "identity_id": "ini_b_a06e4cfe_cf5c996c",
+    "sessions": 57,
+    "empty_sessions": 4,
+    "messages": 534,
+    "bundles": 143,
+    "bundle_claims": 261,
+    "accepted": 534,
+    "duplicate": 0,
+    "quarantined": 0,
+    "rejected": 0,
+    "cost": {
+     "llm_calls": 270,
+     "input_tokens": 123698,
+     "output_tokens": 622656,
+     "usd_total": 0.0,
+     "accepted_claims": 261,
+     "usd_per_accepted_claim": 0.0
+    },
+    "resumed_submissions": 0,
+    "resumed_claims": 0,
+    "claims_in_brain": 261
+   },
+   {
+    "conversation_id": "a346bb18",
+    "brain_id": "brn_b_a346bb18_3e540d6a",
+    "identity_id": "ini_b_a346bb18_3e540d6a",
+    "sessions": 51,
+    "empty_sessions": 2,
+    "messages": 478,
+    "bundles": 163,
+    "bundle_claims": 355,
+    "accepted": 478,
+    "duplicate": 0,
+    "quarantined": 0,
+    "rejected": 0,
+    "cost": {
+     "llm_calls": 244,
+     "input_tokens": 110563,
+     "output_tokens": 705471,
+     "usd_total": 0.0,
+     "accepted_claims": 355,
+     "usd_per_accepted_claim": 0.0
+    },
+    "resumed_submissions": 0,
+    "resumed_claims": 0,
+    "claims_in_brain": 355
+   },
+   {
+    "conversation_id": "eace081b",
+    "brain_id": "brn_b_eace081b_ddb1d1ca",
+    "identity_id": "ini_b_eace081b_ddb1d1ca",
+    "sessions": 48,
+    "empty_sessions": 1,
+    "messages": 489,
+    "bundles": 139,
+    "bundle_claims": 276,
+    "accepted": 489,
+    "duplicate": 0,
+    "quarantined": 0,
+    "rejected": 0,
+    "cost": {
+     "llm_calls": 247,
+     "input_tokens": 111001,
+     "output_tokens": 599660,
+     "usd_total": 0.0,
+     "accepted_claims": 276,
+     "usd_per_accepted_claim": 0.0
+    },
+    "resumed_submissions": 0,
+    "resumed_claims": 0,
+    "claims_in_brain": 276
+   }
+  ],
+  "usd_total": 0.0,
+  "llm_calls": 761,
+  "accepted_claims": 892,
+  "resumed_claims": 0,
+  "resumed_claims_unknown": false,
+  "claims_in_brains": 892,
+  "usd_per_conversation": 0.0,
+  "usd_per_accepted_claim": 0.0
+ },
+ "scores": {
+  "per_category": {
+   "abstention": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "knowledge_update": {
+    "questions": 1,
+    "scored": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "mean_f1": 0.125
+   },
+   "multi_session": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "open_domain": {
+    "questions": 0,
+    "scored": 0,
+    "correct": 0,
+    "mean_f1": 0.0
+   },
+   "single_session": {
+    "questions": 1,
+    "scored": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "mean_f1": 0.5714285714285715
+   },
+   "temporal": {
+    "questions": 1,
+    "scored": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "mean_f1": 0.2105263157894737
+   }
+  },
+  "overall_accuracy": 1.0
+ },
+ "answer_cost": {
+  "input_tokens": 90262,
+  "output_tokens": 2012,
+  "llm_calls": 22,
+  "usd_total": 0.0008727,
+  "usd_per_question": 0.0002909
+ },
+ "answer_latency": {
+  "p50_ms": 538926,
+  "p90_ms": 1234750,
+  "p99_ms": 1234750
+ },
+ "pipeline_failures": {
+  "rewrite": 1,
+  "rerank": 0,
+  "compose": 0
+ },
+ "questions": [
+  {
+   "question_id": "b320f3f8",
+   "conversation_id": "b320f3f8",
+   "category": "single_session",
+   "source_category": "single-session-user",
+   "gold": {
+    "chars": 19,
+    "sha256": "f106404ae74e1265233651a53d5951337beb1cf32a4a7e16c73c2bdea8969819",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "A rare blue Snaggletooth action figure.",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_zGtQE42Jx0chF15xJrCiQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Hamilton and Dear Evan Hansen",
+     "valid_from": "2023-05-21T06:37:00Z"
+    },
+    {
+     "claim_id": "clm_G2XRClab188D560f28kWA",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "scenic drives and hiking",
+     "valid_from": "2023-05-21T20:53:00Z"
+    },
+    {
+     "claim_id": "clm_66S687Hlj__d1Lm2nqPOR",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "returned from Japan",
+     "valid_from": "2023-03-20T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_yHwQ9IFEozCrtKa7xbtKn",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "adding interactive elements like flaps and pockets",
+     "valid_from": "2023-05-22T02:44:00Z"
+    },
+    {
+     "claim_id": "clm_ZTul6D1k5UpYRckKxMbcF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "memorabilia like ticket stubs and brochures from Japan",
+     "valid_from": "2023-05-22T02:44:00Z"
+    },
+    {
+     "claim_id": "clm_mdqI_CewUe6FHLMZ7wENp",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Japanese-inspired designs",
+     "valid_from": "2023-05-22T02:44:00Z"
+    },
+    {
+     "claim_id": "clm_V15G_QvozAcj7GoMw8B7W",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Todoist",
+     "valid_from": "2023-05-22T02:46:00Z"
+    },
+    {
+     "claim_id": "clm_hemdC2cEpwJFc6jexzDyY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "new mountain bike",
+     "valid_from": "2023-05-23T18:32:00Z"
+    },
+    {
+     "claim_id": "clm_aFxxsOpW2zoUvYoRETME2",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "bike with a dropper post",
+     "valid_from": "2023-05-23T18:32:00Z"
+    },
+    {
+     "claim_id": "clm_uiR1YcqAlgLIZihgn9hdx",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "find a bike shop that offers guided tours and rentals",
+     "valid_from": "2023-05-23T18:32:00Z"
+    },
+    {
+     "claim_id": "clm_eOOpyTLIEp6cFNYsvezeA",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Anatolian Leopard Project",
+     "valid_from": "2023-05-24T19:30:00Z"
+    },
+    {
+     "claim_id": "clm_HGQdi5bqPzq4LLs1K788k",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "saved $20 at SaveMore",
+     "valid_from": "2023-04-01T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_uwpyJx2HriRR9s61MAZAu",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "redeemed 500 points for a $5 discount on grocery bill",
+     "valid_from": "2023-05-26T14:32:00Z"
+    },
+    {
+     "claim_id": "clm_vO08gNcyKGSYkrd6CPwXz",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "signing up for the loyalty program at my local bookstore",
+     "valid_from": "2023-05-26T14:32:00Z"
+    },
+    {
+     "claim_id": "clm_yBmlXkVAWbTFXcf55EyQp",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "redeemed 500 points from SaveMore for a $5 discount on my last grocery bill",
+     "valid_from": "2023-05-26T14:32:00Z"
+    },
+    {
+     "claim_id": "clm_xBWEXC3_0OvwkwussYCK0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Diaspora and Leviathan Wakes",
+     "valid_from": "2023-05-26T15:18:00Z"
+    },
+    {
+     "claim_id": "clm_sAf-GHGKpMW8fMoH29qxr",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "stopped by the grocery store",
+     "valid_from": "2023-05-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_fJtUNDr7l-DjkNpuCytkn",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "open to any type",
+     "valid_from": "2023-05-26T15:36:00Z"
+    },
+    {
+     "claim_id": "clm_r9IIH5_vv4Xog5UQwF4f8",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "chicken breast, onions, and bell peppers",
+     "valid_from": "2023-05-26T15:36:00Z"
+    },
+    {
+     "claim_id": "clm_XKZRkloiRFdI3mEtZCnbK",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "picked up chicken breast, onions, and bell peppers at the grocery store",
+     "valid_from": "2023-05-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_VREXuIl1QvNYYxr10y-1C",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "plates, bowls, and cups",
+     "valid_from": "2023-05-28T08:17:00Z"
+    },
+    {
+     "claim_id": "clm_df2Rml1RgS1_5IwivMCDA",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "mixture of water and white vinegar in a spray bottle",
+     "valid_from": "2023-05-28T08:17:00Z"
+    },
+    {
+     "claim_id": "clm_xGM9oCCRlHdiZRv8QbEm7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "plate dividers and a tiered storage system",
+     "valid_from": "2023-05-28T08:17:00Z"
+    },
+    {
+     "claim_id": "clm_5uybiMdtWR1o-jJMp5R1A",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "organize my bag and declutter my belongings",
+     "valid_from": "2023-05-28T21:28:00Z"
+    },
+    {
+     "claim_id": "clm_KQwH6wqJO6o7GLFA1oIiI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "slim RFID-blocking wallet",
+     "valid_from": "2023-05-28T21:28:00Z"
+    },
+    {
+     "claim_id": "clm_eysayrtvMNftVuZGOAl64",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Pond's \"Man It Feels Like Space Again\" album",
+     "valid_from": "2023-05-28T08:53:00Z"
+    },
+    {
+     "claim_id": "clm_C9dHe0pS2Ch5RRuB3OAar",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "water bottle and towel",
+     "valid_from": "2023-05-28T21:28:00Z"
+    },
+    {
+     "claim_id": "clm_6ScJHp-ZlEPDgKBVNwZT3",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "digital, maybe as a note on my phone",
+     "valid_from": "2023-05-28T21:28:00Z"
+    },
+    {
+     "claim_id": "clm_rt-hzvOEkkusqHybfbFwU",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "set reminders for myself to restock certain items",
+     "valid_from": "2023-05-28T21:28:00Z"
+    },
+    {
+     "claim_id": "clm_KDjbgae0DIa9xmFmTxQ7K",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "a lot of receipts and papers",
+     "valid_from": "2023-05-28T21:28:00Z"
+    },
+    {
+     "claim_id": "clm_IWByTVwFvzxWb4szrzfRX",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "15",
+     "valid_from": "2023-05-29T04:49:00Z"
+    },
+    {
+     "claim_id": "clm_4aR9BHaRdBQDanxqqKBlq",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"Wild\" by Cheryl Strayed",
+     "valid_from": "2023-05-29T04:49:00Z"
+    },
+    {
+     "claim_id": "clm_RJ9iOwGFIUZEzNyrsJNeb",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Specialized Allez",
+     "valid_from": "2023-05-29T11:32:00Z"
+    },
+    {
+     "claim_id": "clm_e-Kb7YJlSBkbt9d8Zdd10",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "$50 to $100 per tire",
+     "valid_from": "2023-05-29T11:32:00Z"
+    },
+    {
+     "claim_id": "clm_ibfY32qOC7ZaE09n2aP3g",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "tubeless tires",
+     "valid_from": "2023-05-29T11:32:00Z"
+    },
+    {
+     "claim_id": "clm_LOGiUBOX11lJwWuzHxMDe",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Giro",
+     "valid_from": "2023-05-29T11:32:00Z"
+    },
+    {
+     "claim_id": "clm_4zJBAEzkXP8jzdoOBP6a8",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "rare blue Snaggletooth action figure",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_EXYYG-5jhG6vpDQC-NdmY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "vintage watches",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_i62QaBfdormbnzw2bOWip",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "1960s Omega Seamaster",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_kK2DQTUZCC3wXsaX0pgnC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "glass-fronted wooden case",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_bvkPptYuSqXPhdU8H3Yyt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "first edition novels by my favorite authors",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_DjKz8UUzR5ExgJgQ5Wbmi",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "starting a collectible book collection",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_CKvRkpy3d3C8gBZ5NCCfB",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "first edition of The Catcher in the Rye by J.D. Salinger",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_undcRHGf7jfLfAouyETfz",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Pikachu Illustrator card",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_6p0pNXI3FF7l5mXBlUm8-",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "coins from over 20 countries, including some rare ones from ancient civilizations like Greece and Rome",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_PnlpFZ84cQ6Rqv0QSECMY",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "spent an entire weekend categorizing and storing collectible coins in specialized albums and folders",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_wKPrmkmUeaUaWc7ogvdpG",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "apartment",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_fnN32sXaWNqu6lbPRB7PI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Nike Air Jordan \"Black Toe\" sneakers",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_GbeXyuR-yHVTbskPucppa",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "collecting sneakers",
+     "valid_from": "2023-05-29T13:48:00Z"
+    },
+    {
+     "claim_id": "clm_RcH6M-cnt8VGIdrBg8nbG",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "checking online marketplaces and sneaker forums daily",
+     "valid_from": "2023-05-29T13:48:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.5714285714285715,
+   "latency_ms": 375234,
+   "input_tokens": 22819,
+   "output_tokens": 204,
+   "usd": 0.0001905,
+   "retrieval": {
+    "question_id": "b320f3f8",
+    "category": "single_session",
+    "gold_units": 1,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 1,
+    "gold_in_top_10": 1
+   },
+   "observations": [
+    {
+     "observation_id": "obs_EskrGH3Lq0ILaSp4l4e5n",
+     "source_object_id": "b320f3f8/answer_5cc9b056:0",
+     "occurred_at": "2023-05-29T13:48:00Z",
+     "excerpt": {
+      "chars": 369,
+      "sha256": "c0d3ad6d70e1b5c47c4af81a0da25de10e0f608e11e55ae78c2150eace1280c2",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_R4NmKLxC7ORfyZAWXgFQI",
+     "source_object_id": "b320f3f8/answer_5cc9b056:1",
+     "occurred_at": "2023-05-29T13:48:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "e1c6c2c13a8e56666e5143dd0e4c1bc91342e8c8dde55c6b77666564f8ed44c5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_zibmLRRSguPDXUbQZeNG6",
+     "source_object_id": "b320f3f8/answer_5cc9b056:3",
+     "occurred_at": "2023-05-29T13:48:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "a62063122778d0125b0f227543d09ad2683d1863e1c69a0b65d95e9e13baf4b5",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_k0QVWrngIkGGKHq_bzBFi",
+     "source_object_id": "b320f3f8/answer_5cc9b056:8",
+     "occurred_at": "2023-05-29T13:48:00Z",
+     "excerpt": {
+      "chars": 498,
+      "sha256": "23fa26bc75fd34e9813cba9cf69d0355669fb7c5b634a234f500cfcf18985022",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_vBUqgQ6AKgifBfezIdMuc",
+     "source_object_id": "b320f3f8/answer_5cc9b056:7",
+     "occurred_at": "2023-05-29T13:48:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "82763fa4c335854d1ca079f9b78fdaa935817a6ac10db45087fe792e69aa257d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_mL5oHOdkEgUCjvFkJTGQG",
+     "source_object_id": "b320f3f8/aae4411b_2:1",
+     "occurred_at": "2023-05-30T05:10:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6e597e2210fb6346e8a82a15ecf598563216def049860c901c7b9cc6e02a5fc1",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs__mJ1jDziYVGg66JQjy3Iy",
+     "source_object_id": "b320f3f8/5e4bb245_2:11",
+     "occurred_at": "2023-05-26T14:32:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "ae605a9d9370ee53831fb7e62126582fa7d53b1624e3b9add433ab73d9c22d00",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_iKa1MWdwCmPj58GieI0GO",
+     "source_object_id": "b320f3f8/answer_5cc9b056:11",
+     "occurred_at": "2023-05-29T13:48:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "517ca4b1e39b4dd3408fe8637419b58f8bd575dd375fef2b8f6f59545df42ec4",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_u0OwpS0QzbpYo6yS1izfD",
+     "source_object_id": "b320f3f8/5e4bb245_2:8",
+     "occurred_at": "2023-05-26T14:32:00Z",
+     "excerpt": {
+      "chars": 462,
+      "sha256": "a51ce516cfc15aa268ce7b165755f52a6a86c17b388d73e483a98e63ced42aa2",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_rKvCu5bTDNUetjE9Vem7k",
+     "source_object_id": "b320f3f8/5e4bb245_2:9",
+     "occurred_at": "2023-05-26T14:32:00Z",
+     "excerpt": {
+      "chars": 1192,
+      "sha256": "8d1c8f8ba9f2b07b488f55435c16350fac1695c92d2a6d6f58fe15f5aa1d82f3",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "gpt4_fa19884c",
+   "conversation_id": "gpt4_fa19884c",
+   "category": "temporal",
+   "source_category": "temporal-reasoning",
+   "gold": {
+    "chars": 59,
+    "sha256": "12de4cf63764163f981fb1e8ddd4fa9186f6347c9cc13325bffa69da6698617e",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "6 days (2023-03-25 to 2023-03-31)",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_yllSbY29KAmNnS-t8zk6J",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "started building model cars again",
+     "valid_from": "2022-11-24T03:53:00Z"
+    },
+    {
+     "claim_id": "clm_xFtWtJ7R4_jdzynvYxe58",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "got rid of old college desk",
+     "valid_from": "2023-02-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_EbaTviOv01rwyQac8-fKu",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "got rid of my old college desk",
+     "valid_from": "2023-02-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_7XYKqWcspxZtk71QF85HX",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "leaving the house a bit earlier each day",
+     "valid_from": "2023-03-13T07:43:00Z"
+    },
+    {
+     "claim_id": "clm_Md6VAxP8a028zENtj3Owg",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "created a website to remember late father",
+     "valid_from": "2023-03-15T05:45:00Z"
+    },
+    {
+     "claim_id": "clm_Elv4vLDe27t4Gb0QPFKkZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "morning workouts between 6:30-8:30 am",
+     "valid_from": "2023-03-16T00:01:00Z"
+    },
+    {
+     "claim_id": "clm_Ftmzo9hK4Nt55jamVG2wt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "45-60 minutes",
+     "valid_from": "2023-03-16T00:01:00Z"
+    },
+    {
+     "claim_id": "clm_IeCxvo6DKHU6XSZQ9chLU",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "completed a 5K in 27 minutes and 12 seconds",
+     "valid_from": "2023-03-16T00:01:00Z"
+    },
+    {
+     "claim_id": "clm_m-omS7KKfiJMVFqcVvTzY",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "4-5 days a week",
+     "valid_from": "2023-03-16T00:01:00Z"
+    },
+    {
+     "claim_id": "clm_2Xq4948bM9obwxmEO4xpI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "27 minutes and 12 seconds",
+     "valid_from": "2023-03-16T00:01:00Z"
+    },
+    {
+     "claim_id": "clm_FOlDP4MCHBF0l1FOAm54L",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "longer bike ride, maybe 30-40 miles",
+     "valid_from": "2023-03-16T00:01:00Z"
+    },
+    {
+     "claim_id": "clm__H_z0YYljPGWFO2J4xX2-",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "first day of 3 moths support",
+     "valid_from": "2023-03-18T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_sNqVzmewJTrid9eX7c2zw",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "developed many apis",
+     "valid_from": "2023-03-18T22:29:00Z"
+    },
+    {
+     "claim_id": "clm_WHCU4M7AxFb1XfMR42r3t",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "hitting the snooze button a lot lately",
+     "valid_from": "2023-03-18T11:14:00Z"
+    },
+    {
+     "claim_id": "clm_69-vWRnXzqvRutoX9Jnv8",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "20-minute",
+     "valid_from": "2023-03-18T11:14:00Z"
+    },
+    {
+     "claim_id": "clm_yuMV8s-0e-2SbQeJsCeIR",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "started playing guitar",
+     "valid_from": "2023-03-04T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_oAABHHC9i3SEZk05OR4ee",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "improve my fingerpicking technique",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_2ydHJ17rsnWqAf3N1NkDR",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "ukulele and saxophone",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_IDrozleDeGurf5PclooiV",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "attended a music workshop",
+     "valid_from": "2023-03-11T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_SzaYXBRsU0HhFgDRTpPG-",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "ukulele",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_G1zlOlvia19WYi-s0zY6D",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "old keyboard",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_Tla5bYs1sQ_ehJlKbSNAs",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "started playing along to my favorite songs on my old keyboard today",
+     "valid_from": "2023-03-25T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_aCrDNmRoWiuGdHsHaFty_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Max Richter and Olafur Arnalds",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm__LtGNlxgXxc5-QXLcjzGC",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Coldplay and The Beatles",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_Pp-M3sOHg05ptJC-jrp_d",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "plays piano",
+     "valid_from": "2023-03-25T05:54:00Z"
+    },
+    {
+     "claim_id": "clm_YgmcqBZQ-T5T5jPFwW7H2",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Office (US)",
+     "valid_from": "2023-03-25T04:55:00Z"
+    },
+    {
+     "claim_id": "clm_0H0OUCxhAFYUHZaWNCqQh",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Nightingale\" by Kristin Hannah",
+     "valid_from": "2023-03-25T13:28:00Z"
+    },
+    {
+     "claim_id": "clm_JGUMPZHm8AKsQyghBBT5a",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "listens to audiobooks during commute",
+     "valid_from": "2023-03-25T13:28:00Z"
+    },
+    {
+     "claim_id": "clm_K9h6Kq4ufKAQQLvBENktv",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "1,524 pages",
+     "valid_from": "2022-12-25T13:28:00Z"
+    },
+    {
+     "claim_id": "clm_UdY2aVFdT2ae6wRltURUl",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "at least 2,000 pages per month",
+     "valid_from": "2023-03-25T13:28:00Z"
+    },
+    {
+     "claim_id": "clm_tD9u_eeTbJYHqtmidku9q",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "road trip to Yosemite National Park",
+     "valid_from": "2023-02-12T02:03:00Z"
+    },
+    {
+     "claim_id": "clm_p7y55E0RTTQSaJKJ0LfdT",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "going to a campsite that's about a 4-hour drive from LA, similar to Yosemite",
+     "valid_from": "2023-03-26T02:03:00Z"
+    },
+    {
+     "claim_id": "clm_OZJycjEKGB5n891iw-haj",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "bringing some protein-rich food like beans and nuts to keep me energized throughout the day",
+     "valid_from": "2023-03-26T02:03:00Z"
+    },
+    {
+     "claim_id": "clm_-VHeh9y-fPkfpZDqwMsnj",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "road trip to Yosemite",
+     "valid_from": "2023-02-12T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_ctThXIQFbh8QPh7yphrBp",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "appearance at the next artisan market at the old warehouse district",
+     "valid_from": "2023-03-28T15:07:00Z"
+    },
+    {
+     "claim_id": "clm_QOBz-xLUpCdcMeR9GyqTO",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "African music",
+     "valid_from": "2023-03-28T20:59:00Z"
+    },
+    {
+     "claim_id": "clm_Lr-sRfbtpVhSWo0ELu0kv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "watching the Masters golf tournament every morning",
+     "valid_from": "2023-03-29T05:17:00Z"
+    },
+    {
+     "claim_id": "clm_lV0zWLIH6_JVqpjNKtZTe",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Tiger Woods",
+     "valid_from": "2023-03-29T05:17:00Z"
+    },
+    {
+     "claim_id": "clm_Yr-qJKFAmLy7c0nRCE70A",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "watched Tiger Woods play",
+     "valid_from": "2023-03-29T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_MdoAXUhsFnNoHDVsvCLsS",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Tiger Woods",
+     "valid_from": "2023-03-29T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_Q-7UVhmPV4FklwGfB0EHQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "watching golf on and off",
+     "valid_from": "2023-03-29T05:17:00Z"
+    },
+    {
+     "claim_id": "clm_qtXRmxfPUuqhEgZlnPtfu",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "the Masters",
+     "valid_from": "2023-03-29T05:17:00Z"
+    },
+    {
+     "claim_id": "clm_CZg1f16j3YEnN9Bb1VTqt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "about 2 years",
+     "valid_from": "2023-03-31T15:40:00Z"
+    },
+    {
+     "claim_id": "clm_W_EJRheBbD2fdgwkA4qLg",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "attend at least one networking event a month",
+     "valid_from": "2023-03-31T15:40:00Z"
+    },
+    {
+     "claim_id": "clm_og-Uojy8zF-Ye62UpcEiQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "attending the breakout session on \"Building Trust in AI: Ethics, Transparency, and Accountability\" with Dr. Rumman Chowdhury",
+     "valid_from": "2023-03-31T15:40:00Z"
+    },
+    {
+     "claim_id": "clm_9Rjs2jt67RTgHEyfCWIEL",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "tried a ukulele at a music workshop",
+     "valid_from": "2023-03-31T12:35:00Z"
+    },
+    {
+     "claim_id": "clm_GFNj30Amet3xvxevhZpsN",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "ukulele",
+     "valid_from": "2023-03-31T12:35:00Z"
+    },
+    {
+     "claim_id": "clm_7mrK79wEBZIqdjwp1oeX3",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "discovered a bluegrass band that features a banjo player",
+     "valid_from": "2023-03-31T12:35:00Z"
+    },
+    {
+     "claim_id": "clm_GNSZWsgx6vJKjKotOJLdt",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "started enjoying a bluegrass band's music",
+     "valid_from": "2023-03-31T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_RAYOYpwJz5oJqJpawu8rs",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "exploring bluegrass music",
+     "valid_from": "2023-03-31T12:35:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.2105263157894737,
+   "latency_ms": 1234750,
+   "input_tokens": 45371,
+   "output_tokens": 683,
+   "usd": 0.00020279999999999997,
+   "retrieval": {
+    "question_id": "gpt4_fa19884c",
+    "category": "temporal",
+    "gold_units": 2,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 2
+   },
+   "observations": [
+    {
+     "observation_id": "obs_bxmHWeZH2ZkowAJC9CT9Q",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_2:1",
+     "occurred_at": "2023-03-31T12:35:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "96f46b25a863c7f71cdde3303df868435ff83e602235e64284af31aa96711077",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_bSMqUKdPqEWafHIHNrqHm",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_1:9",
+     "occurred_at": "2023-03-25T05:54:00Z",
+     "excerpt": {
+      "chars": 940,
+      "sha256": "9150d70b72ab56d110d1e51364f7a2ff66a741153fdd25f74010ac55b7aadb8d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_AADnRekOsgXky9NZvat3O",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_2:0",
+     "occurred_at": "2023-03-31T12:35:00Z",
+     "excerpt": {
+      "chars": 256,
+      "sha256": "fd6d598a06ed9f0f9b78630938fe95de49c306501c0d11263caa871061e8d7ff",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_x0MTMnyW6ijpHutNjdwcG",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_1:10",
+     "occurred_at": "2023-03-25T05:54:00Z",
+     "excerpt": {
+      "chars": 1078,
+      "sha256": "2fa849109add21fa1aad51d5f013f9e3a198c4e1bd62c1d23388f6789d371ef6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_liJiOYZiMvPBVl6QkXVox",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_1:11",
+     "occurred_at": "2023-03-25T05:54:00Z",
+     "excerpt": {
+      "chars": 1627,
+      "sha256": "5f69049867ec7e1441b133b97ce48db21655fad6f86981057343975e9c2550e2",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MURSOujew-hxj3VJBZjQF",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_1:8",
+     "occurred_at": "2023-03-25T05:54:00Z",
+     "excerpt": {
+      "chars": 339,
+      "sha256": "79ce6f1ecd9108eaece443c91b4b1f8c077e535c4925a8ee5b16459bf45975f6",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_SQJpdf1Fmj8cBnMwlzuyS",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_2:5",
+     "occurred_at": "2023-03-31T12:35:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b0f2420160beb49053aa772756b5b4b5d0c6aae37a52e5ca1060cf2d970d7fb7",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4UfW3OYaNT1YhvpnDmVVk",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_2:3",
+     "occurred_at": "2023-03-31T12:35:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "abecda5ae0717654bb6422d980d0a8bf95f14a5df11a17df598234b19bc7db26",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oWZxH9loUE7uBZZTlL_DP",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_2:7",
+     "occurred_at": "2023-03-31T12:35:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "41df12799d69090e9b367820577aa3c3e265c55bf07aba21a7044497cc2d5c6a",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_oNCb_RnCoawIrO7qRX9yM",
+     "source_object_id": "gpt4_fa19884c/answer_ff201786_1:5",
+     "occurred_at": "2023-03-25T05:54:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "74a0bfe7f8dbcd6e53417ca493c8b4962e7d23a6b98a44ae6970b52069eb99f4",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  },
+  {
+   "question_id": "dad224aa",
+   "conversation_id": "dad224aa",
+   "category": "knowledge_update",
+   "source_category": "knowledge-update",
+   "gold": {
+    "chars": 7,
+    "sha256": "37ab3b4b518085921e398ce02a5f94782a089797b2b1a567755548cb8cc35378",
+    "withheld": "dataset text; see README"
+   },
+   "hypothesis": "It varies: on the previous Saturday you woke up at 7:30 am, and on the Saturday before that at 9:30 am (with 7:30 am also noted on 2023-05-13). Your stated weekend goal is 8:00 am Saturday mornings (weekdays 7:15 am).",
+   "answer_type": "direct",
+   "claims": [
+    {
+     "claim_id": "clm_BMjl4nzQQsOoRWFzXwXpJ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "guided float trip on the Arkansas River, targeting brown trout",
+     "valid_from": "2023-05-17T00:50:00Z"
+    },
+    {
+     "claim_id": "clm_sWZfxo4bO_-8RYfURAtce",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "first time",
+     "valid_from": "2023-05-17T00:50:00Z"
+    },
+    {
+     "claim_id": "clm_0WDPiu-B2OrjiIPuTcpl0",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "consistent morning routine on weekends",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_wbtwXiWhUupA3e6U0vCDF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "sleeping in a bit later on weekends",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_DScpXpBI21zNbUddKsld9",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "read more before bed each night",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_cchOELahYVNNyxX_HVl-j",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "starting small and scaling up",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_qiXZt91nLo3-8w78GFdoF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "8:30 am",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_cACQCD3YnK6-bM2N1T043",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "the framework provided in \"The Lean Startup\"",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_rp-iMKH-0iKA6yQ7iLAQJ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "\"The Lean Startup\" by Eric Ries",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_8aJXb0VlhCURgglfqy2d_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "read for 30 minutes each night before bed",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_kVP-null4lKkAs9CH7HBA",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "The Lean Startup",
+     "valid_from": "2023-05-23T14:12:00Z"
+    },
+    {
+     "claim_id": "clm_vjbzT4_v7VP6MYe4y3dnf",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "has not reached the seasons of The Crown featuring Olivia Colman",
+     "valid_from": "2023-05-23T11:57:00Z"
+    },
+    {
+     "claim_id": "clm_0u_f50j2zME-n-VovwE9Z",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "first time leading a team",
+     "valid_from": "2023-05-23T07:04:00Z"
+    },
+    {
+     "claim_id": "clm_bOcxg3gxtsnRX8uabvudU",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "decision trees, random forests, clustering, neural networks",
+     "valid_from": "2023-05-23T07:04:00Z"
+    },
+    {
+     "claim_id": "clm_AclUXVn-C45yOfakW7pgA",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "establish a consistent wake-up time",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_V38ukJk-L3XCqap4dqStp",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "woke up at 7:30 am",
+     "valid_from": "2023-05-20T07:30:00Z"
+    },
+    {
+     "claim_id": "clm_8dNKgMJF8j5O0jYAs65d2",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "drink a glass of water, do some light stretching, and read the news for 15-20 minutes every morning",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_6wtffrPLL5JVgoZ1RVAdX",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "7:30 am",
+     "valid_from": "2023-05-13T07:30:00Z"
+    },
+    {
+     "claim_id": "clm_9p5uRwdZI3Khflgy5xIBp",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "9:30 am",
+     "valid_from": "2023-05-20T09:30:00Z"
+    },
+    {
+     "claim_id": "clm_DU_0CsxFAVigvvn7krX-6",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "7:15 am",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_viWL-RIbdqzVtn4diEZDQ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "8:00 am",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_xSnsC9sj8rU0Cwf7phK-3",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "11:00 pm",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_zh8AUoffaTkzaukeyWNTR",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "7:15 am",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_1Do-koMczfOT0uTs223Xv",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "feels more rested and refreshed when waking up naturally",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_jmY1nuJWgLmdjKB-RAxaB",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "wakes up naturally on weekends",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_M4d2FZ2AC7JGVi8Z_ri9u",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "incorporate some relaxing activities into my bedtime routine",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_k2HmIc5j7EtvKcEM-4gQF",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "15 minutes earlier",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm__nOvABxMv-n9aQj0O0l3B",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "8:00 am",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_zYsju0_meb-0pui7uwKdH",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "7:15 am",
+     "valid_from": "2023-05-23T01:43:00Z"
+    },
+    {
+     "claim_id": "clm_2dJd6W6fGVSTEz7gL182y",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "fatigue",
+     "valid_from": "2023-05-23T02:07:00Z"
+    },
+    {
+     "claim_id": "clm_MixkiwCa76F-1nRzfQ0MT",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "fatigue and muscle weakness",
+     "valid_from": "2023-05-23T02:07:00Z"
+    },
+    {
+     "claim_id": "clm_q6d2HzcaAHJs7BULie66_",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "uses Drunk Elephant serum at night",
+     "valid_from": "2023-05-25T03:33:00Z"
+    },
+    {
+     "claim_id": "clm_6yjLBu53ltiU6UYXMEMoy",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "neutral colors like beige, gray, and white",
+     "valid_from": "2023-05-25T20:33:00Z"
+    },
+    {
+     "claim_id": "clm_P7RwC4WyfQN8_HHFgy9eK",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "neutral background and light-filled living",
+     "valid_from": "2023-05-25T20:33:00Z"
+    },
+    {
+     "claim_id": "clm_cQRNYvj6Nmun3WWWFs31j",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "launching soon post for Instagram, LinkedIn, and Facebook",
+     "valid_from": "2023-05-26T01:38:00Z"
+    },
+    {
+     "claim_id": "clm_c2xKwsbYfemUG83JHL95T",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "perceived as more traditionally \"feminine\"",
+     "valid_from": "2023-05-27T09:47:00Z"
+    },
+    {
+     "claim_id": "clm_4i9OUdsq6-5kI7IwRXt0Q",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "prioritizes work over sleep and health",
+     "valid_from": "2023-05-27T05:00:00Z"
+    },
+    {
+     "claim_id": "clm_4OeLC1oCD7GMI2KqbymRI",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "works long hours for career advancement",
+     "valid_from": "2023-05-27T05:00:00Z"
+    },
+    {
+     "claim_id": "clm_tnoic-_GossBNHUgHoHRP",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "drinks coffee to stay awake",
+     "valid_from": "2023-05-27T05:00:00Z"
+    },
+    {
+     "claim_id": "clm_ZuprqD2Yjw0k8sRyx0xxt",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "prioritizes work over sleep",
+     "valid_from": "2023-05-27T05:00:00Z"
+    },
+    {
+     "claim_id": "clm_kLFVEtlC4pHvkRE0KDmXx",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "Texas Crutch method",
+     "valid_from": "2023-05-27T22:37:00Z"
+    },
+    {
+     "claim_id": "clm_mxbIi8myNQ51MnYP39SG8",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "watched \"The Present\" at the Austin Film Festival",
+     "valid_from": "2023-05-27T07:18:00Z"
+    },
+    {
+     "claim_id": "clm_PaXXS7wxUBxPeK_qKtTxO",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "casual and motivational",
+     "valid_from": "2023-05-27T21:55:00Z"
+    },
+    {
+     "claim_id": "clm_24XSWzqIuS3cOMPOWM73f",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "plank challenge for a week",
+     "valid_from": "2023-05-27T21:55:00Z"
+    },
+    {
+     "claim_id": "clm_RiO8AoAnM2nNatAYW7g1F",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "got 15 likes on a tweet about the latest Apple event",
+     "valid_from": "2023-05-27T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_7zpUGHO8uKjwVh9-WNrb7",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "tweet about the Apple event that got 15 likes",
+     "valid_from": "2023-05-27T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_qF-7MA9PMeHn2coj21w0F",
+     "claim_type": "person.event",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "ran a Twitter poll about favorite coffee creamers that got 20 votes",
+     "valid_from": "2023-05-27T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_i5PzyHktDynslZzhlbAZ7",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "present a new social media strategy for 2023",
+     "valid_from": "2023-05-27T21:24:00Z"
+    },
+    {
+     "claim_id": "clm_6AiBvSn2O09c_opcSoW-u",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "go for a jog on Saturday morning",
+     "valid_from": "2023-05-27T00:00:00Z"
+    },
+    {
+     "claim_id": "clm_RUNlrhakJkAPpHCNA-UGZ",
+     "claim_type": "person.fact",
+     "status": "accepted",
+     "subject": "person:user",
+     "object": "7:30 am",
+     "valid_from": "2023-05-27T02:31:00Z"
+    }
+   ],
+   "abstained": false,
+   "scored": true,
+   "correct": true,
+   "f1": 0.125,
+   "latency_ms": 538926,
+   "input_tokens": 22072,
+   "output_tokens": 1125,
+   "usd": 0.00047940000000000005,
+   "retrieval": {
+    "question_id": "dad224aa",
+    "category": "knowledge_update",
+    "gold_units": 2,
+    "first_hit_rank": 1,
+    "hit_5": true,
+    "hit_10": true,
+    "recall_5": true,
+    "recall_10": true,
+    "pool": 100,
+    "gold_in_pool": 2,
+    "gold_in_top_10": 2
+   },
+   "observations": [
+    {
+     "observation_id": "obs__I-CW3a4-UpFRZuxWtE4j",
+     "source_object_id": "dad224aa/answer_4a97ae40_1:5",
+     "occurred_at": "2023-05-23T14:12:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "b07d19fddd190d77e0a83822ebda6523b53501f258b99ebd185dd2c9cc97ff4f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_3cXoV-pPxqTLuhKaZ4oyd",
+     "source_object_id": "dad224aa/answer_4a97ae40_2:2",
+     "occurred_at": "2023-05-27T02:31:00Z",
+     "excerpt": {
+      "chars": 312,
+      "sha256": "6bb636b00f6040e4128c41e9904ac5882a7e3d647bb94aba9800bd48a263c159",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_-7vRzF7O47hyrnVHEvp8K",
+     "source_object_id": "dad224aa/answer_4a97ae40_2:3",
+     "occurred_at": "2023-05-27T02:31:00Z",
+     "excerpt": {
+      "chars": 1156,
+      "sha256": "628095e049df030e95e47bf7f95ca4eeeaad3940f55482290189937fe80c5ce9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_rCAW1Eyrd7WH1d_2KmUhV",
+     "source_object_id": "dad224aa/answer_4a97ae40_1:2",
+     "occurred_at": "2023-05-23T14:12:00Z",
+     "excerpt": {
+      "chars": 521,
+      "sha256": "480ef5f69f55be3d549503702b2113e74c694e4e1499946ee0ab96c3f397a772",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_8-f0IGLk-vsnpRFkZs2TH",
+     "source_object_id": "dad224aa/answer_4a97ae40_1:4",
+     "occurred_at": "2023-05-23T14:12:00Z",
+     "excerpt": {
+      "chars": 353,
+      "sha256": "6bf7d34947d3781748f414f4930e7ab6b61b5733060220363f1cb2271d879c1d",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_Dx2Fi22FW0Bk1CBl1kGhX",
+     "source_object_id": "dad224aa/6de8645d_1:1",
+     "occurred_at": "2023-05-23T01:43:00Z",
+     "excerpt": {
+      "chars": 1377,
+      "sha256": "b11b0a3d38630ba811c48df50189612aea03bbd00b114a393ff7777c9195c93f",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_MWueGhgnCadBpEV71281a",
+     "source_object_id": "dad224aa/6de8645d_1:3",
+     "occurred_at": "2023-05-23T01:43:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "4d217b8b2cd2d0d04e360d1ca6bdfbb2f44c9ca6eaa20848be00063244ce02aa",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_4u9LZ_IrCJ99EGCYp_GAH",
+     "source_object_id": "dad224aa/6de8645d_1:0",
+     "occurred_at": "2023-05-23T01:43:00Z",
+     "excerpt": {
+      "chars": 441,
+      "sha256": "619e1d97d4c6924246afca48535f81d4496bf3bf88e2f4c182b6de8368224f39",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_tHJDPYTeP13l_MO0_O_Em",
+     "source_object_id": "dad224aa/6de8645d_1:2",
+     "occurred_at": "2023-05-23T01:43:00Z",
+     "excerpt": {
+      "chars": 481,
+      "sha256": "6c8a9d56ff79b3a622e63d677863aacbe5bfc3c1c973bf53c0e4b90ecf07efe9",
+      "withheld": "dataset text; see README"
+     }
+    },
+    {
+     "observation_id": "obs_LnmK63namgLeTZvn0cRCr",
+     "source_object_id": "dad224aa/6de8645d_1:7",
+     "occurred_at": "2023-05-23T01:43:00Z",
+     "excerpt": {
+      "chars": 2000,
+      "sha256": "6c7a356295366d30a7a0dea33977fcd4c6830da47bb4f9ace864b05d9113fd3b",
+      "withheld": "dataset text; see README"
+     }
+    }
+   ]
+  }
+ ]
+}
