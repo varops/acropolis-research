@@ -68,12 +68,28 @@ paper does not contain</a>
 <header class="cover"><p class="logo"><svg viewBox="0 0 87.4 45.1" xmlns="http://www.w3.org/2000/svg" style="width:88px; height: 45px;" role="img" aria-label="VarOps"><path d="m10.8 2.2c-1.1 1.7-1.5 5 0 9.2l8.5 22.9 7.6-20.5c2.3-6.2 1.2-9.7-.1-11.5 0-.1 8.3-.1 8.3-.1-2.4 2.8-3.5 5-5.1 9.4l-11.4 30.8h-2.2l-11.5-31.2c-1.8-4.9-3-6.8-4.9-8.9 0-.1 10.9-.1 10.9-.1z"></path><path d="m43.5.1 1.3 1.6c-1.8 1.6-3.5 3.9-5.1 7.1-2.2 4.3-3.3 8.9-3.3 13.8s1.3 10.1 3.8 14.7c1.5 2.7 3 4.8 4.6 6.2l-1.3 1.6c-7.3-6.4-10.9-13.9-10.9-22.4s3.6-16.1 10.9-22.5z"></path><path d="m41.8 22.2c0-11.6 8.9-20.8 18.3-20.8s18.4 9.2 18.4 20.8-9 20.6-18.4 20.6-18.3-9.1-18.3-20.6zm30.8 0c0-10.5-4.7-18.6-12.5-18.6s-12.5 8.1-12.5 18.6 4.7 18.5 12.5 18.5 12.5-8 12.5-18.5z"></path><path d="m76.5.1c7.3 6.4 10.9 13.9 10.9 22.5s-3.6 16.1-10.9 22.4l-1.3-1.6c1.8-1.6 3.5-3.9 5.1-7.1 2.2-4.3 3.3-8.9 3.3-13.8s-1.3-10.1-3.8-14.7c-1.5-2.7-3.1-4.8-4.6-6.2l1.3-1.6v.1z"></path></svg></p><p class="kicker">Acropolis,
 a governed model of the organization</p><h1>Own the Knowledge, Rent the
 Thinking.</h1><p class="sub">Separating
-institutional understanding from frontier intelligence</p><p class="meta">Ran Aroussi<br>VarOps LLC<br>November 2026 · Version 1.2 (v1.0: September 2026; v1.1: October 2026)<br>DOI: <a href="https://doi.org/10.5281/zenodo.22775191">10.5281/zenodo.22775191</a> (all versions; v1.0: <a href="https://doi.org/10.5281/zenodo.22775192">10.5281/zenodo.22775192</a>)</p><p class="links"><a href="https://varops.com/acropolis">website</a><span>|</span><a href="https://github.com/varops/acropolis-research">github</a><span>|</span><a href="mailto:research@varops.com">contact</a></p><p class="meta muted">Research report</p></header>
+institutional understanding from frontier intelligence</p><p class="meta">Ran Aroussi<br>VarOps LLC<br>December 2026 · Version 1.3 draft (v1.0: September 2026; v1.1: October 2026; v1.2: November 2026)<br>DOI: <a href="https://doi.org/10.5281/zenodo.22775191">10.5281/zenodo.22775191</a> (all versions; v1.0: <a href="https://doi.org/10.5281/zenodo.22775192">10.5281/zenodo.22775192</a>)</p><p class="links"><a href="https://varops.com/acropolis">website</a><span>|</span><a href="https://github.com/varops/acropolis-research">github</a><span>|</span><a href="mailto:research@varops.com">contact</a></p><p class="meta muted">Research report</p></header>
 <article>
 
 <h2 id="p-abstract">Abstract</h2>
 <p>A company does not need to hand its institutional knowledge to a
 frontier model for an AI to understand it.</p>
+<p>Version 1.3 removes the frontier model from the answer altogether,
+and most of the local machinery with it. One open-weight model, Muse
+Glimmer 1.5 (30B), now looks up the evidence, reads it and writes the
+answer. Gemma-4-31B still builds the record. On the questions that have
+an answer, this open-weight system scores 93.0 on LongMemEval-S, 85.0 on
+LoCoMo and 56.1 on BEAM 100K, against 91.5, 79.5 and 54.2 for
+September's all-frontier reference: statistically tied on LongMemEval-S
+and BEAM, higher on LoCoMo. It gains 7.7 and 8.3 points on version 1.2's
+open-weight configuration on the first two; BEAM's 3.3 points are within
+chance. Swapping the answer model alone changed nothing measurable. The
+gain came from what surrounds the model: a record that keeps who said
+each thing, what was said around it and where a person has contradicted
+themselves, and clearer rules for when to refuse. The scores were
+measured on the open-weight models at a hosted provider. A check of 300
+questions on a single GPU server we ran ourselves, with a pass rule
+fixed in advance, matched them.</p>
 <p>We find that institutional understanding and frontier reasoning can
 be separated: a locally operated 31B model can build the organizational
 record, and a frontier model can be rented only for per-question
@@ -100,19 +116,11 @@ report the retrieval, answering and governance columns for both, the
 negative results along the way, what is measured by construction rather
 than by adversarial test, and what still needs a live organization to
 settle.</p>
-<p>Version 1.2 changes one seat. With Inkling 2 Mini, an open-weight
-model with 3.4B active parameters, answering beside the local Gemma
-model, Inkling settling the two drafts against the evidence and Gemma's
-refusals standing, one fully local configuration retains 94 to 97
-percent of all-frontier performance on all three benchmarks and is
-statistically tied with renting a frontier model for every answer,
-measured in the same week. Version 1.1 needed a different local
-configuration per benchmark and fell to 84 percent on the longest one.
-On contradiction resolution, the question type closest to this paper's
-thesis, the local configurations now score at or above the rented
-frontier answer. Renting a frontier model only for the 5 to 20 percent
-of questions where the two local models disagree about refusing reaches
-the same placement with a faster local configuration.</p>
+<p>Version 1.2 (November) kept everything local with two models,
+Gemma-4-31B and Inkling 2 Mini, and retained 94 to 97 percent of
+all-frontier performance on all three benchmarks, statistically tied
+with renting a frontier model for every answer in the same week. Its
+results are in Section 2 as published.</p>
 <h2 id="p-1-access-is-not-understanding">1. Access is not
 understanding</h2>
 <p>An agent with credentials to the wiki, the CRM, the tracker and three
@@ -796,6 +804,307 @@ compared with a same-week control rather than with v1.1's rows.</p>
 <p>The model is a replaceable seat. The organizational understanding is
 the asset. The rest of the paper is about the record that makes that
 true.</p>
+<h3 id="one-model-in-the-answer-seat-added-in-v13">One model in the
+answer seat (added in v1.3)</h3>
+<p>Version 1.2 needed two local models and up to three calls to write
+one answer. Version 1.3 needs one model. Muse Glimmer 1.5 (30B,
+Apache-2.0) decides what to look up, reads what comes back and writes
+the answer. No other model rewrites the question, ranks the evidence,
+drafts beside it or checks it. Gemma-4-31B still builds the record, and
+now also looks for places where a person has contradicted themselves. No
+frontier model answers anything.</p>
+<p><strong>The model swap alone was a tie.</strong> On 20 December we
+gave Glimmer and version 1.2's combination of Gemma and Inkling the same
+record and the same questions. LongMemEval read 89.4 against 87.8
+(+26/−18, p=0.29), all 1,986 LoCoMo questions 76.1 against 76.4
+(+143/−150, p=0.73), and BEAM 52.5 against 52.5 (+24/−24). One model did
+the work of two for the same score. We took the simpler system and went
+to work on everything around it.</p>
+<p><strong>What changed in the record and the evidence.</strong></p>
+<ul>
+<li><strong>Who said it.</strong> Some excerpts reached the answer model
+without a speaker. On LoCoMo that was 41 percent of the messages
+retrieved. Every excerpt now carries its author.</li>
+<li><strong>What was said around it.</strong> Each message found now
+brings up to two messages from either side of it in the same
+conversation. An answer is often one line below the line that matched
+the question.</li>
+<li><strong>Where someone contradicted themselves.</strong> When a
+person both states a thing and denies it, the record keeps the pair. A
+question about that thing gets both statements, with dates, and only if
+the reader is allowed to see both.</li>
+<li><strong>Repeats are not conflicts.</strong> The record was holding
+back facts that repeated or added to what it already had, as if they
+disputed it. Held facts fell from 4,467 to 1,174 across the three
+benchmarks.</li>
+<li><strong>Clearer rules for answering.</strong> An answer now marks,
+in a separate field, when the thing asked about is not on record, when
+the record holds it about someone else, and when a reply is a judgment
+instead of a stated fact. A promise is no longer read as something that
+happened.</li>
+</ul>
+<p>The full run measures these together. We did not separate how much
+each one adds.</p>
+<p><strong>Real questions first.</strong> The cleanest comparison
+between versions is on the questions that have an answer: 470, 347 and
+360 of them. The scoring there is version 1.2's, word for word: the same
+judge, the same prompts, reading only the reply.</p>
+<p><strong>Table 9. Questions that have an answer, scored as in
+v1.2.</strong> Source:
+<code>figures/table-9-real-questions.md</code>.</p>
+<div class="tbl"><table class="wrapfirst">
+<thead>
+<tr>
+<th>configuration</th>
+<th>LongMemEval-S</th>
+<th>LoCoMo</th>
+<th>BEAM 100K, strict</th>
+<th>BEAM 100K, own protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.2 open-weight models, nothing rented</td>
+<td>85.3</td>
+<td>76.7</td>
+<td>52.8</td>
+<td>67.0</td>
+</tr>
+<tr>
+<td>v1.2 frontier model answers every question</td>
+<td>87.9</td>
+<td>78.7</td>
+<td>53.3</td>
+<td>67.2</td>
+</tr>
+<tr>
+<td>Reference: frontier in every seat (September)</td>
+<td>91.5</td>
+<td>79.5</td>
+<td>54.2</td>
+<td>67.5</td>
+</tr>
+<tr>
+<td><strong>v1.3 open-weight models, nothing rented</strong></td>
+<td><strong>93.0</strong></td>
+<td><strong>85.0</strong></td>
+<td><strong>56.1</strong></td>
+<td><strong>68.1</strong></td>
+</tr>
+<tr>
+<td>v1.3 against v1.2 open-weight, paired</td>
+<td>+44/−8, p&lt;0.001</td>
+<td>+44/−15, p&lt;0.001</td>
+<td>+34/−22, p=0.14</td>
+<td></td>
+</tr>
+<tr>
+<td>v1.3 against v1.2 with a frontier answer, paired</td>
+<td>+35/−11, p&lt;0.001</td>
+<td>+39/−17, p=0.005</td>
+<td>+30/−20, p=0.20</td>
+<td></td>
+</tr>
+<tr>
+<td>v1.3 against the all-frontier reference, paired</td>
+<td>+21/−14, p=0.31</td>
+<td>+36/−17, p=0.013</td>
+<td>+29/−22, p=0.40</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Against version 1.2, the gains on LongMemEval and LoCoMo are real and
+the gain on BEAM is within chance. Against the all-frontier reference,
+the open-weight system is ahead on LoCoMo and tied on the other two. The
+LoCoMo lead also holds under the stricter scoring described below, less
+firmly (84.1 against 79.5, +33/−17, p=0.033).</p>
+<p>That last row compares two systems, not two models. The reference ran
+in September, on September's software. We did not run a frontier model
+through version 1.3, so nothing here says an open-weight model would
+beat a frontier model on the same record. What it says is that a company
+can now run open-weight models only and score at or above where our own
+all-frontier system stood three months earlier.</p>
+<p><strong>Overall scores, and a scoring change.</strong> Overall scores
+include the unanswerable traps, and here the scoring rule changed. Up to
+version 1.2 a refusal counted only if the reply opened with the word
+UNANSWERABLE. Version 1.3 says something more useful, such as "Not on
+record: a cat. You mentioned a dog named Max," and sets the matching
+field. The scorer now reads that field. For the wrong-person traps on
+LoCoMo it also checks that the person and the fact named in the
+correction are right; a wrong correction fails. The same rule marks a
+real question wrong when the field says "not on record", even if the
+text goes on to give the answer.</p>
+<p><strong>Table 10. All questions, under both rules.</strong> Source:
+<code>figures/table-10-overall.md</code>.</p>
+<div class="tbl"><table class="wrapfirst">
+<thead>
+<tr>
+<th></th>
+<th>LongMemEval-S (500)</th>
+<th>LoCoMo (435, as in v1.2)</th>
+<th>LoCoMo (all 1,986)</th>
+<th>BEAM 100K (400)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.2 open-weight, overall</td>
+<td>86.0</td>
+<td>78.9</td>
+<td></td>
+<td>53.8</td>
+</tr>
+<tr>
+<td>Reference: all-frontier, overall</td>
+<td>91.4</td>
+<td>81.8</td>
+<td></td>
+<td>56.2</td>
+</tr>
+<tr>
+<td><strong>v1.3 overall, refusals read from the field</strong></td>
+<td><strong>92.4</strong></td>
+<td><strong>85.7</strong></td>
+<td><strong>85.5</strong></td>
+<td><strong>56.0</strong></td>
+</tr>
+<tr>
+<td>of which: real questions</td>
+<td>92.6</td>
+<td>84.1</td>
+<td>85.6</td>
+<td>55.3</td>
+</tr>
+<tr>
+<td>of which: traps correct</td>
+<td>27 of 30</td>
+<td>81 of 88</td>
+<td>381 of 446</td>
+<td>25 of 40</td>
+</tr>
+<tr>
+<td>real questions declined</td>
+<td>15 of 470</td>
+<td>16 of 347</td>
+<td>70 of 1,540</td>
+<td>4 of 360</td>
+</tr>
+<tr>
+<td>v1.3 overall, reply text only, as in v1.2</td>
+<td>88.8</td>
+<td>69.2</td>
+<td>68.1</td>
+<td>55.0</td>
+</tr>
+<tr>
+<td>of which: traps correct</td>
+<td>7 of 30</td>
+<td>6 of 88</td>
+<td>23 of 446</td>
+<td>18 of 40</td>
+</tr>
+</tbody>
+</table></div>
+<p>The overall rows of the two versions are therefore not like for like,
+and Table 9 is the comparison to use. The reply-text row is low because
+the old rule treats "that was Melanie, not Caroline" as falling for the
+trap. We print it so the size of the change is visible. LoCoMo is
+reported on all 1,986 questions for the first time; the 435 are the same
+two conversations as in versions 1.1 and 1.2.</p>
+<p>Fewer real questions are turned away: 15, 16 and 4, against 29, 38
+and 11 in version 1.2. The traps hold on LoCoMo (81 of 88 against 77)
+and BEAM (25 against 25), and slip by two on LongMemEval (27 of 30
+against 29).</p>
+<p><strong>Contradictions held, after a drop.</strong> With Glimmer
+alone in the seat, December's builds fell to about 18 of BEAM's 40
+contradiction questions. Recording the pairs brought that back. Three
+passes over the same 40 questions read 25, 27 and 25 fully correct, with
+rubric scores of 74.4, 82.5 and 78.1. Version 1.2 read 22 and 76.9, its
+frontier-answered control 21 and 68.8, the all-frontier reference 22 and
+68.8. With 40 questions none of these gaps is significant.</p>
+<p><strong>More of the evidence arrives.</strong> Every point above
+depends on the right messages reaching the model. The share of the
+evidence the benchmarks cite that was in the first material handed over,
+counted by message on LoCoMo and BEAM and by session on LongMemEval,
+rose from 82.3 to 94.1 percent on LoCoMo and from 81.3 to 89.0 on BEAM
+between 19 and 25 December. LongMemEval was already at 99.4 and is at
+99.6. This is a count over everything handed over, neighboring messages
+included. It is not the top-ten retrieval score in Section 5 and should
+not be read next to it.</p>
+<p><strong>On our own server.</strong> The scores above came from the
+same open-weight models at a hosted provider, not from our own hardware.
+Earlier versions ran on GPUs we operated, so we tested whether that
+matters. We took 300 questions, 100 from each benchmark, including the
+15 longest prompts of each. We wrote down what would count as a match
+before the server had answered anything. Then we asked them on one
+rented H200 that we ran ourselves, and asked the hosted provider a
+second time to see how much answers move on their own.</p>
+<p><strong>Table 11. The same 300 questions, hosted and on our own
+server.</strong> Source:
+<code>figures/table-11-own-server.md</code>.</p>
+<div class="tbl"><table class="wrapfirst">
+<thead>
+<tr>
+<th></th>
+<th>hosted, published run</th>
+<th>hosted, asked again</th>
+<th>our own server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all 300</td>
+<td>74.3</td>
+<td>75.3</td>
+<td>76.3</td>
+</tr>
+<tr>
+<td>LongMemEval-S (100)</td>
+<td>87.0</td>
+<td>84.0</td>
+<td>86.0</td>
+</tr>
+<tr>
+<td>LoCoMo (100)</td>
+<td>82.0</td>
+<td>87.0</td>
+<td>84.0</td>
+</tr>
+<tr>
+<td>BEAM 100K (100)</td>
+<td>54.0</td>
+<td>55.0</td>
+<td>59.0</td>
+</tr>
+<tr>
+<td>grade differs from the published run</td>
+<td></td>
+<td>6.3%</td>
+<td>6.0%</td>
+</tr>
+<tr>
+<td>paired against the published run</td>
+<td></td>
+<td>+11/−8, p=0.65</td>
+<td>+12/−6, p=0.24</td>
+</tr>
+</tbody>
+</table></div>
+<p>Our server differs from the hosted run by no more than the hosted run
+differs from itself. No answer failed, came back empty or was cut off.
+Building the record matched too. Gemma, run from scratch on our server
+over 1,551 messages, agreed with the published extraction on whether a
+message holds a fact 98.1 percent of the time; the hosted provider
+agreed with its own earlier run 97.7 percent of the time. Both models
+fit side by side on the one GPU at full precision, using about 140 of
+its 144 GB. With both loaded, five conversations were extracted, checked
+for contradictions and answered start to finish: 81 of 121 correct, the
+same as the published run.</p>
+<p>So every model in the system can run on a single GPU server the
+company controls. The scores were measured on the same open-weight
+models at a hosted provider, and a check of 300 questions on our own
+server matched.</p>
 <h2 id="p-3-what-acropolis-is">3. What Acropolis is</h2>
 <p>One sentence carries the topology: Varys sees, Parthenon holds,
 Eunomia orders, Hero acts and communicates, Pythia answers, Ariadne
@@ -1802,6 +2111,30 @@ cap, which left 35 answers empty in an earlier run; at the model's
 default sampling, which the campaign used, Inkling's single call
 returned no empty answer. The control left 4 answers empty on each
 benchmark, and they count against it.</p>
+<p>Version 1.3's scores come from open-weight models at a hosted
+provider. The check on our own server covers 300 questions and five
+conversations, not the full set, and two parts stayed off that server:
+the judge, which is a frontier model used only for scoring, and the
+search index, which runs on a CPU. Most of the 300 were answered with
+only the answer model loaded.</p>
+<p>The version 1.3 comparison is between whole systems. The model, the
+record, the evidence handed over and the answer instructions all changed
+since version 1.2, and there was no frontier control in the same week.
+Only the model swap was measured on its own. The changes were also made
+after reading what the system got wrong on these same three benchmarks,
+and no question set was held back. Some of the gain may not carry over
+to other data. The full runs are single passes, apart from the three
+contradiction passes, and LoCoMo questions are now asked as of the last
+day of each conversation, which earlier versions did not do; in our test
+that was worth about half a point.</p>
+<p>The contradiction check has known gaps. It raises an occasional false
+flag, it misses a denial that names its subject only in the message
+before, and it covers one person contradicting themselves, not two
+people disagreeing. BEAM 1M, the retrieval tables in Section 5 and the
+isolation, provenance and permission measurements were not repeated for
+version 1.3 and stand as reported for earlier versions. Answer times
+were not measured for a single user on our own server, so Table 8 has no
+version 1.3 row.</p>
 <p>Two negative results are reported rather than buried. A local
 cross-encoder reranker did not close the local retrieval gap; it widened
 it. And prompt contracts written against observed failure modes did not
@@ -1835,17 +2168,28 @@ timing. Where that time matters, the faster single-call configuration
 plus a frontier call for the 5 to 20 percent of questions where the two
 local models disagree reaches the same placement. Retrieval stays local
 in every placement.</p>
+<p>Version 1.3 changes the recommendation. The default is now the bottom
+of the price list: open-weight models in every seat, on one GPU server,
+with nothing rented. On the questions that have an answer it scores at
+or above September's all-frontier reference on all three benchmarks.
+Renting a frontier model remains a choice a deployment can make for its
+own reasons. On these benchmarks it is no longer needed to reach that
+score.</p>
+<p>It also answers the question version 1.0 left open. We expected the
+next gain to come from a better local reader. Swapping the reader was a
+tie. The gain came from the record and the rules for answering from it:
+names, surrounding messages, contradictions kept as pairs, refusals that
+say why. The understanding is the asset, and so far it has also been the
+lever.</p>
 <p>The model is a replaceable seat, and we have the receipt three times
 over: swapping the extraction model from a frontier vendor to a 31B
 open-weight model moved the frontier-seat scores by one to two points on
 every benchmark, measured on identical questions. The organizational
 understanding is the asset. It is the part that does not change when the
 model does: provenance, state, identity, policy, boundaries.</p>
-<p>What is next is the reading seat: a local model that ranks and
-composes over long excerpts as well as a frontier model does. That is
-the one gap the local campaign left, and the levers that pay there are a
-stronger open-weight reranker and better local retrieval, not another
-contract clause. The tests in Appendix A.14 that still need a live
+<p>What is next on the benchmarks is reading and retrieval on the
+hardest types: BEAM's summaries and event ordering, and LoCoMo's
+open-ended questions. The tests in Appendix A.14 that still need a live
 organization, identity at real scale, permission changes through a real
 directory, operational outcomes, are the other campaign, and the paper
 will not claim them until one has run.</p>
@@ -1856,13 +2200,12 @@ re-run, the paper says so next to the figure.</p>
 <hr />
 <p>Cite as: Aroussi, R. (2026). <em>Own the Knowledge, Rent the
 Thinking. Separating institutional understanding from frontier
-intelligence.</em> Acropolis Technical Report 01, VarOps LLC, version
-1.2. Methodology: Appendix A, reference v1.4.</p>
+intelligence.</em> Acropolis Technical Report 01, VarOps LLC, version 1.3 (draft). Methodology: Appendix A, reference v1.5.</p>
 </article>
 <hr class="part">
 <header class="cover small"><p class="kicker">Appendix A</p><h1>Benchmark methodology</h1></header>
 <article>
-<pre><code>Reference v1.4 · 2026-11-26 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11; v1.4 adds the answer-seat campaign in A.11)
+<pre><code>Reference v1.5 draft · 2026-12-25 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11; v1.4 adds the answer-seat campaign in A.11; v1.5 adds the one-model run in A.4, A.9 and A.11)
 Varys harness, main at draft:       93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc  (merge of probe/never-refuse-contract, #65)
 Parthenon, main at draft:           554ae5b18273b6a1a92b8eb7099559c60ef534f4  (merge of feat/directory-generation-revocation, #50)
 Eunomia, main at draft:             549fbf122db8b19e8bde1092795a85456383ae73  (merge of test/permission-propagation-measured, #5)
@@ -2164,7 +2507,54 @@ answer</td>
 </tr>
 </tbody>
 </table></div>
-<p>The vLLM server ran with a 65,536-token context for LongMemEval and
+<p><strong>Open-weight placement (the December campaign,
+v1.3):</strong></p>
+<div class="tbl"><table class="wrapfirst">
+<thead>
+<tr>
+<th>seat</th>
+<th>model</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>extractor (ingest) and contradiction check</td>
+<td>gemma-4-31b-it (open weights)</td>
+<td>hosted provider; no thinking; extraction replies reused where the
+message and prompt were unchanged</td>
+</tr>
+<tr>
+<td>embeddings</td>
+<td>nomic-ai/nomic-embed-text-v1.5</td>
+<td>unchanged, local</td>
+</tr>
+<tr>
+<td>query rewrite, rerank</td>
+<td>none</td>
+<td>the answer model writes its own lookups; the record's lexical and
+semantic ranking is used as it stands</td>
+</tr>
+<tr>
+<td>answerer</td>
+<td>Muse Glimmer 1.5 (<code>meta/muse-glimmer-1.5</code>, 30B,
+Apache-2.0) in the Pythia loop</td>
+<td>hosted provider, pinned to one host with fallback: 11,289 of 11,461
+calls on the pinned host</td>
+</tr>
+<tr>
+<td>judge</td>
+<td>gemini-3.7-flash</td>
+<td>temperature 0, the A.10 prompts</td>
+</tr>
+</tbody>
+</table></div>
+<p>On our own server: one NVIDIA H200 (144 GB), vLLM
+<code>0.36.0rc1.dev463+gdb427dc2d</code>, both models at full precision.
+Glimmer needs reasoning effort set to <code>medium</code>, which is what
+the hosted endpoint does by default. Left at the model's own default it
+writes about six times as much reasoning.</p>
+<p>In September, the vLLM server ran with a 65,536-token context for LongMemEval and
 LoCoMo and was raised to 131,072 (the model's configured maximum) for
 BEAM 100K, where the synthesis envelope reaches about 57,000 tokens and
 the 8,000-token answer budget overflowed the smaller context (A.9). The
@@ -2630,6 +3020,29 @@ figure (then Figure 8, now Figure 2) before review.</td>
 shown 8 of 43 and 16 of 59 flips; the full rows showed matching
 losses.</td>
 </tr>
+<tr>
+<td>2026-12-23</td>
+<td>Message excerpts kept inside fact bundles reached the answer model
+without their author: 41 percent of the messages retrieved on LoCoMo.
+Fixed at the source. Found while testing v1.3; earlier versions' rows
+were not re-run.</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>The first contradiction detector flagged six pairs on LoCoMo, all
+false. The rule was tightened (a denial must name its thing, and only a
+person's own life and work count), LoCoMo fell to none, and the 690
+affected questions were asked again before scoring.</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>v1.2's own-protocol BEAM figures (64.9 open-weight, 65.5 control,
+Table 6) counted declined questions as zero, while the 67.5 reference
+beside them left declined questions out. On the reference's basis those
+two read 67.0 and 67.2, about 99 percent of the reference and not 96 to
+97; Table 6's other v1.2 rows are low for the same reason. v1.2
+understated itself; Table 9 uses one basis throughout.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="a-a-10-reproduction">A.10 Reproduction</h2>
@@ -2931,6 +3344,87 @@ Section 2 from the records, with no model calls.</li>
 <li><strong>Cost.</strong> $9.32 in judge calls across the v1.2 scored
 runs, plus about $0.01 per rented settling call; the local seats cost
 GPU time only.</li>
+</ul>
+<p><strong>One model in the answer seat (added in v1.3,
+2026-12-25).</strong> Section 2's v1.3 rows come from one full run on 25
+December 2026. The scripts are in
+<code>reproduction/one-answer-model-2026-12/</code> and the per-question
+records in
+<code>reproduction/reports/one-answer-model-2026-12/</code>.</p>
+<ul>
+<li><strong>Build.</strong> Pythia <code>0b13e44</code>, Parthenon
+<code>a8f0afc</code> and Varys <code>b4d33f1</code>, all on their main
+branches.</li>
+<li><strong>Record.</strong>
+<ul>
+<li>Every conversation's record was rebuilt from scratch: 500
+LongMemEval, 10 LoCoMo, 20 BEAM 100K.</li>
+<li>Extraction replies saved the week before were reused where the
+message and prompt were unchanged. They came from hosted Gemma. About
+60,000 embeddings were computed on a workstation GPU, equal to the CPU's
+to 4e-7.</li>
+</ul></li>
+<li><strong>Questions.</strong> All 500, 1,986 and 400, one pass. LoCoMo
+is asked as of the conversation's last day, LongMemEval as of the
+question's date. Names from a company directory are off, because the
+benchmarks have no directory.</li>
+<li><strong>Scoring.</strong>
+<ul>
+<li>The v1.2 judge port and prompts. "Reply text" scores the reply
+alone, exactly as v1.2 did.</li>
+<li>"Refusals read from the field" adds two rules. If the answer's
+<code>premise_not_on_record</code> field is set, a trap is correct and a
+real question is wrong and counted as declined. If
+<code>corrected_person</code> is set, a trap is correct only when the
+person named is the one the evidence is about and the judge finds the
+stated fact matches the trap's; a real question is wrong and counted as
+declined.</li>
+<li>On LoCoMo the system refused or corrected 409 of 446 traps; 381 of
+those were scored correct.</li>
+</ul></li>
+<li><strong>Own protocol on BEAM.</strong> Mean rubric score over the
+answerable questions the system answered, the basis of the published
+67.5. Counting declined questions as zero, the four rows of Table 9 read
+64.9, 65.5, 65.8 and 67.6.</li>
+<li><strong>Model swap.</strong> 20 December, the same record and lookup
+service, Glimmer alone against Gemma's loop, Inkling's draft and
+Inkling's settling call, as in v1.2. Scored with the
+<code>corrected_person</code> rule only; the premise field did not exist
+yet.</li>
+<li><strong>Contradictions.</strong> The three passes are the full run
+and two further passes over the same 40 questions on the same
+build.</li>
+<li><strong>Own server.</strong>
+<ul>
+<li>The rule was written before the server answered: a paired p above
+0.05 against both hosted runs; a share of changed grades no more than 5
+points above the hosted repeat's; at most 3 failed, empty or cut-off
+answers in 300. All three held. <code>own-server-rule.md</code> is the
+rule as written.</li>
+<li>The 300 are the 15 longest prompts of each benchmark plus 85 spread
+over its question types, picked by size, type and a hash, without
+looking at any grade. The 45 longest read 53.3, 60.0 and 60.0
+(published, hosted again, own server). The longest prompt on the server
+was 264,855 tokens.</li>
+<li>Extraction over 1,551 messages: 846 facts in the published run, 836
+hosted again, 800 on the server. Four replies on the server were
+malformed and held for review, against one hosted.</li>
+<li>Contradiction pairs over 30 conversations: 109 on the server, 113
+published, 96 the same. The server raised one doubtful flag on LoCoMo,
+where the published run had none. No hosted repeat was run for this
+part.</li>
+<li>Five conversations built and answered with both models loaded: 81 of
+121 on the server, 81 published, 79 rebuilt at the host. One prompt went
+over the context limit we had set for this run and was still
+answered.</li>
+</ul></li>
+<li><strong>Checks.</strong> <code>verify.py</code> confirms each scored
+run against its summary and recomputes Tables 9 to 11 and the
+contradiction and model-swap figures from the records, with no model
+calls. The evidence shares and the extraction and contradiction-pair
+counts are not in the per-question records.</li>
+<li><strong>Cost.</strong> $84 in answer-model calls for the full run's
+question passes, and about 2.5 hours of one H200.</li>
 </ul>
 <h2 id="a-a-12-release-gate-for-reproducibility">A.12 Release gate for
 reproducibility</h2>

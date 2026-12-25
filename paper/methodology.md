@@ -5,7 +5,7 @@
 > This is the machine-readable version of Appendix A to *Own the Knowledge, Rent the Thinking.* (Acropolis Technical Report 01), v1.0. The canonical published version is the PDF in `releases/` (DOI: 10.5281/zenodo.22775192). The Markdown may continue to evolve; the release is frozen.
 
 ```
-Reference v1.4 · 2026-11-26 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11; v1.4 adds the answer-seat campaign in A.11)
+Reference v1.5 draft · 2026-12-25 (v1.2: 2026-09-15; v1.3 adds the published-protocol re-scoring in A.11; v1.4 adds the answer-seat campaign in A.11; v1.5 adds the one-model run in A.4, A.9 and A.11)
 Varys harness, main at draft:       93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc  (merge of probe/never-refuse-contract, #65)
 Parthenon, main at draft:           554ae5b18273b6a1a92b8eb7099559c60ef534f4  (merge of feat/directory-generation-revocation, #50)
 Eunomia, main at draft:             549fbf122db8b19e8bde1092795a85456383ae73  (merge of test/permission-propagation-measured, #5)
@@ -179,7 +179,19 @@ such (A.12).
 | answerer, rent-the-thinking row | gemini-3.7-flash | the only frontier call; sees the evidence envelope for one question |
 | judge | gemini-3.7-flash, with gemma-4-31b-it as co-judge on every stored answer | A.6, judge agreement |
 
-The vLLM server ran with a 65,536-token context for LongMemEval and LoCoMo and was
+**Open-weight placement (the December campaign, v1.3):**
+
+| seat | model | notes |
+|---|---|---|
+| extractor (ingest) and contradiction check | gemma-4-31b-it (open weights) | hosted provider; no thinking; extraction replies reused where the message and prompt were unchanged |
+| embeddings | nomic-ai/nomic-embed-text-v1.5 | unchanged, local |
+| query rewrite, rerank | none | the answer model writes its own lookups; the record's lexical and semantic ranking is used as it stands |
+| answerer | Muse Glimmer 1.5 (`meta/muse-glimmer-1.5`, 30B, Apache-2.0) in the Pythia loop | hosted provider, pinned to one host with fallback: 11,289 of 11,461 calls on the pinned host |
+| judge | gemini-3.7-flash | temperature 0, the A.10 prompts |
+
+On our own server: one NVIDIA H200 (144 GB), vLLM `0.36.0rc1.dev463+gdb427dc2d`, both models at full precision. Glimmer needs reasoning effort set to `medium`, which is what the hosted endpoint does by default. Left at the model's own default it writes about six times as much reasoning.
+
+In September, the vLLM server ran with a 65,536-token context for LongMemEval and LoCoMo and was
 raised to 131,072 (the model's configured maximum) for BEAM 100K, where the synthesis
 envelope reaches about 57,000 tokens and the 8,000-token answer budget overflowed the
 smaller context (A.9). The two bench machines are 16-core, 62 GB rented CPU boxes with no GPU; each ran up to
@@ -426,6 +438,9 @@ verbatim at publication; the entries below are the ones that moved a headline.
 | 2026-09-14 | Every BEAM 100K local-answer part was short by two synthesis questions: the ~57K-token synthesis envelope plus the 8,000-token answer budget exceeded the local server's 65,536 context, and held questions were dropped from the reports without a field saying so. Context raised to 131,072, every short part re-asked from its progress file, every report verified at 10 of 10 before scoring. Lowering the answer budget was rejected because stored local answers reach 7,323 output tokens. |
 | 2026-09-15 | Part I draft 5 had stated the fully local loop with escalation on refusals at 91.4 on LongMemEval; the stored join reads 88.6 (27 escalated). 91.4 is the local-retrieval, rented-answer row with escalation (21 escalated). Corrected in the draft and in the placement figure (then Figure 8, now Figure 2) before review. |
 | 2026-09-15 | `assembly_v3` retired after two paired full rows (73.0 → 72.2; loop 79.6 → 77.6). The error-only probe that motivated it had shown 8 of 43 and 16 of 59 flips; the full rows showed matching losses. |
+| 2026-12-23 | Message excerpts kept inside fact bundles reached the answer model without their author: 41 percent of the messages retrieved on LoCoMo. Fixed at the source. Found while testing v1.3; earlier versions' rows were not re-run. |
+| 2026-12-25 | The first contradiction detector flagged six pairs on LoCoMo, all false. The rule was tightened (a denial must name its thing, and only a person's own life and work count), LoCoMo fell to none, and the 690 affected questions were asked again before scoring. |
+| 2026-12-25 | v1.2's own-protocol BEAM figures (64.9 open-weight, 65.5 control, Table 6) counted declined questions as zero, while the 67.5 reference beside them left declined questions out. On the reference's basis those two read 67.0 and 67.2, about 99 percent of the reference and not 96 to 97; Table 6's other v1.2 rows are low for the same reason. v1.2 understated itself; Table 9 uses one basis throughout. |
 
 ## A.10 Reproduction
 
@@ -591,6 +606,29 @@ appears only in Part I's Figure 7 and here.
 - **Timing.** Eight questions per benchmark, one user, concurrency 1, on the campaign's build and hardware. A two-draft configuration counts the slower draft plus the settling call. `latency.py` prints Table 8 from the published timing records.
 - **Checks.** `verify.py` confirms each scored run's records against its summary and recomputes every v1.2 number in Section 2 from the records, with no model calls.
 - **Cost.** $9.32 in judge calls across the v1.2 scored runs, plus about $0.01 per rented settling call; the local seats cost GPU time only.
+
+**One model in the answer seat (added in v1.3, 2026-12-25).** Section 2's v1.3 rows come from one full run on 25 December 2026. The scripts are in `reproduction/one-answer-model-2026-12/` and the per-question records in `reproduction/reports/one-answer-model-2026-12/`.
+
+- **Build.** Pythia `0b13e44`, Parthenon `a8f0afc` and Varys `b4d33f1`, all on their main branches.
+- **Record.**
+  - Every conversation's record was rebuilt from scratch: 500 LongMemEval, 10 LoCoMo, 20 BEAM 100K.
+  - Extraction replies saved the week before were reused where the message and prompt were unchanged. They came from hosted Gemma. About 60,000 embeddings were computed on a workstation GPU, equal to the CPU's to 4e-7.
+- **Questions.** All 500, 1,986 and 400, one pass. LoCoMo is asked as of the conversation's last day, LongMemEval as of the question's date. Names from a company directory are off, because the benchmarks have no directory.
+- **Scoring.**
+  - The v1.2 judge port and prompts. "Reply text" scores the reply alone, exactly as v1.2 did.
+  - "Refusals read from the field" adds two rules. If the answer's `premise_not_on_record` field is set, a trap is correct and a real question is wrong and counted as declined. If `corrected_person` is set, a trap is correct only when the person named is the one the evidence is about and the judge finds the stated fact matches the trap's; a real question is wrong and counted as declined.
+  - On LoCoMo the system refused or corrected 409 of 446 traps; 381 of those were scored correct.
+- **Own protocol on BEAM.** Mean rubric score over the answerable questions the system answered, the basis of the published 67.5. Counting declined questions as zero, the four rows of Table 9 read 64.9, 65.5, 65.8 and 67.6.
+- **Model swap.** 20 December, the same record and lookup service, Glimmer alone against Gemma's loop, Inkling's draft and Inkling's settling call, as in v1.2. Scored with the `corrected_person` rule only; the premise field did not exist yet.
+- **Contradictions.** The three passes are the full run and two further passes over the same 40 questions on the same build.
+- **Own server.**
+  - The rule was written before the server answered: a paired p above 0.05 against both hosted runs; a share of changed grades no more than 5 points above the hosted repeat's; at most 3 failed, empty or cut-off answers in 300. All three held. `own-server-rule.md` is the rule as written.
+  - The 300 are the 15 longest prompts of each benchmark plus 85 spread over its question types, picked by size, type and a hash, without looking at any grade. The 45 longest read 53.3, 60.0 and 60.0 (published, hosted again, own server). The longest prompt on the server was 264,855 tokens.
+  - Extraction over 1,551 messages: 846 facts in the published run, 836 hosted again, 800 on the server. Four replies on the server were malformed and held for review, against one hosted.
+  - Contradiction pairs over 30 conversations: 109 on the server, 113 published, 96 the same. The server raised one doubtful flag on LoCoMo, where the published run had none. No hosted repeat was run for this part.
+  - Five conversations built and answered with both models loaded: 81 of 121 on the server, 81 published, 79 rebuilt at the host. One prompt went over the context limit we had set for this run and was still answered.
+- **Checks.** `verify.py` confirms each scored run against its summary and recomputes Tables 9 to 11 and the contradiction and model-swap figures from the records, with no model calls. The evidence shares and the extraction and contradiction-pair counts are not in the per-question records.
+- **Cost.** $84 in answer-model calls for the full run's question passes, and about 2.5 hours of one H200.
 
 ## A.12 Release gate for reproducibility
 
