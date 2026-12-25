@@ -7,10 +7,10 @@ short form with the values you need to re-run.
 
 | component | repository | revision at publication |
 |---|---|---|
-| harness (`varys bench`) and pipeline | github.com/varops/acropolis-varys | tag `whitepaper-2026-09`, commit `93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc` |
-| Parthenon (the record) | github.com/varops/acropolis-parthenon | `554ae5b18273b6a1a92b8eb7099559c60ef534f4` |
-| Eunomia (identity) | github.com/varops/acropolis-eunomia | `549fbf122db8b19e8bde1092795a85456383ae73` |
-| Pythia (answering loop) | github.com/varops/varops-pythia | `6742742edee9a340485194dcc34ac0ef993eb945` |
+| Distillery and test harness (`varys bench`) | github.com/varops/acropolis-varys | tag `whitepaper-2026-09`, commit `93ad8b6c75d11e3679b9e7fe68c86a356fe58ccc` |
+| Organization model (`parthenon`) | github.com/varops/acropolis-parthenon | `554ae5b18273b6a1a92b8eb7099559c60ef534f4` |
+| Identity & Permissions Manager (`eunomia`) | github.com/varops/acropolis-eunomia | `549fbf122db8b19e8bde1092795a85456383ae73` |
+| Oracle (`pythia`) | github.com/varops/varops-pythia | `6742742edee9a340485194dcc34ac0ef993eb945` |
 
 Every report records the harness commit that produced it and whether the tree was
 dirty. The September reports read: LongMemEval local rows at `187cc9e` and `8e92cac`
@@ -35,7 +35,7 @@ SHA-256 does not match the one recorded in the reports.
 
 Frontier placement (the site's configuration): extractor gpt-4.1-mini; embeddings
 nomic-ai/nomic-embed-text-v1.5 (local, CPU); rewrite and rerank gemini-3.7-flash;
-answer gemini-3.7-flash, alone or in the Pythia loop; judge gemini-3.7-flash under the
+answer gemini-3.7-flash, alone or in the oracle's loop; judge gemini-3.7-flash under the
 fixed prompts in Appendix A.10.
 
 Local placement: extractor, rewrite, rerank and answer on gemma-4-31b-it (open
@@ -122,7 +122,7 @@ cd answer-seat-2026-11 && python3 verify.py ../reports/answer-seat-2026-11 && py
 
 ## One model in the answer seat (v1.3)
 
-Section 2's v1.3 rows come from one full run on 25 December 2026 (Pythia `0b13e44`, Parthenon `a8f0afc`, Varys `b4d33f1`). Records are in `reports/one-answer-model-2026-12/`. Check every number in Tables 9 to 11, with no model calls:
+Section 2's v1.3 rows come from one full run on 25 December 2026 (oracle `0b13e44`, organization model `a8f0afc`, Distillery `b4d33f1`). Records are in `reports/one-answer-model-2026-12/`. Check every number in Tables 9 to 11, with no model calls:
 
 ```bash
 python3 -I one-answer-model-2026-12/verify.py

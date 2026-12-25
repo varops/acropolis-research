@@ -179,10 +179,10 @@ td.best{font-weight:600;color:var(--ink);}
     </div>
     <div class="path"><h3>Resident: Acropolis request path</h3>
       <div class="steps">
-        <div class="step acr">Resolve identity and policy<small>Eunomia, from the client's directory</small></div><div class="arrow">→</div>
-        <div class="step acr">Retrieve under that authorization<small>Parthenon; one schema per brain, fails closed</small></div><div class="arrow">→</div>
+        <div class="step acr">Resolve identity and policy<small>Identity &amp; Permissions Manager, from the client's directory</small></div><div class="arrow">→</div>
+        <div class="step acr">Retrieve under that authorization<small>Organization model; one schema per brain, fails closed</small></div><div class="arrow">→</div>
         <div class="step acr">Assemble the envelope with a coverage state<small>answered · searched-and-empty · outside-the-ontology</small></div><div class="arrow">→</div>
-        <div class="step acr">Compose or work it out<small>Hero, or Pythia: ask · compute · extract</small></div><div class="arrow">→</div>
+        <div class="step acr">Compose or work it out<small>Hero, or the oracle: ask · compute · extract</small></div><div class="arrow">→</div>
         <div class="step acr">Act with permission, record the outcome<small>attributable; state versioned, never overwritten</small></div>
       </div>
     </div>
@@ -213,7 +213,7 @@ td.best{font-weight:600;color:var(--ink);}
     <tr><td>Signed intake, distillation, claims with evidence and supersession</td><td><span class="status st-m">measured</span></td><td>Exercised by every benchmark run; door quarantined 5,732 malformed submissions on the first BEAM conversion</td></tr>
     <tr><td>Retrieval at published budgets, identity-scored</td><td><span class="status st-m">measured</span></td><td>Figure 6; Hit10 99.80 / 93.06 / 44.00. Unchanged when the extractor is swapped: on brains built by a local 31B model, Hit5 99.2 / 91.2 / 40.6 against 99.0 / 90.7 / 40.6 on the published brains (LongMemEval, LoCoMo, BEAM 100K)</td></tr>
     <tr><td>Absence labeled: coverage states in the envelope</td><td><span class="status st-m">measured</span></td><td>BEAM abstention 75.7 vs 52.5; 25 to 28 of 30 traps refused on LongMemEval; 29 of 30 with no frontier model in any seat. Never-refuse measured on the same brains: removing the refusal moved LongMemEval 88.0 to 87.2 and turned 30 refusals into 30 fabrications</td></tr>
-    <tr><td>Pythia loop: ask, compute, extract with a time anchor</td><td><span class="status st-m">measured</span></td><td>Agentic row 90.5 vs core 89.2, four full runs</td></tr>
+    <tr><td>The oracle's loop: ask, compute, extract with a time anchor</td><td><span class="status st-m">measured</span></td><td>Agentic row 90.5 vs core 89.2, four full runs</td></tr>
     <tr><td>Governed composite routing on refusal and contradiction signals</td><td><span class="status st-m">measured</span></td><td>Figure 8; validated live before the full run</td></tr>
     <tr><td>Refusal posture as a configuration</td><td><span class="status st-m">measured</span></td><td>Figure 5; two endpoints, three variants at 56.4 / 57.4 / 57.1; escalation on the system's own refusals measured at 88.4 to 91.4 across four local configurations</td></tr>
     <tr><td>Scores do not depend on the judging model</td><td><span class="status st-m">measured</span></td><td>A local 31B judge agrees with the frontier judge on 98.7 to 99.2% of 2,223 LongMemEval answers and preserves every ordering; its disagreements are stricter, protocol-literal calls</td></tr>
@@ -257,7 +257,7 @@ td.best{font-weight:600;color:var(--ink);}
   <figcaption>Vendor X's figure is not directly comparable: by design, its protocol cannot lose points for refusing, so its accuracy is biased upward relative to a system that allows honest refusals. Acropolis refused <b>25 to 28 of the 30 unanswerable traps</b> per run; one answer in the 120 trap rows across four runs was a fabrication under manual review. ¹ A never-refuse system cannot reach 98.0 under the official abstention rule: 30 of the 500 questions are unanswerable traps that count as correct only when refused, so answering all of them caps accuracy at 94.0. The published figure therefore scores those traps differently or excludes them, which is one more reason the two accuracies are not directly comparable. We measured the bias on our own system instead of estimating it: the same brains, retrieval and judge under a never-refuse contract scored <b>87.2</b> on all 500 questions, lower than with the refusal, and <b>92.8</b> on the 470 answerable ones. Removing the refusal turned 30 refusals into 30 fabrications and bought nothing on the headline.</figcaption>
   <details><summary>Table view</summary><table><tr><th>configuration</th><th class="num">accuracy</th><th>band</th></tr>
   <tr><td>Acropolis core</td><td class="num">89.2</td><td>88.4 to 89.6, repeated full runs</td></tr>
-  <tr><td>Acropolis agentic (Pythia)</td><td class="num">90.5</td><td>90.4 to 90.6, four full runs</td></tr>
+  <tr><td>Acropolis agentic (the oracle)</td><td class="num">90.5</td><td>90.4 to 90.6, four full runs</td></tr>
   <tr><td>Acropolis agentic + frontier escalation</td><td class="num">91.6</td><td>escalation only on the system's own refusals</td></tr>
   <tr><td>Local brains, rented answer seat</td><td class="num">90.0</td><td>Gemma-4-31B brains and retrieval, gemini-3.7-flash answers</td></tr>
   <tr><td>Same system, refusal removed (never-refuse probe)</td><td class="num">87.2</td><td>all 500 questions; all 30 traps answered</td></tr>
@@ -353,7 +353,7 @@ const ACR="var(--acr)",ACRL="var(--acr-light)",CMP="var(--cmp)";
 
 /* F2: horizontal bars from zero; band as a thin mark on the bar tip */
 (function(){
-  const W=760,L=250,R=60,T=14,rowH=40,rows=[["Acropolis core",89.2,88.4,89.6,ACR],["Acropolis agentic (Pythia)",90.5,90.4,90.6,ACR],["Agentic + frontier escalation",91.6,null,null,ACR],["Local brains, rented answer seat",90.0,null,null,ACRL],["Same system, refusal removed (probe)",87.2,null,null,ACRL],["…scored on answerable questions only",92.8,null,null,ACRL],["Vendor X · never-refuse protocol",98.0,null,null,CMP]];
+  const W=760,L=250,R=60,T=14,rowH=40,rows=[["Acropolis core",89.2,88.4,89.6,ACR],["Acropolis agentic (the oracle)",90.5,90.4,90.6,ACR],["Agentic + frontier escalation",91.6,null,null,ACR],["Local brains, rented answer seat",90.0,null,null,ACRL],["Same system, refusal removed (probe)",87.2,null,null,ACRL],["…scored on answerable questions only",92.8,null,null,ACRL],["Vendor X · never-refuse protocol",98.0,null,null,CMP]];
   const H=T+rows.length*rowH+34,s=el("svg",{viewBox:`0 0 ${W} ${H}`},document.getElementById("f2"));
   const x=v=>L+(v/100)*(W-L-R), bh=22;
   [0,25,50,75,100].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rows.length*rowH,class:"grid"},s);txt(s,x(v),H-10,v+"%","tick","middle");});

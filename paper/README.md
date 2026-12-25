@@ -407,48 +407,21 @@ rest of the paper is about the record that makes that true.
 
 ## 3. What Acropolis is
 
-One sentence carries the topology: Varys sees, Parthenon holds, Eunomia orders, Hero
-acts and communicates, Pythia answers, Ariadne reaches, MUXI runs it all. Acropolis is
-the machine.
+Acropolis has two halves. One knows and the other acts. The oracle and the parts behind it learn how the company works, keep the record and answer questions. Hero does the acting, and a company can leave it out.
 
-The names are deliberate. People-names act; place-names hold. Nothing that holds may
-act, and nothing that acts may hold. That rule is the architecture.
+What holds the record never acts, and what acts never holds the record. That rule is the architecture.
 
-**Parthenon holds.** It is the brain: a client-owned, versioned, exportable store of
-observations, evidence, claims and the projections built from them. It never acts. It
-receives proposals through one signed intake door, validates them, and accepts, rejects,
-deduplicates or supersedes. A claim in Parthenon says: source S stated X at time T, here
-is the evidence span, here is the interval over which X was true, here is what
-superseded it and when. Nothing is deleted; things are corrected, disputed or
-superseded, and the change log records which.
+**The organization model holds the record.** It is a client-owned, versioned, exportable store of observations, evidence, claims and the projections built from them. The tables in this paper call one such store a brain. It never acts. It receives proposals through one signed intake door, validates them, and accepts, rejects, deduplicates or supersedes. A claim in it says: source S stated X at time T, here is the evidence span, here is the interval over which X was true, here is what superseded it and when. Nothing is deleted; things are corrected, disputed or superseded, and the change log records which.
 
-**Varys sees.** Connectors, backfill, triage, extraction, proposal. Varys reads the
-approved systems, distils observations into candidate claims and submits them to
-Parthenon's door. It never speaks to a person and never changes operational state.
-Everything it proposes can be refused. The model that does the distilling is the
-understanding seat of Section 2.
+**The Distillery reads the sources.** Connectors, backfill, triage, extraction, proposal. It reads the approved systems, distills observations into candidate claims and submits them to the organization model. It never speaks to a person and never changes operational state. Everything it proposes can be refused. The model that does the distilling is the understanding seat of Section 2.
 
-**Eunomia orders.** The identity service. It fronts the client's own directory and
-answers one question for both Hero and Parthenon: who is this, what groups, whose data.
-It stores no memberships of its own. The directory stays the single source of identity
-truth.
+**The Identity & Permissions Manager decides who may see what.** It reads people and groups from the client's own directory and answers one question for both Hero and the organization model: who is this, what groups, whose data. An administrator sets what each group may see, with exceptions for single people. It stores no memberships of its own and does not replace the directory, which stays the single source of identity truth.
 
-**Hero acts and communicates.** The agent harness, built on MUXI, the open-source
-agent-formation substrate. Hero lives in Slack or Teams, runs formations, carries the
-channels. One Hero binds to one brain by structure, not by filter: a work Hero reads the
-company Parthenon, a personal Hero reads a private one.
+**The oracle answers.** Some questions need working out rather than looking up: how long between two events, how many devices in total, whether the absence of a fact is an answer. The oracle is a bounded loop with three tools, ask the organization model, compute deterministically, extract, and a mandatory time anchor. No world tools, ever. It answers when asked and never acts. Its answers carry a second kind of warrant: derived from claims X and Y by operation O. The organization model's own warrant is: asserted by source S at time T. The oracle reasons over the company's own record with whichever model the company chooses, local or frontier. That choice is the answer seat of Section 2.
 
-**Pythia answers.** Some questions need working out rather than looking up: how long
-between two events, how many devices in total, whether the absence of a fact is an
-answer. Pythia is a bounded loop with three tools, ask Parthenon, compute
-deterministically, extract, and a mandatory time anchor. No world tools, ever. Her
-answers carry a second kind of warrant: derived from claims X and Y by operation O,
-beside Parthenon's asserted by source S at time T. The model inside the loop is the
-answer seat, the one seat Section 2 shows is worth renting.
+**Hero acts.** It is the agent side, built on MUXI, the open-source platform for agents. Hero lives in Slack or Teams, talks to people there and carries out the work it is permitted to do. One Hero binds to one brain by structure, not by filter: a work Hero reads the company's organization model, a personal Hero reads a private one.
 
-**Ariadne reaches.** A desktop agent, paired per user with consent on the user's
-machine, dispatched by Hero when the work is local. She grants no authority and holds no
-memory.
+**Acropolis Outpost reaches the desktop.** It is a desktop app, paired per user with consent on the user's machine. It grants no authority and holds no part of the record. No result in this paper depends on it.
 
 Put those together and the ordinary agent request changes shape. Instead of retrieve,
 stuff, hope, it becomes: resolve identity and policy, retrieve under that authorization,
@@ -468,7 +441,7 @@ flowchart LR
   end
   subgraph resident["Resident: the Acropolis request path"]
     direction LR
-    S1["Resolve identity and policy<br/>Eunomia, from the client's directory"] --> S2["Retrieve under that authorization<br/>Parthenon, before any model runs"] --> S3["Assemble task-scoped context<br/>explicit coverage state"] --> S4["Plan, act with permission<br/>Hero; Pythia when working out is needed"] --> S5["Record an attributable outcome<br/>update versioned state"]
+    S1["Resolve identity and policy<br/>Identity & Permissions Manager, from the client's directory"] --> S2["Retrieve under that authorization<br/>Organization model, before any AI model runs"] --> S3["Assemble task-scoped context<br/>explicit coverage state"] --> S4["Plan, act with permission<br/>Hero; the oracle when working out is needed"] --> S5["Record an attributable outcome<br/>update versioned state"]
   end
   classDef acr fill:#e8f1f0,stroke:#0b6e6e,color:#1c1f24;
   class S1,S2,S3,S4,S5 acr;
@@ -480,7 +453,7 @@ the company owns, and what it learns belongs to the company in a form it can exp
 The full thesis is at varops.com/resident-ai. A resident is not a tool invoked per
 query. It accumulates context, carries identity, and needs what a new employee needs on
 day one: to know what is current, who owns what, and what it is allowed to do. The
-fourth condition is why Parthenon is client-owned and exportable rather than a service
+fourth condition is why the organization model is client-owned and exportable rather than a service
 the company rents.
 
 The threat model is explicit. Acropolis is built to prevent an over-privileged agent
@@ -586,7 +559,7 @@ column, and do not.
 | Signed intake, distillation, claims with evidence and supersession | measured | Exercised by every benchmark run; door quarantined 5,732 malformed submissions on the first BEAM conversion |
 | Retrieval at published budgets, identity-scored | measured | Figure 6; Hit10 99.80 / 93.06 / 44.00. Unchanged when the extractor is swapped: on brains built by a local 31B model, Hit5 99.2 / 91.2 / 40.6 against 99.0 / 90.7 / 40.6 on the published brains (LongMemEval, LoCoMo, BEAM 100K) |
 | Absence labeled: coverage states in the envelope | measured | BEAM abstention 75.7 vs 52.5; 25 to 28 of 30 traps refused on LongMemEval; 29 of 30 with no frontier model in any seat. Never-refuse measured on the same brains: removing the refusal moved LongMemEval 88.0 to 87.2 and turned 30 refusals into 30 fabrications |
-| Pythia loop: ask, compute, extract with a time anchor | measured | Agentic row 90.5 vs core 89.2, four full runs |
+| The oracle's loop: ask, compute, extract with a time anchor | measured | Agentic row 90.5 vs core 89.2, four full runs |
 | Governed composite routing on refusal and contradiction signals | measured | Figure 8; validated live before the full run |
 | Refusal posture as a configuration | measured | Figure 5; two endpoints, three variants at 56.4 / 57.4 / 57.1; escalation on the system's own refusals measured at 88.4 to 91.4 across four local configurations |
 | Scores do not depend on the judging model | measured | A local 31B judge agrees with the frontier judge on 98.7 to 99.2% of 2,223 LongMemEval answers and preserves every ordering; its disagreements are stricter, protocol-literal calls |
@@ -644,7 +617,7 @@ consumes the same ranked evidence the direct path does.
 %% Figure 7: LongMemEval answering, published configurations, the local-brain rows, the never-refuse probe, and the comparison that cannot lose points for refusing.
 xychart-beta
     title "LongMemEval-S accuracy, 500 questions"
-    x-axis ["core", "agentic (Pythia)", "agentic + escalation", "local brains, rented answer seat", "never-refuse probe, all 500", "never-refuse probe, 470 answerable only", "Vendor X, never-refuse protocol"]
+    x-axis ["core", "agentic (the oracle)", "agentic + escalation", "local brains, rented answer seat", "never-refuse probe, all 500", "never-refuse probe, 470 answerable only", "Vendor X, never-refuse protocol"]
     y-axis "accuracy (percent)" 0 --> 100
     bar [89.2, 90.5, 91.6, 90.0, 87.2, 92.8, 98.0]
 ```
@@ -654,7 +627,7 @@ xychart-beta
 | configuration | accuracy | notes |
 |---|---|---|
 | Acropolis core | 89.2% | band 88.4 to 89.6 over repeated full runs |
-| Acropolis agentic (Pythia) | 90.5% | band 90.4 to 90.6, four full runs |
+| Acropolis agentic (the oracle) | 90.5% | band 90.4 to 90.6, four full runs |
 | Acropolis agentic + frontier escalation | 91.6% | escalation only on the system's own refusals |
 | Vendor X¹ | 98.0% | never-refuse protocol |
 
@@ -709,7 +682,7 @@ xychart-beta
 
 The governed composite is a deterministic routing policy over two complete runs: a
 cheap direct pass's refusals and contradiction declarations ship as they are, 150 of
-700 rows, and a frontier synthesis loop answers the rest. No oracle, no picking the
+700 rows, and a frontier synthesis loop answers the rest. No hindsight, no picking the
 better score per question. Its headline is abstention 75.7, the highest of any
 configuration we have measured and 23 points above the comparison, with contradiction
 handling 26 points above, while nearly doubling the core system's summarization. It
